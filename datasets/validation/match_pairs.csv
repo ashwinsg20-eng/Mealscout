@@ -1,0 +1,134 @@
+pair_id,a_name,a_food_type,a_portion,a_combo,b_name,b_food_type,b_portion,b_combo,label
+P001,Chicken Dum Biryani,non-veg,regular,False,Chiken Dum Biryani,,,,same
+P002,Chicken Dum Biryani,non-veg,regular,False,Chkn Dum Biriyani,,,,same
+P003,Chicken Dum Biryani,non-veg,regular,False,CHICKEN DUM BIRYANI,,,,same
+P004,Chicken Dum Biryani,non-veg,regular,False,Chicken Dum Biryani [Bestseller],,,,same
+P005,Chicken Dum Biryani,non-veg,regular,False,Dum Biryani Chicken,,,,same
+P006,Chicken Dum Biryani,non-veg,regular,False,Chicken Dum Briyani,,,,same
+P007,Hyderabadi Chicken Biryani,non-veg,regular,False,Hydrabadi Chicken Biryani,,,,same
+P008,Hyderabadi Chicken Biryani,non-veg,regular,False,Chicken Biryani Hyderabadi Style,,,,same
+P009,Mutton Biryani,non-veg,regular,False,Mutton Biriyani,,,,same
+P010,Veg Dum Biryani,veg,regular,False,Veg Dum Biriyani,,,,same
+P011,Paneer Biryani,veg,regular,False,Pnr Biryani,,,,same
+P012,Egg Biryani,egg,regular,False,Egg Biriyani,,,,same
+P013,Paneer Butter Masala,veg,regular,False,Paneer Butter Masaala,,,,same
+P014,Paneer Butter Masala,veg,regular,False,Butter Paneer Masala,,,,same
+P015,Butter Chicken,non-veg,regular,False,Butter Chiken,,,,same
+P016,Butter Chicken,non-veg,regular,False,Chicken Butter Masala,,,,same
+P017,Dal Makhani,veg,regular,False,Dal Makhni,,,,same
+P018,Chole Bhature,veg,regular,False,Chole Bhatura,,,,same
+P019,Butter Naan,veg,1 pc,False,Butter Nan,,,,same
+P020,Masala Dosa,veg,regular,False,Masala Dosai,,,,same
+P021,Mysore Masala Dosa,veg,regular,False,Mysore Masala Dosa [New],,,,same
+P022,Idli Sambar (2 pcs),veg,2 pcs,False,Idli Sambhar 2 pieces,,,,same
+P023,Medu Vada (2 pcs),veg,2 pcs,False,Medu Wada 2 pcs,,,,same
+P024,Veg Hakka Noodles,veg,regular,False,Veg Haka Noodles,,,,same
+P025,Veg Hakka Noodles,veg,regular,False,Hakka Noodles Veg,,,,same
+P026,Chicken Hakka Noodles,non-veg,regular,False,Chkn Hakka Noodle,,,,same
+P027,Veg Fried Rice,veg,regular,False,Veg Fry Rice,,,,same
+P028,Chicken Fried Rice,non-veg,regular,False,Chicken Fried-Rice,,,,same
+P029,Chilli Chicken Dry,non-veg,regular,False,Chilly Chicken Dry,,,,same
+P030,Veg Manchurian Gravy,veg,regular,False,Veg Manchurain Gravy,,,,same
+P031,Margherita Pizza (Medium),veg,medium,False,Margherita Pizza - Medium,,,,same
+P032,Margherita Pizza (Medium),veg,medium,False,Margarita Pizza Medium,,,,same
+P033,Farmhouse Pizza (Medium),veg,medium,False,Farm House Pizza Medium,,,,same
+P034,Chicken Pepperoni Pizza (Medium),non-veg,medium,False,Chicken Peperoni Pizza Medium,,,,same
+P035,BBQ Chicken Pizza (Medium),non-veg,medium,False,Barbeque Chicken Pizza Medium,,,,same
+P036,Paneer Tikka Pizza (Medium),veg,medium,False,Paneer Tikka Pizza Med,,,,same
+P037,Veg Burger,veg,regular,False,Veg Burgr,,,,same
+P038,Aloo Tikki Burger,veg,regular,False,Aloo Tikki Burgr,,,,same
+P039,Chicken Burger,non-veg,regular,False,Chiken Burger,,,,same
+P040,Paneer Burger,veg,regular,False,Panner Burger,,,,same
+P041,Chicken Kathi Roll,non-veg,regular,False,Chicken Kati Roll,,,,same
+P042,Paneer Tikka Roll,veg,regular,False,Paneer Tikka Wrap Roll,,,,same
+P043,Egg Roll,egg,regular,False,Egg Rol,,,,same
+P044,Veg Grilled Sandwich,veg,regular,False,Grilled Veg Sandwich,,,,same
+P045,Chicken Club Sandwich,non-veg,regular,False,Club Sandwich Chicken,,,,same
+P046,Bombay Masala Toast Sandwich,veg,regular,False,Bombay Masala Toast,,,,same
+P047,Veg Steamed Momos (8 pcs),veg,8 pcs,False,Veg Momos Steamed 8 pcs,,,,same
+P048,Chicken Steamed Momos (8 pcs),non-veg,8 pcs,False,Chicken Momo Steamed 8 Pieces,,,,same
+P049,Chicken Fried Momos (8 pcs),non-veg,8 pcs,False,Fried Chicken Momos 8 pcs,,,,same
+P050,Gulab Jamun (2 pcs),veg,2 pcs,False,Gulab Jamoon 2 pcs,,,,same
+P051,Chocolate Brownie,veg,1 pc,False,Choco Brownie,,,,same
+P052,Choco Lava Cake,veg,1 pc,False,Chocolate Lava Cake,,,,same
+P053,Cold Coffee,veg,300 ml,False,Cold Cofee,,,,same
+P054,Masala Chai,veg,150 ml,False,Masala Tea,,,,same
+P055,Fresh Lime Soda,veg,300 ml,False,Fresh Lime Soda Sweet,,,,same
+P056,Veg Thali,veg,regular,True,Veg Thaali,,,,same
+P057,Maharashtrian Thali,veg,regular,True,Maharastrian Thali,,,,same
+P058,Vada Pav,veg,1 pc,False,Wada Pav,,,,same
+P059,Pav Bhaji,veg,regular,False,Paav Bhaji,,,,same
+P060,Samosa (2 pcs),veg,2 pcs,False,Samosa 2 pieces,,,,same
+P061,French Fries,veg,regular,False,French Fries Regular,,,,same
+P062,Peri Peri Fries,veg,regular,False,Piri Piri Fries,,,,same
+P063,Poha,veg,regular,False,Kanda Poha,,,,same
+P064,Upma,veg,regular,False,Rava Upma,,,,same
+P065,Grilled Chicken Salad Bowl,non-veg,regular,False,Grilled Chicken Salad,,,,same
+P066,Paneer Protein Bowl,veg,regular,False,Protein Bowl Paneer,,,,same
+P067,Chicken Dum Biryani,non-veg,regular,False,Chicken Dum Biryani (Half),non-veg,half,False,similar
+P068,Chicken Dum Biryani,non-veg,regular,False,Hyderabadi Chicken Biryani,non-veg,regular,False,similar
+P069,Chicken Dum Biryani,non-veg,regular,False,Boneless Chicken Biryani,non-veg,regular,False,similar
+P070,Chicken Dum Biryani,non-veg,regular,False,Chicken Tikka Biryani,non-veg,regular,False,similar
+P071,Chicken Dum Biryani,non-veg,regular,False,Chicken Biryani Combo with Coke,non-veg,regular,True,similar
+P072,Chicken Dum Biryani,non-veg,regular,False,Mutton Biryani,non-veg,regular,False,similar
+P073,Chicken Burger,non-veg,regular,False,Crispy Chicken Burger Meal,non-veg,regular,True,similar
+P074,Veg Burger,veg,regular,False,Aloo Tikki Burger,veg,regular,False,similar
+P075,Veg Burger,veg,regular,False,Paneer Burger,veg,regular,False,similar
+P076,Margherita Pizza (Medium),veg,medium,False,Margherita Pizza (Regular),veg,regular,False,similar
+P077,Margherita Pizza (Medium),veg,medium,False,Farmhouse Pizza (Medium),veg,medium,False,similar
+P078,Chicken Pepperoni Pizza (Medium),non-veg,medium,False,BBQ Chicken Pizza (Medium),non-veg,medium,False,similar
+P079,Veg Hakka Noodles,veg,regular,False,Veg Fried Rice,veg,regular,False,similar
+P080,Chicken Hakka Noodles,non-veg,regular,False,Chicken Fried Rice,non-veg,regular,False,similar
+P081,Masala Dosa,veg,regular,False,Mysore Masala Dosa,veg,regular,False,similar
+P082,Veg Steamed Momos (8 pcs),veg,8 pcs,False,Chicken Steamed Momos (8 pcs),non-veg,8 pcs,False,different
+P083,Chicken Steamed Momos (8 pcs),non-veg,8 pcs,False,Chicken Fried Momos (8 pcs),non-veg,8 pcs,False,similar
+P084,Veg Thali,veg,regular,True,Maharashtrian Thali,veg,regular,True,similar
+P085,Veg Thali,veg,regular,True,Chicken Thali,non-veg,regular,True,different
+P086,Chocolate Brownie,veg,1 pc,False,Choco Lava Cake,veg,1 pc,False,similar
+P087,French Fries,veg,regular,False,Peri Peri Fries,veg,regular,False,similar
+P088,Paneer Tikka Roll,veg,regular,False,Chicken Kathi Roll,non-veg,regular,False,similar
+P089,Chicken Kathi Roll,non-veg,regular,False,Egg Roll,egg,regular,False,similar
+P090,Butter Chicken,non-veg,regular,False,Chicken Thali,non-veg,regular,True,similar
+P091,Paneer Butter Masala,veg,regular,False,Dal Makhani,veg,regular,False,similar
+P092,Idli Sambar (2 pcs),veg,2 pcs,False,Medu Vada (2 pcs),veg,2 pcs,False,similar
+P093,Cold Coffee,veg,300 ml,False,Masala Chai,veg,150 ml,False,similar
+P094,Veg Grilled Sandwich,veg,regular,False,Bombay Masala Toast Sandwich,veg,regular,False,similar
+P095,Chicken Dum Biryani,non-veg,regular,False,Veg Dum Biryani,veg,regular,False,different
+P096,Chicken Dum Biryani,non-veg,regular,False,Paneer Biryani,veg,regular,False,different
+P097,Chicken Dum Biryani,non-veg,regular,False,Egg Biryani,egg,regular,False,different
+P098,Veg Burger,veg,regular,False,Chicken Burger,non-veg,regular,False,different
+P099,Veg Hakka Noodles,veg,regular,False,Chicken Hakka Noodles,non-veg,regular,False,different
+P100,Veg Fried Rice,veg,regular,False,Chicken Fried Rice,non-veg,regular,False,different
+P101,Paneer Tikka Pizza (Medium),veg,medium,False,Chicken Pepperoni Pizza (Medium),non-veg,medium,False,different
+P102,Paneer Tikka Roll,veg,regular,False,Egg Roll,egg,regular,False,different
+P103,Veg Thali,veg,regular,True,Chicken Thali,non-veg,regular,True,different
+P104,Chicken Dum Biryani,non-veg,regular,False,Margherita Pizza (Medium),veg,medium,False,different
+P105,Chicken Dum Biryani,non-veg,regular,False,Chicken Burger,non-veg,regular,False,different
+P106,Masala Dosa,veg,regular,False,Pav Bhaji,veg,regular,False,different
+P107,Cold Coffee,veg,300 ml,False,Cold Drink Coke,,,,different
+P108,Gulab Jamun (2 pcs),veg,2 pcs,False,Samosa (2 pcs),veg,2 pcs,False,different
+P109,Veg Manchurian Gravy,veg,regular,False,Paneer Butter Masala,veg,regular,False,different
+P110,Chilli Chicken Dry,non-veg,regular,False,Butter Chicken,non-veg,regular,False,different
+P111,Vada Pav,veg,1 pc,False,Veg Burger,veg,regular,False,different
+P112,Poha,veg,regular,False,Upma,veg,regular,False,different
+P113,Fresh Lime Soda,veg,300 ml,False,Cold Coffee,veg,300 ml,False,different
+P114,Chicken Club Sandwich,non-veg,regular,False,Chicken Burger,non-veg,regular,False,different
+P115,Grilled Chicken Salad Bowl,non-veg,regular,False,Paneer Protein Bowl,veg,regular,False,different
+P116,Dal Makhani,veg,regular,False,Chole Bhature,veg,regular,False,different
+P117,Butter Naan,veg,1 pc,False,Masala Dosa,veg,regular,False,different
+P118,Chocolate Brownie,veg,1 pc,False,Gulab Jamun (2 pcs),veg,2 pcs,False,different
+P119,Margherita Pizza (Medium),veg,medium,False,Veg Grilled Sandwich,veg,regular,False,different
+P120,Chicken Fried Momos (8 pcs),non-veg,8 pcs,False,Chicken Fried Rice,non-veg,regular,False,different
+P121,Mutton Biryani,non-veg,regular,False,Butter Chicken,non-veg,regular,False,different
+P122,Egg Roll,egg,regular,False,Egg Biryani,egg,regular,False,different
+P123,Peri Peri Fries,veg,regular,False,Pav Bhaji,veg,regular,False,different
+P124,Chicken Dum Biryani,non-veg,regular,False,Chicken Dum Biryani (Serves 1),,,,same
+P125,Paneer Butter Masala,veg,regular,False,Paneer Butter Masala Gravy,,,,same
+P126,Veg Hakka Noodles,veg,regular,False,Veg Hakka Noodles (Full),,,,similar
+P127,Margherita Pizza (Medium),veg,medium,False,Classic Margherita Pizza Medium 10 inch,,,,same
+P128,Chicken Burger,non-veg,regular,False,Classic Chicken Burger,,,,same
+P129,Masala Dosa,veg,regular,False,Special Masala Dosa,,,,same
+P130,Veg Thali,veg,regular,True,Veg Thali Meal,,,,same
+P131,Cold Coffee,veg,300 ml,False,Cold Coffee 300ml,,,,same
+P132,Pav Bhaji,veg,regular,False,Butter Pav Bhaji,,,,same
+P133,Chicken Kathi Roll,non-veg,regular,False,Chicken Tikka Kathi Roll,,,,same

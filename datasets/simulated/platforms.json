@@ -1,0 +1,58 @@
+[
+ {
+  "platformId": "swiggy",
+  "name": "Swiggy",
+  "url": "https://www.swiggy.com",
+  "integrationType": "demo",
+  "supportedModes": [
+   "demo",
+   "curated",
+   "partner_blocked"
+  ],
+  "notes": "Official Swiggy MCP / Builders Club requires approval; demo data only."
+ },
+ {
+  "platformId": "zomato",
+  "name": "Zomato",
+  "url": "https://www.zomato.com",
+  "integrationType": "demo",
+  "supportedModes": [
+   "demo",
+   "curated"
+  ],
+  "notes": "Zomato MCP is end-user OAuth; no bulk comparison feed. Demo data only."
+ },
+ {
+  "platformId": "eatclub",
+  "name": "EatClub",
+  "url": "https://www.eatclub.in",
+  "integrationType": "demo",
+  "supportedModes": [
+   "demo",
+   "curated"
+  ],
+  "notes": "No public API found. Lists its own brands only (simulated)."
+ },
+ {
+  "platformId": "eatsure",
+  "name": "EatSure",
+  "url": "https://www.eatsure.com",
+  "integrationType": "demo",
+  "supportedModes": [
+   "demo",
+   "curated"
+  ],
+  "notes": "No public API found. Lists Rebel Foods brands (simulated brands here)."
+ },
+ {
+  "platformId": "toing",
+  "name": "Toing",
+  "url": "https://www.toing.in",
+  "integrationType": "demo",
+  "supportedModes": [
+   "demo",
+   "curated"
+  ],
+  "notes": "Swiggy's budget app. Public claim: no platform fee, no packaging charges."
+ }
+]

@@ -1,0 +1,61 @@
+import rateLimit from 'express-rate-limit';
+import crypto from 'node:crypto';
+import { safeEqual } from '../security/tokens.js';
+import { ApiError } from '../utils/http.js';
+import { stripDangerousKeys } from '../utils/sanitize.js';
+
+export function sanitizeInput(req, _res, next) {
+  if (req.body) req.body = stripDangerousKeys(req.body);
+  if (req.params) req.params = stripDangerousKeys(req.params);
+  if (req.query) {
+    const clean = stripDangerousKeys(req.query);
+    for (const k of Object.keys(req.query)) delete req.query[k];
+    Object.assign(req.query, clean);
+  }
+  next();
+}
+
+// ---------- CSRF (double-submit cookie) ----------
+export const CSRF_COOKIE = 'ms_csrf';
+const SAFE = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+export function issueCsrf(res, isProd) {
+  const token = crypto.randomBytes(24).toString('base64url');
+  res.cookie(CSRF_COOKIE, token, { httpOnly: false, sameSite: 'lax', secure: isProd, path: '/' });
+  return token;
+}
+
+/**
+ * Cookie-authenticated state changes must echo the CSRF cookie in the X-CSRF-Token header.
+ * Requests without auth cookies (guests, extension) are unauthenticated and need no CSRF token.
+ */
+export function csrfProtection(req, _res, next) {
+  if (SAFE.has(req.method)) return next();
+  const hasAuthCookie = Boolean(req.cookies?.ms_at || req.cookies?.ms_rt);
+  if (!hasAuthCookie) return next();
+  const cookie = req.cookies?.[CSRF_COOKIE];
+  const header = req.get('x-csrf-token');
+  if (!cookie || !header || !safeEqual(cookie, header)) return next(new ApiError(403, 'Invalid or missing CSRF token', 'CSRF'));
+  next();
+}
+
+// ---------- Rate limits ----------
+const handler = (_req, res) => res.status(429).json({ error: { code: 'RATE_LIMITED', message: 'Too many requests, please slow down.' } });
+// The liveness probe (/api/health: no data, no auth) is exempt so a busy client is never told the
+// server is down. Mounted under /api, so req.path is '/health'.
+export const globalLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => req.method === 'GET' && req.path === '/health', handler });
+export const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
+export const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  keyGenerator: (req) => `${req.ip}|${String(req.body?.email || '').toLowerCase()}`,
+  handler,
+});
+export const aiLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
+export const compareLimiter = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false, handler });
+// YouTube lookups cost API quota (a search = 100 of 10,000 daily units): keep them per-user-intent.
+export const videoLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
+// Bill OCR is CPU-heavy (local model): 12 scans per 10 minutes per client.
+export const ocrLimiter = rateLimit({ windowMs: 10 * 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false, handler });

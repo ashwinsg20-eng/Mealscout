@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>MealScout</title>
+  </head>
+  <body>
+    <header><img src="../assets/icon-48.png" alt="" width="24" height="24" /> <strong>Meal<span class="o">Scout</span></strong></header>
+    <section id="page" class="muted">Reading this page…</section>
+    <form id="form">
+      <label for="q">Dish or restaurant</label>
+      <input id="q" maxlength="120" placeholder="e.g. chicken biryani" required />
+      <label for="loc">Delivery locality or PIN</label>
+      <input id="loc" maxlength="60" placeholder="e.g. Nerul" required />
+      <button type="submit">Compare across 5 platforms</button>
+    </form>
+    <div id="status" role="status" class="muted"></div>
+    <ul id="results"></ul>
+    <footer><a id="open" href="#" target="_blank" rel="noopener">Open MealScout ↗</a> · <a href="options.html" target="_blank">Settings</a></footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

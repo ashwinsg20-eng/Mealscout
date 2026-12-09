@@ -1,0 +1,7 @@
+# Optional local OCR for the Smart Bill Scanner (POST /ocr/bill).
+# Verified on Windows + Python 3.14 (cp314 wheels). Purely additive to requirements.txt:
+# no existing package is upgraded or downgraded. Models (PP-OCRv6 det/rec) ship inside the
+# rapidocr wheel, so OCR runs fully offline and no image leaves this machine.
+rapidocr==3.10.1
+onnxruntime==1.32.0
+pillow==13.0.0

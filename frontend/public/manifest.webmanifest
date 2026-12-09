@@ -1,0 +1,16 @@
+{
+  "name": "MealScout – Food Price Comparison",
+  "short_name": "MealScout",
+  "description": "One search. Five platforms. Smarter food savings.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#F97316",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": { "action": "/share", "method": "GET", "params": { "url": "url", "text": "text", "title": "title" } }
+}

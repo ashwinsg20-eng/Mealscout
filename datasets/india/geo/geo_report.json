@@ -1,0 +1,37 @@
+{
+ "builtAt": "2026-12-08T14:27:53Z",
+ "sources": [
+  "GeoNames postal codes (CC BY 4.0)",
+  "GeoNames gazetteer (CC BY 4.0)"
+ ],
+ "states": 36,
+ "statesWithLocalities": 36,
+ "districts": 658,
+ "cities": 6576,
+ "citiesByTier": {
+  "metro": 8,
+  "tier1": 48,
+  "tier2": 482,
+  "tier3": 2429,
+  "town": 3609
+ },
+ "localities": 155546,
+ "distinctPins": 19238,
+ "localitiesByCityKind": {
+  "subdistrict": 52107,
+  "town": 98174,
+  "district": 5265
+ },
+ "coordinateQuality": {
+  "matched": 135906,
+  "estimated": 15231,
+  "gazetteer-name-match": 4409
+ },
+ "postalRowsRead": 155570,
+ "city_without_district": 6,
+ "regeocoded_from_gazetteer": 4409,
+ "regeocode_skipped_ambiguous": 11690,
+ "town_from_subdistrict_name": 47220,
+ "locality_duplicates_removed": 24,
+ "seconds": 17.7
+}

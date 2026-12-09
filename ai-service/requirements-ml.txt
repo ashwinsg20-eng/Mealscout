@@ -1,0 +1,3 @@
+# Optional: real sentence embeddings (downloads ~90 MB model on first run; needs PyTorch).
+# pip install -r requirements-ml.txt   then restart the service; /health shows the active model.
+sentence-transformers>=3.0

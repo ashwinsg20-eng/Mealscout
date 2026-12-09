@@ -1,0 +1,882 @@
+[
+ {
+  "cuisineId": "north-indian",
+  "name": "North Indian",
+  "kind": "pan-indian",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 230
+ },
+ {
+  "cuisineId": "south-indian",
+  "name": "South Indian",
+  "kind": "pan-indian",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 98
+ },
+ {
+  "cuisineId": "street-food",
+  "name": "Indian Street Food",
+  "kind": "pan-indian",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [
+   "chaat"
+  ],
+  "dishCount": 133
+ },
+ {
+  "cuisineId": "indian-sweets",
+  "name": "Indian Sweets (Mithai)",
+  "kind": "pan-indian",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [
+   "mithai"
+  ],
+  "dishCount": 97
+ },
+ {
+  "cuisineId": "indo-chinese",
+  "name": "Indo-Chinese",
+  "kind": "fusion",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [
+   "desi chinese",
+   "chinese"
+  ],
+  "dishCount": 113
+ },
+ {
+  "cuisineId": "beverages",
+  "name": "Beverages",
+  "kind": "pan-indian",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 153
+ },
+ {
+  "cuisineId": "bakery",
+  "name": "Bakery & Desserts",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 137
+ },
+ {
+  "cuisineId": "fast-food",
+  "name": "Fast Food",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 93
+ },
+ {
+  "cuisineId": "healthy",
+  "name": "Healthy Food",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 18
+ },
+ {
+  "cuisineId": "punjabi",
+  "name": "Punjabi",
+  "kind": "regional",
+  "homeStates": [
+   "PB",
+   "CH",
+   "HR",
+   "DL"
+  ],
+  "parent": "north-indian",
+  "aliases": [],
+  "dishCount": 65
+ },
+ {
+  "cuisineId": "mughlai",
+  "name": "Mughlai",
+  "kind": "regional",
+  "homeStates": [
+   "DL",
+   "UP",
+   "TG"
+  ],
+  "parent": "north-indian",
+  "aliases": [],
+  "dishCount": 49
+ },
+ {
+  "cuisineId": "awadhi",
+  "name": "Awadhi (Lucknowi)",
+  "kind": "regional",
+  "homeStates": [
+   "UP"
+  ],
+  "parent": "north-indian",
+  "aliases": [
+   "lucknowi"
+  ],
+  "dishCount": 14
+ },
+ {
+  "cuisineId": "rajasthani",
+  "name": "Rajasthani",
+  "kind": "regional",
+  "homeStates": [
+   "RJ"
+  ],
+  "parent": "north-indian",
+  "aliases": [
+   "marwari"
+  ],
+  "dishCount": 18
+ },
+ {
+  "cuisineId": "haryanvi",
+  "name": "Haryanvi",
+  "kind": "regional",
+  "homeStates": [
+   "HR"
+  ],
+  "parent": "north-indian",
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "kashmiri",
+  "name": "Kashmiri",
+  "kind": "regional",
+  "homeStates": [
+   "JK"
+  ],
+  "parent": "north-indian",
+  "aliases": [
+   "wazwan"
+  ],
+  "dishCount": 16
+ },
+ {
+  "cuisineId": "himachali",
+  "name": "Himachali",
+  "kind": "regional",
+  "homeStates": [
+   "HP"
+  ],
+  "parent": "north-indian",
+  "aliases": [
+   "pahadi"
+  ],
+  "dishCount": 10
+ },
+ {
+  "cuisineId": "uttarakhandi",
+  "name": "Uttarakhandi (Garhwali & Kumaoni)",
+  "kind": "regional",
+  "homeStates": [
+   "UK"
+  ],
+  "parent": "north-indian",
+  "aliases": [
+   "garhwali",
+   "kumaoni",
+   "pahadi"
+  ],
+  "dishCount": 10
+ },
+ {
+  "cuisineId": "ladakhi",
+  "name": "Ladakhi",
+  "kind": "regional",
+  "homeStates": [
+   "LA"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "bihari",
+  "name": "Bihari",
+  "kind": "regional",
+  "homeStates": [
+   "BR",
+   "JH"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 12
+ },
+ {
+  "cuisineId": "jharkhandi",
+  "name": "Jharkhandi",
+  "kind": "regional",
+  "homeStates": [
+   "JH"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "bengali",
+  "name": "Bengali",
+  "kind": "regional",
+  "homeStates": [
+   "WB",
+   "TR",
+   "AS"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 60
+ },
+ {
+  "cuisineId": "odia",
+  "name": "Odia",
+  "kind": "regional",
+  "homeStates": [
+   "OD"
+  ],
+  "parent": null,
+  "aliases": [
+   "oriya"
+  ],
+  "dishCount": 19
+ },
+ {
+  "cuisineId": "assamese",
+  "name": "Assamese",
+  "kind": "regional",
+  "homeStates": [
+   "AS"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 10
+ },
+ {
+  "cuisineId": "naga",
+  "name": "Naga",
+  "kind": "regional",
+  "homeStates": [
+   "NL"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 7
+ },
+ {
+  "cuisineId": "manipuri",
+  "name": "Manipuri",
+  "kind": "regional",
+  "homeStates": [
+   "MN"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "mizo",
+  "name": "Mizo",
+  "kind": "regional",
+  "homeStates": [
+   "MZ"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 6
+ },
+ {
+  "cuisineId": "khasi",
+  "name": "Khasi & Garo (Meghalayan)",
+  "kind": "regional",
+  "homeStates": [
+   "ML"
+  ],
+  "parent": null,
+  "aliases": [
+   "meghalayan"
+  ],
+  "dishCount": 7
+ },
+ {
+  "cuisineId": "tripuri",
+  "name": "Tripuri",
+  "kind": "regional",
+  "homeStates": [
+   "TR"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 6
+ },
+ {
+  "cuisineId": "arunachali",
+  "name": "Arunachali",
+  "kind": "regional",
+  "homeStates": [
+   "AR"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 7
+ },
+ {
+  "cuisineId": "sikkimese",
+  "name": "Sikkimese",
+  "kind": "regional",
+  "homeStates": [
+   "SK"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "tibetan",
+  "name": "Tibetan & Himalayan",
+  "kind": "regional",
+  "homeStates": [
+   "SK",
+   "HP",
+   "LA",
+   "WB",
+   "AR",
+   "UK"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 28
+ },
+ {
+  "cuisineId": "nepali",
+  "name": "Nepali",
+  "kind": "regional",
+  "homeStates": [
+   "SK",
+   "WB",
+   "UK"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 3
+ },
+ {
+  "cuisineId": "maharashtrian",
+  "name": "Maharashtrian",
+  "kind": "regional",
+  "homeStates": [
+   "MH"
+  ],
+  "parent": null,
+  "aliases": [
+   "marathi"
+  ],
+  "dishCount": 40
+ },
+ {
+  "cuisineId": "malvani",
+  "name": "Malvani",
+  "kind": "regional",
+  "homeStates": [
+   "MH",
+   "GA"
+  ],
+  "parent": "maharashtrian",
+  "aliases": [],
+  "dishCount": 12
+ },
+ {
+  "cuisineId": "kolhapuri",
+  "name": "Kolhapuri",
+  "kind": "regional",
+  "homeStates": [
+   "MH"
+  ],
+  "parent": "maharashtrian",
+  "aliases": [],
+  "dishCount": 7
+ },
+ {
+  "cuisineId": "konkani",
+  "name": "Konkani",
+  "kind": "regional",
+  "homeStates": [
+   "GA",
+   "MH",
+   "KA"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 4
+ },
+ {
+  "cuisineId": "goan",
+  "name": "Goan",
+  "kind": "regional",
+  "homeStates": [
+   "GA"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 24
+ },
+ {
+  "cuisineId": "gujarati",
+  "name": "Gujarati",
+  "kind": "regional",
+  "homeStates": [
+   "GJ",
+   "DH"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 30
+ },
+ {
+  "cuisineId": "kathiyawadi",
+  "name": "Kathiyawadi",
+  "kind": "regional",
+  "homeStates": [
+   "GJ"
+  ],
+  "parent": "gujarati",
+  "aliases": [],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "sindhi",
+  "name": "Sindhi",
+  "kind": "regional",
+  "homeStates": [
+   "GJ",
+   "RJ",
+   "MH"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 2
+ },
+ {
+  "cuisineId": "parsi",
+  "name": "Parsi",
+  "kind": "regional",
+  "homeStates": [
+   "MH",
+   "GJ"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 12
+ },
+ {
+  "cuisineId": "bohri",
+  "name": "Bohri",
+  "kind": "regional",
+  "homeStates": [
+   "GJ",
+   "MH",
+   "MP"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 7
+ },
+ {
+  "cuisineId": "malwa",
+  "name": "Malwa & Bundelkhandi (Madhya Pradesh)",
+  "kind": "regional",
+  "homeStates": [
+   "MP"
+  ],
+  "parent": null,
+  "aliases": [
+   "indori"
+  ],
+  "dishCount": 10
+ },
+ {
+  "cuisineId": "chhattisgarhi",
+  "name": "Chhattisgarhi",
+  "kind": "regional",
+  "homeStates": [
+   "CG"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "tamil",
+  "name": "Tamil",
+  "kind": "regional",
+  "homeStates": [
+   "TN",
+   "PY"
+  ],
+  "parent": "south-indian",
+  "aliases": [],
+  "dishCount": 34
+ },
+ {
+  "cuisineId": "chettinad",
+  "name": "Chettinad",
+  "kind": "regional",
+  "homeStates": [
+   "TN"
+  ],
+  "parent": "tamil",
+  "aliases": [],
+  "dishCount": 17
+ },
+ {
+  "cuisineId": "kerala",
+  "name": "Kerala",
+  "kind": "regional",
+  "homeStates": [
+   "KL",
+   "LD"
+  ],
+  "parent": "south-indian",
+  "aliases": [
+   "malabar"
+  ],
+  "dishCount": 59
+ },
+ {
+  "cuisineId": "karnataka",
+  "name": "Karnataka",
+  "kind": "regional",
+  "homeStates": [
+   "KA"
+  ],
+  "parent": "south-indian",
+  "aliases": [],
+  "dishCount": 24
+ },
+ {
+  "cuisineId": "udupi",
+  "name": "Udupi",
+  "kind": "regional",
+  "homeStates": [
+   "KA"
+  ],
+  "parent": "karnataka",
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "mangalorean",
+  "name": "Mangalorean",
+  "kind": "regional",
+  "homeStates": [
+   "KA"
+  ],
+  "parent": "karnataka",
+  "aliases": [],
+  "dishCount": 14
+ },
+ {
+  "cuisineId": "kodava",
+  "name": "Kodava (Coorgi)",
+  "kind": "regional",
+  "homeStates": [
+   "KA"
+  ],
+  "parent": "karnataka",
+  "aliases": [
+   "coorgi"
+  ],
+  "dishCount": 4
+ },
+ {
+  "cuisineId": "andhra",
+  "name": "Andhra",
+  "kind": "regional",
+  "homeStates": [
+   "AP"
+  ],
+  "parent": "south-indian",
+  "aliases": [],
+  "dishCount": 28
+ },
+ {
+  "cuisineId": "telangana",
+  "name": "Telangana",
+  "kind": "regional",
+  "homeStates": [
+   "TG"
+  ],
+  "parent": "south-indian",
+  "aliases": [],
+  "dishCount": 8
+ },
+ {
+  "cuisineId": "hyderabadi",
+  "name": "Hyderabadi",
+  "kind": "regional",
+  "homeStates": [
+   "TG",
+   "AP"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 36
+ },
+ {
+  "cuisineId": "puducherry",
+  "name": "Puducherry Creole",
+  "kind": "regional",
+  "homeStates": [
+   "PY"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "andaman",
+  "name": "Andaman Coastal",
+  "kind": "regional",
+  "homeStates": [
+   "AN"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "lakshadweep",
+  "name": "Lakshadweep",
+  "kind": "regional",
+  "homeStates": [
+   "LD"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "chinese",
+  "name": "Chinese",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 11
+ },
+ {
+  "cuisineId": "italian",
+  "name": "Italian",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 29
+ },
+ {
+  "cuisineId": "pizza",
+  "name": "Pizza",
+  "kind": "international",
+  "homeStates": [],
+  "parent": "italian",
+  "aliases": [],
+  "dishCount": 43
+ },
+ {
+  "cuisineId": "american",
+  "name": "American",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 1
+ },
+ {
+  "cuisineId": "continental",
+  "name": "Continental",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 44
+ },
+ {
+  "cuisineId": "mexican",
+  "name": "Mexican",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 16
+ },
+ {
+  "cuisineId": "korean",
+  "name": "Korean",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ",
+   "MN",
+   "NL",
+   "MZ"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 11
+ },
+ {
+  "cuisineId": "japanese",
+  "name": "Japanese",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 13
+ },
+ {
+  "cuisineId": "thai",
+  "name": "Thai",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ",
+   "GA"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 15
+ },
+ {
+  "cuisineId": "vietnamese",
+  "name": "Vietnamese",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "burmese",
+  "name": "Burmese",
+  "kind": "international",
+  "homeStates": [
+   "TN",
+   "MN",
+   "MZ",
+   "WB"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 6
+ },
+ {
+  "cuisineId": "lebanese",
+  "name": "Lebanese",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 14
+ },
+ {
+  "cuisineId": "mediterranean",
+  "name": "Mediterranean",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ",
+   "GA"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 4
+ },
+ {
+  "cuisineId": "middle-eastern",
+  "name": "Middle Eastern & Arabian",
+  "kind": "international",
+  "homeStates": [],
+  "parent": null,
+  "aliases": [
+   "arabian"
+  ],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "turkish",
+  "name": "Turkish",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 5
+ },
+ {
+  "cuisineId": "french",
+  "name": "French",
+  "kind": "international",
+  "homeStates": [
+   "MH",
+   "DL",
+   "KA",
+   "TG",
+   "TN",
+   "WB",
+   "GJ",
+   "PY"
+  ],
+  "parent": null,
+  "aliases": [],
+  "dishCount": 7
+ }
+]
