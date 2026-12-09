@@ -5,7 +5,7 @@ export function ChefArt({ className = '' }) {
   return (
     <svg viewBox="0 0 220 190" className={className} aria-hidden focusable="false">
       {/* soft floor glow */}
-      <ellipse cx="104" cy="178" rx="74" ry="9" fill="#0B2A20" opacity=".35" />
+      <ellipse cx="104" cy="178" rx="74" ry="9" fill="#9F1239" opacity=".22" />
       {/* floating vegetables */}
       <g className="ms-a-ck-float" style={{ '--d': '0s' }}>
         <circle cx="26" cy="58" r="11" fill="#EF4444" />
@@ -76,13 +76,13 @@ export function ChefArt({ className = '' }) {
         <circle cx="186" cy="88" r="2.6" fill="#FDE68A" />
       </g>
       {/* steam */}
-      <g className="ms-a-steam" fill="none" stroke="#D9F99D" strokeWidth="2.4" strokeLinecap="round" opacity=".85">
+      <g className="ms-a-steam" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity=".9">
         <path d="M178 66c-3-3 3-5 0-8s3-5 0-8" />
         <path d="M190 60c-3-3 3-5 0-8s3-5 0-8" />
         <path d="M202 64c-3-3 3-5 0-8s3-5 0-8" />
       </g>
       {/* sparkles */}
-      <g fill="#D9F99D">
+      <g fill="#FFFFFF">
         <path className="ms-a-sparkle" d="M150 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z" />
         <path className="ms-a-sparkle" style={{ animationDelay: '1.1s' }} d="M52 26l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z" />
         <path className="ms-a-sparkle" style={{ animationDelay: '2.2s' }} d="M60 100l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6Z" />
@@ -94,16 +94,23 @@ export function ChefArt({ className = '' }) {
 export default function KitchenHero({ children }) {
   const [ref, paused] = usePauseOffscreen();
   return (
-    <section ref={ref} data-ms-paused={paused} aria-labelledby="ck-hero-h" className="ms-ck-hero relative overflow-hidden rounded-[24px] px-5 pb-5 pt-5 text-white sm:px-8 sm:pb-7 sm:pt-7">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#D9F99D]/10 blur-2xl" aria-hidden />
+    <section ref={ref} data-ms-paused={paused} aria-labelledby="ck-hero-h" className="ms-ck-hero-pink relative overflow-hidden rounded-[24px] px-5 pb-5 pt-5 sm:px-8 sm:pb-7 sm:pt-7">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/40 blur-2xl dark:bg-[#FB7185]/10" aria-hidden />
+      {/* decorative waves: low on the text side, rising behind the chef so they never sit over the copy */}
+      <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] w-full sm:h-[46%]" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden focusable="false">
+        <path className="ms-ck-wave-1" d="M0 178C260 196 520 150 780 112C960 86 1090 40 1200 18V200H0Z" />
+        <path className="ms-ck-wave-2" d="M0 190C300 204 560 168 820 140C990 122 1110 86 1200 62V200H0Z" />
+        <path className="ms-ck-wave-line" d="M0 190C300 204 560 168 820 140C990 122 1110 86 1200 62" fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path className="ms-ck-wave-3" d="M0 198C340 206 620 184 880 166C1030 156 1130 128 1200 108V200H0Z" />
+      </svg>
       <div className="relative grid grid-cols-[1fr_auto] items-center gap-2 sm:gap-6">
         <div className="ms-a-fade-up min-w-0">
-          <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#D9F99D]/85 sm:text-xs">MealScout Home Kitchen</p>
-          <h1 id="ck-hero-h" className="mt-1.5 text-[26px] font-extrabold leading-[1.08] tracking-tight sm:text-4xl">
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E11D48] sm:text-xs dark:text-[#FB7185]">MealScout Home Kitchen</p>
+          <h1 id="ck-hero-h" className="mt-1.5 text-[26px] font-extrabold leading-[1.08] tracking-tight text-[#18181B] sm:text-4xl dark:text-white">
             Why order it?
-            <span className="block text-[#D9F99D]">Cook it yourself.</span>
+            <span className="block text-[#E11D48] dark:text-[#FB7185]">Cook it yourself.</span>
           </h1>
-          <p className="mt-2 max-w-sm text-[13px] leading-snug text-white/80 sm:text-base">Your favourite dishes. Simple recipes. Homemade happiness.</p>
+          <p className="mt-2 max-w-sm text-[13px] leading-snug text-[#374151] sm:text-base dark:text-[#E5E7EB]">Your favourite dishes. Simple recipes. Homemade happiness.</p>
         </div>
         <ChefArt className="ms-a-ck-in h-[118px] w-[128px] shrink-0 sm:h-[200px] sm:w-[230px]" />
       </div>
