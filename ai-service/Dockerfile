@@ -1,7 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY ai-service/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY ai-service/requirements.txt ai-service/requirements-ocr.txt ./
+# requirements-ocr.txt: offline OCR for the Smart Bill Scanner (rapidocr + onnxruntime, headless OpenCV).
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-ocr.txt
 COPY ai-service .
 COPY datasets/validation /datasets/validation
 COPY datasets/simulated/dishes.json /datasets/simulated/dishes.json

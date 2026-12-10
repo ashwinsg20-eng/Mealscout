@@ -123,5 +123,7 @@ Click-through workflows (phone size, real clicks and real API calls):
 | Admin access control (live) | New live test, see §3 | Pass |
 | PWA production preview | `npm run preview` on :4173 → `/api/ready` through the preview proxy | `ready: true, database: up, aiService: up` |
 | FabSmart isolation | Port 8081 checked before and after every stop/start | Untouched, running throughout |
-| Dependency advisories | `npm audit`: backend 9, frontend 10; all but one need major upgrades | Not upgraded; each assessed in KNOWN_LIMITATIONS §4 (none reachable in the local demo as configured) |
+| Dependency advisories | `npm audit`: 19 found (backend 9, frontend 10) | **3 fixed without breaking changes** (uuid override → also clears gaxios, node-cron). Backend unit 89/89 and live 19/19 re-run after the change; a clean `npm ci` from the lockfile resolves every runtime dependency. **16 remain**, all needing major upgrades; each assessed in KNOWN_LIMITATIONS §4 |
+| **User data across restart** | Throwaway account created; Jain preference, a favourite, a saved location and a Meal Lens expense saved → all services stopped (ports confirmed down) and started → fresh sign-in | **7/7 pass**: login works, preference, favourite, location and expense all present; account then deleted and its sign-in refused |
+| Deployment preparation | Dockerfiles, compose, nginx reviewed (not deployed; Docker is not installed here, so images were not built) | 2 container bugs fixed: nginx 1 MB upload limit (bill screenshots → 413) and OCR missing from the AI image. Builds use `npm ci`. See DEPLOYMENT.md |
 

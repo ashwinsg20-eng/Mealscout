@@ -14,7 +14,7 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 - **Real Chrome** (`scripts/e2e/ui-smoke.mjs`): **72** page checks (12 pages × 3 sizes × light/dark) + **4** click-throughs (Budget Finder, Smart Cart, Cook Yourself, Bill Scanner)
 - **PWA** on the production preview: **1/1**
 
-- **Database persistence:** a full stop → start cycle left all 31 collections unchanged
+- **Database persistence:** a full stop → start cycle left all 31 collections unchanged, and a real account's saved data (preferences, favourites, locations, expenses) survived
 - **Blank-screen fix:** root error boundary, validation of saved browser data, dev service-worker cleanup
 
 (The first build was written in a workspace without package downloads; that limitation no longer applies.)
@@ -28,7 +28,9 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 | Admin account | **Owner action:** create with `npm run create-admin` (private password), then run `npm run test:live` with `LIVE_ADMIN_EMAIL` / `LIVE_ADMIN_PASSWORD` |
 | Android PWA install | **Owner action:** DEMO_GUIDE §6 (USB + `adb reverse`, production preview) |
 | GitHub | Branch `feat/final-functionality` committed locally. **Owner action:** push (needs GitHub sign-in). `main` unchanged until a merge is approved |
-| Dependency advisories | Reviewed, documented in KNOWN_LIMITATIONS §4; major upgrades postponed |
+| Dependency advisories | 19 → 16: 3 fixed without breaking changes (uuid override). 16 need major upgrades, documented in KNOWN_LIMITATIONS §4 |
+| User data persistence | Verified: a real account's preferences, favourites, saved locations and expenses survive a full restart |
+| Online deployment | Prepared, **not deployed**: DEPLOYMENT.md (settings, must-do upgrades, data migration, hosting shapes). Container bugs fixed. Hosting/database/email accounts need owner approval |
 | Daily start/stop | DEMO_GUIDE §5 |
 
 ## Feature status

@@ -36,7 +36,7 @@ This is an academic project. It uses no paid APIs, no commercial partnerships an
 
 ## 4. Engineering limits
 
-- **Dependency advisories** (`npm audit`, reviewed 2026-12-10). Backend: 9 (4 critical, 2 high, 3 moderate). Frontend: 10 (3 critical, 3 high, 4 moderate). Every fix except `gaxios` is a **major-version upgrade**. Those upgrades were postponed because they can break working features, and none of the advisories is reachable in the local demo as configured. Assessment:
+- **Dependency advisories** (`npm audit`, reviewed 2026-12-10). There were 19 at first: backend 9, frontend 10. **3 are fixed** without breaking changes: `uuid`, and through it `gaxios` and `node-cron`, are pinned to `uuid@11.1.1` with an npm `overrides` entry in `backend/package.json`; all tests pass. **16 remain:** backend 6 (4 critical, 2 high), frontend 10 (3 critical, 3 high, 4 moderate). Each remaining fix is a **major-version upgrade**, postponed because it can break working features. None is reachable in the local demo as configured. Assessment:
 
   | Package (via) | Advisory | Where it runs | Exposure in MealScout | Do before production |
   |---|---|---|---|---|
@@ -44,12 +44,13 @@ This is an academic project. It uses no paid APIs, no commercial partnerships an
   | `mongodb-memory-server` | Same driver | Local DB runner only | Local development only. **Not shipped** | Use a real MongoDB in production |
   | `nodemailer` 6 | Mail to an unintended domain via crafted addresses | API server | SMTP is off by default (mail goes to `dev-mailbox.log`); addresses are validated by Zod first. **Low** | Upgrade to nodemailer 10 before enabling SMTP |
   | `zod` 3 | Memory exhaustion on oversized constrained collections | API server | JSON bodies capped at 100 KB; every array schema has a max size. **Low** | Upgrade to zod 4 with the next schema review |
-  | `node-cron` 3 → `uuid` | Buffer bounds check when a buffer is passed | API server | node-cron never passes a buffer. **Not reachable** | Upgrade with node-cron 4 |
-  | `gaxios` (google-auth-library) | Moderate | API server | Google sign-in helper. **Low.** Non-breaking fix available (`npm audit fix`, no `--force`) | Apply with the next dependency refresh |
+  | ~~`uuid` (via `node-cron` 3, `gaxios`)~~ | Buffer bounds check | API server | **Fixed 10 Dec 2026** (override to 11.1.1). node-cron scheduling and Google token verification re-checked | none |
   | `react-router` 6 | Open redirect via backslash in `<Link>`/`useNavigate` | Browser | The one user-controlled path (post-login `?next=`) is filtered by `safeNext()`; other navigations use fixed in-app paths. **Mitigated** | Upgrade to react-router 7 |
   | `jspdf` 2 → `dompurify` | ReDoS; XSS in `html()` | Browser | The PDF export only uses `text()` on the user's own comparison; `html()` (the DOMPurify path) is never called. **Not reachable** | Upgrade to jspdf 4 |
   | `vite` 5 / `esbuild` | Dev server: path traversal, cross-site reads | **Development server only** | Only while `npm run dev` runs. Bound to `localhost` by default. **Don't run the dev server with `--host` on untrusted Wi-Fi.** Phone testing uses the production build (see DEMO_GUIDE) | Upgrade to vite 6+ (not 8) when convenient |
   | `vitest` / `tinypool` / `@vitest/mocker` | Vitest UI server file read; prototype pollution | **Test tooling only** | The Vitest UI is never started; not part of the built app. **Not reachable** | Upgrade vitest with vite |
+- **Optional MongoDB peer:** after the uuid override, `npm ls` flags `gcp-metadata@6` where the MongoDB driver's *optional* peer asks for `^5`. The driver loads it only for Google Cloud credential authentication, which MealScout does not use (it signs in with a URI and password). The mongoose 9 upgrade removes the mismatch.
+- **Docker images not built locally:** Docker is not installed on the development laptop; see [DEPLOYMENT.md](DEPLOYMENT.md).
 - **Single instance:** rate limits and caches live in memory, which is fine on one server but needs Redis for more than one.
 - **Development file watching:** the dev API (`node --watch`) restarts when a source file changes. Inside a OneDrive folder, OneDrive sync can trigger an extra restart a few seconds after an edit. Don't edit code during a demo (see DEMO_GUIDE).
 - **Services started from another program's session** (for example an automation tool) can stop when that session ends. Start the app yourself with `start-mealscout.ps1`.

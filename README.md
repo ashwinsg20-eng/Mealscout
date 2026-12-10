@@ -151,6 +151,10 @@ Full presenter script with fallbacks: [DEMO_GUIDE.md](DEMO_GUIDE.md).
 10. Admin → Menu → **Simulate drop** on the alerted listing. Show the notification, then CSV import preview.
 11. Show the extension popup, install the PWA, then present `AI_EVALUATION.md` and the security tests.
 
+## Deployment
+
+Not deployed. [DEPLOYMENT.md](DEPLOYMENT.md) covers production settings, the upgrades required before going live, data migration and hosting options.
+
 ## 7. Common errors
 
 | Symptom | Fix |
