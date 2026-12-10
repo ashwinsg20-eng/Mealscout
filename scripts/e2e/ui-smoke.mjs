@@ -6,7 +6,9 @@
 //
 //   node scripts/e2e/ui-smoke.mjs                       # app at http://localhost:5173 (dev)
 //   node scripts/e2e/ui-smoke.mjs --base http://localhost:4173 --pwa   # production preview + PWA checks
-//   options: --shots <dir> to save screenshots, --chrome <path>
+//   options: --shots <dir> to save screenshots, --chrome <path>, --flows-only (skip the page matrix),
+//            --bills <dir> to also drive the Bill Scanner with synthetic bills from
+//            ai-service/tests/fixtures/make_bills.py (file picker, OCR, review, confirm, compare, drag & drop)
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -128,7 +130,8 @@ await sleep(1500);
 await evaluate(`localStorage.setItem('ms_location', ${JSON.stringify(JSON.stringify(LOCATION))}); true`);
 
 // ---------------------------------------------------------------- 1. every page × viewport × theme
-for (const theme of PWA_ONLY ? [] : ['light', 'dark']) {
+const FLOWS_ONLY = process.argv.includes('--flows-only');
+for (const theme of PWA_ONLY || FLOWS_ONLY ? [] : ['light', 'dark']) {
   await evaluate(`localStorage.setItem('ms_theme', '${theme}'); true`);
   for (const [vp, w, h, mobile] of VIEWPORTS) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
@@ -181,6 +184,99 @@ if (url !== '/deals?budget=150') problems.push(`Find meals navigated to ${url}`)
 const priced = await evaluate(`[...document.body.innerText.matchAll(/₹\\s?([\\d,]+(?:\\.\\d+)?)/g)].length`);
 if (!priced) problems.push('no priced meals on the results page');
 record('budget finder: count, slider, "Find meals for me" → results', problems);
+
+// ---------------------------------------------------------------- helpers for click-throughs
+const clickText = (re, sel = 'button, a') => evaluate(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find((b) => ${re}.test(b.innerText || b.getAttribute('aria-label') || '') && !b.disabled); if (el) el.click(); return !!el; })()`);
+const waitFor = async (expr, ms = 15000) => {
+  for (let t = 0; t < ms; t += 300) {
+    if (await evaluate(expr)) return true;
+    await sleep(300);
+  }
+  return false;
+};
+const cartState = () => evaluate(`JSON.parse(localStorage.getItem('ms_cart') || '[]').map((i) => i.dishName + ' x' + i.quantity)`);
+
+// ---------------------------------------------------------------- 3. Smart Cart (click-through)
+problems = [];
+await evaluate(`localStorage.removeItem('ms_cart'); true`);
+await open('/compare/D002');
+await clickText('/Add to smart cart/');
+// open a second outlet's row and add it too (different restaurant)
+await evaluate(`(() => { const btns = [...document.querySelectorAll('button[aria-expanded="false"]')]; btns.slice(0, 6).forEach((b) => b.click()); return true; })()`);
+await sleep(800);
+await evaluate(`(() => { const adds = [...document.querySelectorAll('button')].filter((b) => /Add to smart cart/.test(b.innerText)); adds.forEach((b) => b.click()); return adds.length; })()`);
+let cart = await cartState();
+if (cart.length < 2) problems.push(`expected ≥2 cart lines from two outlets, got ${JSON.stringify(cart)}`);
+await open('/cart/items');
+await evaluate(`document.querySelector('button[aria-label="Increase"]').click(); true`);
+await sleep(300);
+cart = await cartState();
+const firstQty = Number(cart[0]?.split(' x').pop());
+if (firstQty < 2) problems.push(`increase did not raise quantity: ${JSON.stringify(cart)}`);
+await evaluate(`document.querySelector('button[aria-label="Decrease"]').click(); true`);
+await sleep(300);
+if (Number((await cartState())[0]?.split(' x').pop()) !== firstQty - 1) problems.push('decrease did not lower quantity');
+await clickText('/Compare basket across platforms/');
+const planShown = await waitFor(`/Best plan|Single-platform totals/.test(document.body.innerText) && /₹/.test(document.body.innerText)`);
+if (!planShown) problems.push('basket comparison did not show a plan with prices');
+await open('/cart/items'); // reload: the cart is saved in this browser
+if ((await cartState()).length < 2) problems.push('cart not kept after reload');
+const before = (await cartState()).length;
+await evaluate(`document.querySelector('button[aria-label^="Remove "]').click(); true`);
+await sleep(300);
+if ((await cartState()).length !== before - 1) problems.push('remove did not delete the line');
+await clickText('/^Clear$/');
+await sleep(300);
+if ((await cartState()).length !== 0 || !/smart cart is empty/i.test(await evaluate('document.body.innerText'))) problems.push('clear did not empty the cart');
+record('smart cart: add from compare, +/−, compare basket, saved on reload, remove, clear', problems);
+
+// ---------------------------------------------------------------- 4. Cook Yourself: ingredients (click-through)
+problems = [];
+await open('/deals?tab=cook');
+const chipsBefore = await evaluate(`document.querySelectorAll('[aria-label="Your ingredients"] button[aria-label^="Remove"]').length`);
+await evaluate(`(() => { const i = document.getElementById('ka-input'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'paneer'); i.dispatchEvent(new Event('input', { bubbles: true })); i.form.requestSubmit(); return true; })()`);
+await sleep(400);
+const chipsAfter = await evaluate(`document.querySelectorAll('[aria-label="Your ingredients"] button[aria-label^="Remove"]').length`);
+if (chipsAfter !== chipsBefore + 1) problems.push(`adding "paneer" changed chips ${chipsBefore} → ${chipsAfter}`);
+await evaluate(`document.querySelector('[aria-label="Your ingredients"] button[aria-label^="Remove"]').click(); true`);
+await sleep(300);
+if ((await evaluate(`document.querySelectorAll('[aria-label="Your ingredients"] button[aria-label^="Remove"]').length`)) !== chipsAfter - 1) problems.push('removing an ingredient did not work');
+await clickText('/Suggest what to cook/');
+if (!(await waitFor(`/You could prepare|You have/.test(document.body.innerText)`, 20000))) problems.push('no recipe suggestions after "Suggest what to cook"');
+record('cook yourself: add / remove ingredients, suggestions', problems);
+
+// ---------------------------------------------------------------- 5. Bill Scanner: file upload + drag & drop (needs --bills <dir>)
+const BILLS = arg('bills', null);
+if (BILLS) {
+  problems = [];
+  const { readFileSync } = await import('node:fs');
+  await open('/cart');
+  await send('DOM.enable');
+  const { root } = await send('DOM.getDocument', { depth: -1 });
+  const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: 'input[type="file"]:not([capture])' });
+  await send('DOM.setFileInputFiles', { nodeId, files: [join(BILLS, 'swiggy_multi_coupon.png')] });
+  if (!(await waitFor(`!!document.querySelector('img[alt="Preview of your uploaded bill"]')`))) problems.push('file picker: no preview');
+  await clickText('/Scan Bill/');
+  if (!(await waitFor(`/These details match my bill/.test(document.body.innerText)`, 45000))) problems.push('OCR did not reach the review step');
+  const values = await evaluate(`[...document.querySelectorAll('input')].map((i) => i.value).join(' | ')`);
+  if (!/Chicken Dum Biryani/.test(values)) problems.push(`review form missing extracted item: ${values.slice(0, 200)}`);
+  if (await evaluate(`[...document.querySelectorAll('button')].find((b) => /Compare across 5 platforms/.test(b.innerText)).disabled === false`)) problems.push('compare enabled before the user confirmed');
+  await evaluate(`[...document.querySelectorAll('input[type="checkbox"]')].find((c) => /match my bill/.test(c.closest('label')?.innerText || '')).click(); true`);
+  await clickText('/Compare across 5 platforms/');
+  if (!(await waitFor(`/simulated/i.test(document.body.innerText) && /₹/.test(document.body.innerText) && !/These details match my bill/.test(document.body.innerText)`, 45000))) problems.push('no comparison result after confirming');
+  // drag & drop a second bill onto the drop zone
+  await open('/cart');
+  const b64 = readFileSync(join(BILLS, 'zomato_single.png')).toString('base64');
+  await evaluate(`(() => { const bytes = Uint8Array.from(atob(${JSON.stringify(b64)}), (c) => c.charCodeAt(0)); const f = new File([bytes], 'zomato.png', { type: 'image/png' }); const dt = new DataTransfer(); dt.items.add(f); const zone = document.querySelector('.ms-bs-drop'); zone.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt })); zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); return true; })()`);
+  if (!(await waitFor(`!!document.querySelector('img[alt="Preview of your uploaded bill"]')`))) problems.push('drag & drop: no preview');
+  // an invalid file is refused before upload
+  await open('/cart');
+  await evaluate(`(() => { const f = new File(['these are notes, not a bill screenshot'], 'notes.txt', { type: 'text/plain' }); const dt = new DataTransfer(); dt.items.add(f); document.querySelector('.ms-bs-drop').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); return true; })()`);
+  await sleep(800);
+  if (await evaluate(`!!document.querySelector('img[alt="Preview of your uploaded bill"]')`)) problems.push('a .txt file was accepted');
+  if (!(await evaluate(`/Unsupported file\\. Upload a JPG/.test(document.body.innerText)`))) problems.push('no "Unsupported file" message for the invalid file');
+  record('bill scanner: pick file → OCR → review → confirm → compare; drag & drop; invalid file refused', problems);
+}
 }
 
 // ---------------------------------------------------------------- 3. PWA (needs the production build: vite preview)

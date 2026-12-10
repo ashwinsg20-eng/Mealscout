@@ -17,6 +17,12 @@ MealScout compares the **complete bill** for a dish across Swiggy, Zomato, EatCl
 | `scripts/` | dataset generator, cleaner, DB seed, admin creation, API-doc generator |
 | `documentation/` | feasibility study, architecture, DB schema, API (OpenAPI + Postman), security, testing, deployment, viva |
 
+**Project documents:** [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) · [DEMO_GUIDE.md](DEMO_GUIDE.md) · [TEST_REPORT.md](TEST_REPORT.md) · [PROJECT_STATUS.md](PROJECT_STATUS.md) · [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md)
+
+**Technologies:** React 18 + Vite + Tailwind CSS (PWA) · Node.js + Express + Mongoose · MongoDB 7 · Python 3 + FastAPI, RapidFuzz, TF-IDF / optional MiniLM embeddings, RapidOCR (local OCR on onnxruntime) · Chrome MV3 extension. No paid APIs are required.
+
+**Quick start (after the one-time setup in §1–3):** `powershell -ExecutionPolicy Bypass -File .\start-mealscout.ps1` starts MongoDB, the AI service, the API and the website, checks each one and opens http://localhost:5173. Stop everything with `.\start-mealscout.ps1 -Stop`.
+
 ---
 
 ## 1. Install the tools (Windows, one time)
@@ -120,7 +126,18 @@ cd frontend;   npm test; npm run build
 node --test extension/tests/adapters.test.mjs
 ```
 
+With the whole app running (`start-mealscout.ps1`), two more suites test the real thing, not mocks:
+
+```powershell
+cd backend; npm run test:live      # 19 workflows on the real DB, AI service and local OCR (creates + deletes its own test users)
+node scripts/e2e/ui-smoke.mjs      # real Chrome: 12 pages × phone/tablet/desktop × light/dark + Budget Finder click-through
+```
+
+Results and coverage: [TEST_REPORT.md](TEST_REPORT.md).
+
 ## 6. Demo script (≈10 min)
+
+Full presenter script with fallbacks: [DEMO_GUIDE.md](DEMO_GUIDE.md).
 
 1. Open the home page as a guest. Note the yellow **Demo mode** banner.
 2. Set the location to **Nerul** and search **"chiken biryani"** (typo on purpose).
