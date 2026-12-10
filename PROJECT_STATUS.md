@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 10 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 210 automated checks pass, 0 fail, 1 skipped (live admin sign-in test: waits for the owner to create an admin account). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
+_Last updated: 11 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 212 automated checks pass, 0 fail, 0 skipped (the admin tests now run with a temporary admin). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
 
 ## Test status (10 Dec 2026, Windows 11 laptop)
 
@@ -10,8 +10,8 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 - AI service pytest: **17/17**
 - Frontend vitest: **7/7**, and `vite build` succeeds
 - Extension: **1/1**
-- **Live workflows** on the running stack (`npm run test:live`): **19/19**, plus 1 skipped (admin sign-in; admin access *denial* is verified)
-- **Real Chrome** (`scripts/e2e/ui-smoke.mjs`): **72** page checks (12 pages × 3 sizes × light/dark) + **4** click-throughs (Budget Finder, Smart Cart, Cook Yourself, Bill Scanner)
+- **Live workflows** on the running stack (`npm run test:live`): **20/20**, including the full admin workflow (11 Dec) and admin access denial
+- **Real Chrome** (`scripts/e2e/ui-smoke.mjs`): **72** page checks (12 pages × 3 sizes × light/dark) + **4** click-throughs (Budget Finder, Smart Cart, Cook Yourself, Bill Scanner) + the **admin dashboard** check (8 tabs)
 - **PWA** on the production preview: **1/1**
 
 - **Database persistence:** a full stop → start cycle left all 31 collections unchanged, and a real account's saved data (preferences, favourites, locations, expenses) survived
@@ -24,8 +24,8 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 | Item | Status |
 |---|---|
 | Features, UI, pink Cook Yourself banner | Done; unchanged in the final round |
-| Automated tests | 210 pass / 0 fail / 1 skipped |
-| Admin account and admin tests | **Owner action.** No admin exists yet. Create one with `npm run create-admin` (private password), then run the admin tests (README §5): the live admin workflow (dashboard, users, restaurants, coupons, datasets, import preview) and the admin UI check (all 8 tabs). Alternatively `scripts/e2e/with-temp-admin.mjs` runs both with a throwaway admin. Access *denial* for guests and normal users is verified |
+| Automated tests | 212 pass / 0 fail / 0 skipped |
+| Admin account and admin tests | **Admin tests: pass (11 Dec 2026)** with a temporary admin created and removed by `scripts/e2e/with-temp-admin.mjs`: live admin workflow (dashboard, users, restaurants, coupons, menu, datasets, import preview) and the admin UI check (all 8 tabs). Cleanup verified: 5 users, 0 admins, no orphaned records. **Owner action:** create your own permanent admin with `npm run create-admin` (private password) when you want to use the dashboard |
 | Android PWA install | **Owner action:** DEMO_GUIDE §6 (USB + `adb reverse`, production preview) |
 | GitHub | Branch `feat/final-functionality` committed locally. **Owner action:** push (needs GitHub sign-in). `main` unchanged until a merge is approved |
 | Dependency advisories | 19 → 16: 3 fixed without breaking changes (uuid override). 16 need major upgrades, documented in KNOWN_LIMITATIONS §4 |

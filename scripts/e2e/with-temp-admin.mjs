@@ -21,6 +21,7 @@ if (!commands.length) {
   process.exit(2);
 }
 
+const childEnv = { ...process.env }; // before backend/.env is loaded: test commands must not inherit its secrets
 process.chdir(path.join(root, 'backend')); // backend/.env is read relative to here
 const { env } = await import(pathToUrl('backend/src/config/env.js'));
 if (env.isProd) throw new Error('Refusing to create a temporary admin with NODE_ENV=production');
@@ -37,11 +38,20 @@ await connectDB(env.MONGODB_URI);
 const admin = await User.create({ name: 'Temporary Test Admin', email, passwordHash: await hashPassword(password), role: 'admin', emailVerified: true });
 console.log(`Temporary admin created (${email}); password is random and not shown.`);
 
+// Loading backend modules here updates their last-access time on Windows, which can make the dev API's
+// `node --watch` restart a moment later. Let any such restart happen and finish before the tests start.
+await new Promise((r) => setTimeout(r, 5000));
+for (let i = 0; i < 60; i++) {
+  const ok = await fetch(`${API}/ready`).then((r) => r.ok, () => false);
+  if (ok) break;
+  await new Promise((r) => setTimeout(r, 1000));
+}
+
 let failed = 0;
 try {
   for (const cmd of commands) {
     console.log(`\n$ ${cmd}`);
-    const r = spawnSync(cmd, { cwd: root, shell: true, stdio: 'inherit', env: { ...process.env, LIVE_ADMIN_EMAIL: email, LIVE_ADMIN_PASSWORD: password } });
+    const r = spawnSync(cmd, { cwd: root, shell: true, stdio: 'inherit', env: { ...childEnv, LIVE_ADMIN_EMAIL: email, LIVE_ADMIN_PASSWORD: password } });
     if (r.status !== 0) failed++;
   }
 } finally {
@@ -66,9 +76,16 @@ try {
   } catch {
     /* fall through to the direct delete */
   }
-  if (!deletedViaApi) await User.deleteOne({ _id: admin._id });
-  // 2) test artefacts the account created or that a failed run may have left behind
+  // The app refuses to delete the last admin account (a safety rule), which a temporary admin usually is.
+  // Then do the same cascade directly: every per-user collection, then the user.
   const db = mongoose.connection.db;
+  if (!deletedViaApi) {
+    for (const c of ['sessions', 'authtokens', 'savedlocations', 'favorites', 'searchhistories', 'alerts', 'notifications', 'expenses', 'budgets', 'billscans']) {
+      await db.collection(c).deleteMany({ userId: admin._id });
+    }
+    await User.deleteOne({ _id: admin._id });
+  }
+  // 2) test artefacts the account created or that a failed run may have left behind
   const logs = await db.collection('importlogs').deleteMany({ adminId: admin._id });
   const coupons = await db.collection('coupons').deleteMany({ code: /^E2E-\d+$/ });
   const rests = await db.collection('restaurants').find({ restaurantId: /^E2E-R-\d+$/ }, { projection: { restaurantId: 1 } }).toArray();

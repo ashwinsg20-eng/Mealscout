@@ -366,20 +366,20 @@ test('admin: dashboard, users, restaurants, menu, coupons, datasets, import prev
   // user management: suspend ends the user's session and blocks sign-in; reactivate restores it; no self-suspension
   const users = (await adm('GET', '/admin/users?limit=100')).data.users;
   const bobRow = users.find((u) => u.email === Bm.email);
-  assert.ok(bobRow, 'test user listed for the admin');
+  assert.ok(bobRow?.id, 'test user listed for the admin (with its id)');
   assert.equal(bobRow.passwordHash, undefined, 'password hashes are never listed');
   const b2 = client();
   await b2('GET', '/auth/csrf');
   assert.equal((await b2('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 200);
-  assert.equal((await adm('PUT', `/admin/users/${bobRow._id}/status`, { status: 'suspended' })).status, 200);
+  assert.equal((await adm('PUT', `/admin/users/${bobRow.id}/status`, { status: 'suspended' })).status, 200);
   assert.equal((await b2('GET', '/auth/profile')).status, 401, 'suspension ends the existing session');
   assert.equal((await client()('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 401, 'suspended user cannot sign in');
-  assert.equal((await adm('PUT', `/admin/users/${bobRow._id}/status`, { status: 'active' })).status, 200);
+  assert.equal((await adm('PUT', `/admin/users/${bobRow.id}/status`, { status: 'active' })).status, 200);
   const b3 = client();
   await b3('GET', '/auth/csrf');
   assert.equal((await b3('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 200, 'reactivated user can sign in');
   await b3('POST', '/auth/logout');
-  assert.equal((await adm('PUT', `/admin/users/${me._id}/status`, { status: 'suspended' })).status, 400, 'an admin cannot suspend themself');
+  assert.equal((await adm('PUT', `/admin/users/${me.id}/status`, { status: 'suspended' })).status, 400, 'an admin cannot suspend themself');
 
   // restaurant management: create, find, disable / enable, refuse unconfirmed delete, delete (test data only)
   const rid = `E2E-R-${stamp}`;

@@ -309,9 +309,8 @@ if (ADMIN) {
       await evaluate(`[...document.querySelectorAll('[role=tab]')].find((b) => b.innerText.trim().toLowerCase() === ${JSON.stringify(tab)})?.click()`);
       const shown = await until(`[...document.querySelectorAll('[role=tab]')].find((b) => b.innerText.trim().toLowerCase() === ${JSON.stringify(tab)})?.getAttribute('aria-selected') === 'true' && !document.querySelector('[aria-busy="true"], .animate-pulse, .ms-skel')`);
       if (!shown) problems.push(`tab "${tab}" did not finish loading`);
-      await sleep(800);
-      const body = await evaluate(`document.querySelector('main')?.innerText.length || 0`);
-      if (body < 80) problems.push(`tab "${tab}" looks empty`);
+      // analytics and dataset statistics take 1-2 s to compute: wait for real content, not a fixed delay
+      if (!(await until(`(document.querySelector('main')?.innerText.length || 0) >= 150 && !/^\s*Loading/i.test(document.querySelector('[role=tablist]')?.nextElementSibling?.innerText || '')`))) problems.push(`tab "${tab}" looks empty`);
     }
     await evaluate(`fetch('/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': decodeURIComponent((document.cookie.match(/ms_csrf=([^;]+)/) || [])[1] || '') } }).then((r) => r.status)`);
     await open('/admin');

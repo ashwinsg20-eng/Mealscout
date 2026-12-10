@@ -70,3 +70,63 @@ The AI service alone needs about 350 MB of RAM with OCR. Very small free instanc
 - `frontend/nginx.conf`: `client_max_body_size 11m`. nginx's default of 1 MB would have rejected most bill screenshots (the app allows 10 MB) with HTTP 413.
 - `ai-service/Dockerfile`: also installs `requirements-ocr.txt`, so the Bill Scanner's OCR works in the container (the image previously had no OCR).
 - `backend/Dockerfile`, `frontend/Dockerfile`: `npm ci` instead of `npm install`, so images use the exact tested lockfile versions.
+
+## 9. Plan: run MealScout in the cloud for your phone (11 Dec 2026, not started)
+
+Goal: open MealScout on an Android phone over HTTPS and install it as a PWA, with the laptop switched off. Nothing below has been created, bought or deployed. Each step marked **Approval** waits for you. Free-tier terms were checked on 11 Dec 2026 from public sources. They change often, so re-check them on the provider's own page before signing up.
+
+### Option A (recommended to try first): one free cloud VM, ₹0/month
+
+Run the existing `docker compose` stack (all four parts, including MongoDB) on an **Oracle Cloud Always Free** Arm VM.
+
+- **Why it fits:** the stack needs about 1.5 GB of RAM, and the free Arm allowance is far larger: reported as cut from 4 OCPU / 24 GB to **2 OCPU / 12 GB** in mid-2026. MongoDB stays inside the VM, so there is **no `mongodb+srv://` URI and no mongoose 9 upgrade** (§4.1). It is the same setup that is tested locally.
+- **HTTPS for the PWA:** a free DuckDNS subdomain (for example `yourname.duckdns.org`) plus **Caddy** on the VM, which obtains and renews a Let's Encrypt certificate automatically and forwards to the website container (`127.0.0.1:8080`). One origin, as §2 requires.
+- **Catches:**
+  - Sign-up asks for a credit/debit card for identity checks. Stay on the free tier, with no upgrade to pay-as-you-go.
+  - Free Arm capacity is often "out of capacity" in popular regions, so several attempts may be needed.
+  - Oracle can reclaim Always Free VMs that sit idle.
+  - You maintain the VM (updates, backups).
+- **Backups:** a daily `backup_db.mjs` / `mongodump` from cron into the VM's free block storage, plus an occasional copy downloaded to your laptop.
+
+### Option B (fallback, reliable): small paid VPS, about ₹400–1,000/month
+
+Same setup as A on any VPS with **2 GB of RAM**. Reported Oct–Nov 2026 prices: Indian providers from about ₹360/month plus GST, Vultr about $10, DigitalOcean Bangalore about $12 (1 vCPU / 2 GB). Always on, no capacity hunting, no cold starts. Compare **renewal** prices, not introductory multi-year prices.
+
+### Option C (no card, but slow): Render free + MongoDB Atlas free
+
+The website as a free static site, and the API and AI service as two free web services (512 MB RAM, 0.1 CPU), with the data in an **Atlas M0** free cluster (512 MB storage; MealScout uses about 206 MB today).
+
+- **Not recommended for daily use:**
+  - Free services **sleep after 15 minutes** and take about a minute to wake. With two services, the first request after a break can take one to two minutes.
+  - 750 free hours a month are shared by the workspace.
+  - OCR may exceed 512 MB.
+  - There is no persistent disk.
+  - Atlas M0 has no backups.
+- **Needs code work first:** the **mongoose 8 → 9 major upgrade** (§4.1) and a same-origin `/api` rewrite on the static site.
+
+### Steps for Option A (each "you" step is done by you, privately)
+
+1. **Approval:** choose A (or B/C).
+2. You create the cloud account (and the DuckDNS subdomain). Keep all passwords and keys to yourself. I never need them in chat.
+3. Create an Ubuntu Arm VM and open ports 80/443 only (not 5000/8000/27017).
+4. Install Docker; `git clone` the repository (after `feat/final-functionality` is merged or checked out).
+5. Create `backend/.env` on the VM from §3: `NODE_ENV=production`, new random `JWT_SECRET`/cookie secrets, `CLIENT_ORIGIN=https://<your domain>`. It is never committed.
+6. `docker compose up -d --build`, then put Caddy in front: `<your domain> { reverse_proxy 127.0.0.1:8080 }`.
+7. Data:
+   - **Approval:** either copy the current local database with `backup_db.mjs` (keeps today's users, favourites, history), or start fresh with the seed dataset.
+8. `npm run create-admin` on the VM with your private password; turn on admin 2FA (required in production).
+9. Smoke test from the laptop: `/api/ready`, sign-up/login, Budget Finder, Bill Scanner.
+10. On the phone, open `https://<your domain>` in Chrome, then use **Add to Home screen / Install app**.
+11. Set up the daily backup cron and test one restore.
+
+### Costs and approvals summary
+
+| Item | A | B | C |
+|---|---|---|---|
+| Monthly cost | ₹0 | about ₹400–1,000 | ₹0 |
+| Card needed | Yes (verification) | Yes | No (Render free), No (Atlas M0) |
+| Always on | Yes | Yes | No (sleeps) |
+| Code changes before deploy | None | None | mongoose 9 upgrade + rewrite |
+| Your approvals | provider, account, data choice | provider, payment, data choice | provider, mongoose 9 upgrade, data choice |
+
+The domain is free with DuckDNS. A custom `.in`/`.com` domain is optional, at about ₹500–1,000 a year.
