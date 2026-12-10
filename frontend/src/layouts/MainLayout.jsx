@@ -97,6 +97,27 @@ export default function MainLayout() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
   const heroHeader = isHome && !scrolled;
+  // PWA install: keep the browser's install event so the footer can offer "Install the app".
+  const [installEvt, setInstallEvt] = useState(null);
+  useEffect(() => {
+    const onPrompt = (e) => {
+      e.preventDefault();
+      setInstallEvt(e);
+    };
+    const onInstalled = () => setInstallEvt(null);
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+  const install = async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    await installEvt.userChoice.catch(() => {});
+    setInstallEvt(null);
+  };
   // Mobile bottom tabs, each mapped to an existing route.
   const tabs = [
     ['/', 'Home', House, (p) => p === '/'],
@@ -249,6 +270,11 @@ export default function MainLayout() {
               <li><Link to="/cart">Bill scanner</Link></li>
               <li><Link to="/cart/items">Smart cart</Link></li>
               <li><Link to="/extension">Browser extension</Link></li>
+              {installEvt && (
+                <li>
+                  <button type="button" onClick={install} className="hover:underline">Install the app</button>
+                </li>
+              )}
             </ul>
           </div>
           <div>

@@ -2,6 +2,7 @@ import rateLimit from 'express-rate-limit';
 import crypto from 'node:crypto';
 import { safeEqual } from '../security/tokens.js';
 import { ApiError } from '../utils/http.js';
+import { env } from '../config/env.js';
 import { stripDangerousKeys } from '../utils/sanitize.js';
 
 export function sanitizeInput(req, _res, next) {
@@ -41,9 +42,14 @@ export function csrfProtection(req, _res, next) {
 
 // ---------- Rate limits ----------
 const handler = (_req, res) => res.status(429).json({ error: { code: 'RATE_LIMITED', message: 'Too many requests, please slow down.' } });
+// Browsing limits (global / compare / AI) are production values. On a local development machine every
+// request comes from one IP (the demo laptop), and one page view makes 6–10 API calls, so 600 per
+// 15 min can lock a live demo out. Outside production they are 5× higher. Security-sensitive limits
+// (login, register, password reset, OCR, video quota) are identical in every environment.
+const browse = (n) => (env.isProd ? n : n * 5);
 // The liveness probe (/api/health: no data, no auth) is exempt so a busy client is never told the
 // server is down. Mounted under /api, so req.path is '/health'.
-export const globalLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => req.method === 'GET' && req.path === '/health', handler });
+export const globalLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: browse(600), standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => req.method === 'GET' && req.path === '/health', handler });
 export const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -53,8 +59,8 @@ export const loginLimiter = rateLimit({
   keyGenerator: (req) => `${req.ip}|${String(req.body?.email || '').toLowerCase()}`,
   handler,
 });
-export const aiLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
-export const compareLimiter = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false, handler });
+export const aiLimiter = rateLimit({ windowMs: 60 * 1000, limit: browse(30), standardHeaders: 'draft-7', legacyHeaders: false, handler });
+export const compareLimiter = rateLimit({ windowMs: 60 * 1000, limit: browse(120), standardHeaders: 'draft-7', legacyHeaders: false, handler });
 // YouTube lookups cost API quota (a search = 100 of 10,000 daily units): keep them per-user-intent.
 export const videoLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
 // Bill OCR is CPU-heavy (local model): 12 scans per 10 minutes per client.

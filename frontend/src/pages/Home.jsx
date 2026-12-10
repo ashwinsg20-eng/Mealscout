@@ -154,7 +154,7 @@ function BudgetFinder({ location, onNeedLocation }) {
   const status =
     !location ? 'Set a delivery location to check meals near you.'
     : count.state === 'loading' ? `Checking meals near ${location.label}…`
-    : count.state === 'error' ? (count.down ? 'MealScout server is not running. Start the backend; this re-checks automatically.' : `${count.msg}.`)
+    : count.state === 'error' ? (count.down ? 'MealScout server is not running. Start the backend; this re-checks automatically.' : `${count.msg.replace(/[.!?]*$/, '')}.`)
     : count.state === 'ok' ? (count.n ? `${count.n >= 60 ? '60+' : count.n} meal${count.n === 1 ? '' : 's'} near ${location.label} fit, after fees & coupons` : `No meals fit ₹${budget} near ${location.label} yet. Try a higher budget.`)
     : '';
 
