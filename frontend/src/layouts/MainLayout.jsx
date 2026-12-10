@@ -4,7 +4,7 @@ import { MapPin, ShoppingBasket, Bell, Moon, Sun, House, Compass, ArrowLeftRight
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLocationCtx } from '../context/LocationContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { api } from '../services/api.js';
+import { api, isServerDown } from '../services/api.js';
 import LocationPicker from '../components/LocationPicker.jsx';
 import { AnimatedLogoMark } from '../components/home/HeroVisuals.jsx';
 
@@ -60,10 +60,17 @@ export default function MainLayout() {
       clearTimeout(timer);
       api
         .get('/health', { timeout: 8000 })
-        .then((r) => alive && setDataMode(r.data?.dataMode || 'demo'))
+        .then((r) => {
+          if (!alive) return;
+          setDataMode((prev) => {
+            // tell widgets that failed while the API was down (e.g. Smart Budget Finder) to re-check
+            if (prev === 'offline') window.dispatchEvent(new Event('ms:server-up'));
+            return r.data?.dataMode || 'demo';
+          });
+        })
         .catch((e) => {
           if (!alive) return;
-          if (!e.response) setDataMode('offline');
+          if (isServerDown(e)) setDataMode('offline');
           timer = setTimeout(check, 5000);
         });
     };

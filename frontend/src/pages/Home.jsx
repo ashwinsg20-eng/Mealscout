@@ -5,7 +5,7 @@ import { MapPin, Sparkles, Receipt, Puzzle, ArrowRight, Loader2, Lock } from 'lu
 import SearchBar from '../components/SearchBar.jsx';
 import FoodArt, { hasFoodArt } from '../components/home/FoodArt.jsx';
 import { DemoPill, FoodComposition, PlatformMarks, PLATFORM_IDS, RadarIcon, XRayIcon, MealMatchIcon, MealLensIcon } from '../components/home/HeroVisuals.jsx';
-import { api, locParams } from '../services/api.js';
+import { api, locParams, isServerDown, errMsg } from '../services/api.js';
 import { useLocationCtx } from '../context/LocationContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { Stars, DietDot, Skeleton, Section } from '../components/ui.jsx';
@@ -75,6 +75,12 @@ function BudgetFinder({ location, onNeedLocation }) {
   const outRef = useRef(null);
   const nav = useNavigate();
   const [count, setCount] = useState({ state: 'idle' });
+  const [attempt, setAttempt] = useState(0); // bump to re-run the meal-count check (Retry / server back up)
+  useEffect(() => {
+    const again = () => setAttempt((a) => a + 1);
+    window.addEventListener('ms:server-up', again);
+    return () => window.removeEventListener('ms:server-up', again);
+  }, []);
 
   useEffect(() => {
     const el = inputRef.current;
@@ -139,16 +145,16 @@ function BudgetFinder({ location, onNeedLocation }) {
     api
       .get('/deals', { params: { ...locParams(location), budget, limit: 60 } })
       .then((r) => alive && setCount({ state: 'ok', n: r.data.deals.length }))
-      .catch(() => alive && setCount({ state: 'error' }));
+      .catch((e) => alive && setCount({ state: 'error', down: isServerDown(e), msg: errMsg(e, 'Could not check meals right now') }));
     return () => {
       alive = false;
     };
-  }, [budget, location]);
+  }, [budget, location, attempt]);
 
   const status =
     !location ? 'Set a delivery location to check meals near you.'
     : count.state === 'loading' ? `Checking meals near ${location.label}…`
-    : count.state === 'error' ? "Couldn't check right now. You can still search."
+    : count.state === 'error' ? (count.down ? 'MealScout server is not running. Start the backend; this re-checks automatically.' : `${count.msg}.`)
     : count.state === 'ok' ? (count.n ? `${count.n >= 60 ? '60+' : count.n} meal${count.n === 1 ? '' : 's'} near ${location.label} fit, after fees & coupons` : `No meals fit ₹${budget} near ${location.label} yet. Try a higher budget.`)
     : '';
 
@@ -189,6 +195,11 @@ function BudgetFinder({ location, onNeedLocation }) {
       <p className="mt-2 flex min-h-[18px] items-center gap-1.5 text-[11.5px] text-white/85" aria-live="polite">
         {count.state === 'loading' && <Loader2 className="h-3 w-3 animate-spin" aria-hidden />}
         {status}
+        {count.state === 'error' && (
+          <button type="button" onClick={() => setAttempt((a) => a + 1)} className="ms-tap ml-1 font-bold text-[#D9F99D] underline underline-offset-2">
+            Retry
+          </button>
+        )}
       </p>
       <button onClick={go} className="ms-tap mt-3 flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#D9F99D] text-[15px] font-bold text-[#163D2B] shadow-[0_6px_16px_-8px_rgba(217,249,157,0.8)] hover:brightness-105">
         Find meals for me <span aria-hidden>→</span>

@@ -38,7 +38,11 @@ export async function ensureCsrf() {
   if (!readCookie('ms_csrf')) await api.get('/auth/csrf');
 }
 
+/** True when the API process itself is unreachable: no HTTP response, or the dev proxy's typed 503. */
+export const isServerDown = (e) => !e?.response || e.response.data?.error?.code === 'API_UNREACHABLE';
+
 export const errMsg = (e, fallback = 'Something went wrong') => {
+  if (e?.response?.data?.error?.code === 'API_UNREACHABLE') return 'Cannot reach the MealScout server';
   const d = e?.response?.data?.error;
   if (d?.details?.length) return `${d.message}: ${d.details.map((x) => x.message).join(', ')}`;
   return d?.message || (e?.code === 'ECONNABORTED' ? 'The server took too long to respond' : e?.message === 'Network Error' ? 'Cannot reach the MealScout server' : fallback);
