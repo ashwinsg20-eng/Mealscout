@@ -52,6 +52,6 @@ This is an academic project. It uses no paid APIs, no commercial partnerships an
 - **Optional MongoDB peer:** after the uuid override, `npm ls` flags `gcp-metadata@6` where the MongoDB driver's *optional* peer asks for `^5`. The driver loads it only for Google Cloud credential authentication, which MealScout does not use (it signs in with a URI and password). The mongoose 9 upgrade removes the mismatch.
 - **Docker images not built locally:** Docker is not installed on the development laptop; see [DEPLOYMENT.md](DEPLOYMENT.md).
 - **Single instance:** rate limits and caches live in memory, which is fine on one server but needs Redis for more than one.
-- **Development file watching:** the dev API (`node --watch`) restarts when a source file changes. Inside a OneDrive folder, OneDrive sync can trigger an extra restart a few seconds after an edit. Don't edit code during a demo (see DEMO_GUIDE).
+- **Development file watching:** the dev API (`node --watch`) restarts when a source file changes. The project was moved out of OneDrive to `C:\dev\mealscout` on 10 Dec 2026: inside OneDrive, sync caused extra restarts and restored `node_modules` files that npm had removed. Keep it outside synced folders. Don't edit code during a demo (see DEMO_GUIDE).
 - **Services started from another program's session** (for example an automation tool) can stop when that session ends. Start the app yourself with `start-mealscout.ps1`.
 - **Rate limits** are production values in production. In development, browsing limits are 5× higher so one demo laptop cannot lock itself out.

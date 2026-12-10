@@ -102,6 +102,7 @@ Click-through workflows (phone size, real clicks and real API calls):
 | 10 | No in-app way to install the PWA | Footer shows "Install the app" when the browser offers installation | **Not automated:** the browser fires the install event only for a real user on a real profile. Installability criteria are verified by the PWA check |
 | 11 | Budget Finder error text ended with ".." | Punctuation normalised | Rule checked on three messages |
 | 12 | **Blank white screen at localhost:5173.** The app had no error boundary, so any exception thrown while rendering unmounted the whole page. Saved browser data in an unexpected shape could cause one: for example, a saved bill scan without `items` crashed Recent Scans. A service worker left over from a production build on the same origin could also serve stale, cache-first copies of dev modules | Root `AppErrorBoundary` shows the error with **Reload** and **Reset saved data** buttons. Saved cart, location, recent-search and bill-scan data is validated on read. The dev server unregisters any service worker and clears its caches | Reproduced in Chrome with corrupted localStorage (blank page before the fix, renders after); vitest; UI suite |
+| 13 | **Smart Budget Finder stuck on "MealScout server is not running"** after the backend stopped and restarted while the page was open. The page re-checked the server only when its *own* start-up health check had failed, or on window focus, which the VS Code Simple Browser may never fire. An outage that began after the page loaded was never followed up, so the promised automatic re-check never happened, and the offline banner did not appear | Any API request that finds the server unreachable fires `ms:server-down`. The layout then shows the banner, re-checks every 5 s, and fires `ms:server-up` on recovery, so the Budget Finder reloads itself. Cancelled requests and the health check itself are excluded (no feedback loop) | Chrome reproduction: stop backend → move slider → restart backend → wait 25 s without touching the page. Before: still "server is not running". After: "60+ meals near Nerul … fit" |
 
 ## 6. Not verified (and why)
 
@@ -127,3 +128,16 @@ Click-through workflows (phone size, real clicks and real API calls):
 | **User data across restart** | Throwaway account created; Jain preference, a favourite, a saved location and a Meal Lens expense saved → all services stopped (ports confirmed down) and started → fresh sign-in | **7/7 pass**: login works, preference, favourite, location and expense all present; account then deleted and its sign-in refused |
 | Deployment preparation | Dockerfiles, compose, nginx reviewed (not deployed; Docker is not installed here, so images were not built) | 2 container bugs fixed: nginx 1 MB upload limit (bill screenshots → 413) and OCR missing from the AI image. Builds use `npm ci`. See DEPLOYMENT.md |
 
+## 8. Migration out of OneDrive (10 Dec 2026)
+
+MealScout moved from the OneDrive folder to `C:\dev\mealscout` (FabSmart was copied to `C:\dev\FabSmart`). The OneDrive copies are kept, untouched, as backups.
+
+| Check | Result |
+|---|---|
+| Backups before copying | Git bundles of both repositories (all branches, verified), full database export (31 files, 194 MB), per-collection counts; in `C:\dev\_migration-backup` |
+| Copy | robocopy: MealScout 1,143 files (755 MB), FabSmart 1,117 files; 0 failures. Rebuildable folders (`node_modules`, `.venv`, caches) excluded and reinstalled |
+| Git | Same HEAD, branches (`main`, `feat/final-functionality`, `feat/cook-hero-pink-redesign`) and `origin` remote; `git fsck` clean; working tree clean |
+| Dependencies | `npm ci` backend/frontend; Python venv recreated from the exact old package list (54 packages, 0 differences). The OneDrive-restored stale packages are gone: node-cron uses uuid 11.1.1, no extraneous packages |
+| **Database** | MongoDB `validate()` passes on all 30 collections. **29/30 collections have identical counts.** `auditlogs` has 9 more entries, all created after the migration by the test runs (register/login/account deletion); all 73 earlier entries are present |
+| Absolute paths | None in scripts or configuration; `start-mealscout.ps1` finds its own folder. Docs updated to the new location |
+| Tests from `C:\dev\mealscout` | Backend 89/89 · AI 17/17 · frontend 7/7 + build · extension 1/1 · live 19/19 (+1 admin skipped) · UI 75/75 + Bill Scanner flow |

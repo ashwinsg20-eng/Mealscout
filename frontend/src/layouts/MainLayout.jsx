@@ -53,24 +53,31 @@ export default function MainLayout() {
   // Health check with recovery: only a real network failure (no HTTP response) counts as offline;
   // while offline it re-checks every 5 s and on focus / reconnect, so a backend restart or a brief
   // outage clears the banner by itself instead of sticking until a full page reload.
+  // Any other request that finds the API unreachable fires "ms:server-down" (services/api.js), which starts
+  // the same loop, so an outage that begins after the page loaded is also detected and recovered from.
   useEffect(() => {
     let alive = true;
     let timer;
+    let recovering = false; // the API was found unreachable; announce "ms:server-up" once it answers again
     const check = () => {
       clearTimeout(timer);
       api
         .get('/health', { timeout: 8000 })
         .then((r) => {
           if (!alive) return;
-          setDataMode((prev) => {
+          setDataMode(r.data?.dataMode || 'demo');
+          if (recovering) {
+            recovering = false;
             // tell widgets that failed while the API was down (e.g. Smart Budget Finder) to re-check
-            if (prev === 'offline') window.dispatchEvent(new Event('ms:server-up'));
-            return r.data?.dataMode || 'demo';
-          });
+            window.dispatchEvent(new Event('ms:server-up'));
+          }
         })
         .catch((e) => {
           if (!alive) return;
-          if (isServerDown(e)) setDataMode('offline');
+          if (isServerDown(e)) {
+            recovering = true;
+            setDataMode('offline');
+          }
           timer = setTimeout(check, 5000);
         });
     };
@@ -78,13 +85,20 @@ export default function MainLayout() {
     const onWake = () => {
       if (document.visibilityState !== 'hidden') check();
     };
+    const onDown = () => {
+      if (recovering) return; // a re-check loop is already running
+      recovering = true;
+      check();
+    };
     window.addEventListener('online', onWake);
     window.addEventListener('focus', onWake);
+    window.addEventListener('ms:server-down', onDown);
     return () => {
       alive = false;
       clearTimeout(timer);
       window.removeEventListener('online', onWake);
       window.removeEventListener('focus', onWake);
+      window.removeEventListener('ms:server-down', onDown);
     };
   }, []);
   // Home: the header sits transparently on the sunset hero, gaining a solid background once scrolled.

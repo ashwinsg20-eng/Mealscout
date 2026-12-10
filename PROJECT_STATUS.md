@@ -31,7 +31,8 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 | Dependency advisories | 19 → 16: 3 fixed without breaking changes (uuid override). 16 need major upgrades, documented in KNOWN_LIMITATIONS §4 |
 | User data persistence | Verified: a real account's preferences, favourites, saved locations and expenses survive a full restart |
 | Online deployment | Prepared, **not deployed**: DEPLOYMENT.md (settings, must-do upgrades, data migration, hosting shapes). Container bugs fixed. Hosting/database/email accounts need owner approval |
-| Daily start/stop | DEMO_GUIDE §5 |
+| Daily start/stop | DEMO_GUIDE §5, from `C:\dev\mealscout` |
+| Location | **Moved out of OneDrive to `C:\dev\mealscout` (10 Dec 2026).** Git history, branches, `.env` files and the database were verified after the move (TEST_REPORT §8). The OneDrive copy is a backup only; delete it only after you approve |
 
 ## Feature status
 

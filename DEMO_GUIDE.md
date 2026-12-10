@@ -17,7 +17,7 @@ A 12–15 minute presentation script, with a checklist for before the demo and a
    .\ai-service\.venv\Scripts\python.exe -I ai-service\tests\fixtures\make_bills.py "$env:USERPROFILE\Desktop\mealscout-demo-bills"
    ```
 6. **Warm up:** open the Home page, set the location to **Nerul**, and scan one bill. The OCR model loads on the first scan, which takes a few extra seconds.
-7. **Don't edit code during the demo.** The dev server restarts on file changes (OneDrive sync can also trigger this).
+7. **Don't edit code during the demo.** The dev server restarts on file changes (a sync tool such as OneDrive can also trigger this; the project now lives outside OneDrive in `C:\dev\mealscout`).
 8. Optional proof: `cd backend; npm run test:live` (about 1 minute) shows 19 passing live workflows (20 with admin credentials set).
 
 ## 2. Script
@@ -61,7 +61,7 @@ See [documentation/VIVA_GUIDE.md](documentation/VIVA_GUIDE.md). Short answers to
 
 ## 5. Daily use: start and stop
 
-Run these in PowerShell, from the project folder (`...\MealScout\mealscout`).
+Run these in PowerShell, from the project folder `C:\dev\mealscout` (moved out of OneDrive on 10 Dec 2026; the old OneDrive copy is a backup only, so don't run it).
 
 | Task | Command |
 |---|---|

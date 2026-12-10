@@ -30,6 +30,10 @@ api.interceptors.response.use(
         window.dispatchEvent(new Event('ms:logged-out'));
       }
     }
+    // Any request that finds the API unreachable starts the layout's recovery loop (banner + 5 s re-checks,
+    // then "ms:server-up" so widgets such as the Smart Budget Finder reload by themselves).
+    // The health check itself is excluded (it runs that loop), and so are cancelled requests.
+    if (!axios.isCancel(error) && !url.includes('/health') && isServerDown(error)) window.dispatchEvent(new Event('ms:server-down'));
     return Promise.reject(error);
   },
 );
