@@ -10,12 +10,12 @@ All numbers below come from the final run after all fixes. Nothing has been esti
 |---|---|---|---|---|
 | Backend unit + API | Algorithms (bill, coupons, ranking, geo, split, group planner, bill parser, moods, recipes), security, full HTTP API on an in-memory MongoDB | 89 | 0 | 0 |
 | AI service (pytest) | Normalisation, fuzzy + semantic matching, query parser, API endpoints, OCR on synthetic bills | 17 | 0 | 0 |
-| Frontend (vitest) | Number/price formatting, post-login redirect safety | 5 | 0 | 0 |
+| Frontend (vitest) | Number/price formatting, post-login redirect safety, malformed saved browser data | 7 | 0 | 0 |
 | Browser extension | Platform domain adapters | 1 | 0 | 0 |
 | **Live workflows** | Real HTTP against the running stack: **real seeded MongoDB, real Python AI service, real local OCR** | 18 | 0 | 1 |
 | **Real-browser UI** | Installed Chrome: 12 pages × phone / tablet / desktop × light / dark (72 checks), plus 4 click-through workflows (Budget Finder, Smart Cart, Cook Yourself ingredients, Bill Scanner) | 76 | 0 | 0 |
 | PWA | Production build: manifest, icons, service worker, offline reload | 1 | 0 | 0 |
-| **Total** | | **207** | **0** | **1** |
+| **Total** | | **209** | **0** | **1** |
 
 The skipped test is the live **admin** workflow. It needs an admin account, and none exists in the local database yet (see §5). The admin API is still covered by the in-memory suite: role checks, dataset tools and coupon/menu management.
 
@@ -100,6 +100,7 @@ Click-through workflows (phone size, real clicks and real API calls):
 | 9 | Demo lock-out risk: global limit of 600 requests / 15 min per IP, with 6–10 calls per page view on one laptop | Browsing limits are 5× higher outside production; login/register/OCR limits are unchanged | UI suite (73 pages without a 429) |
 | 10 | No in-app way to install the PWA | Footer shows "Install the app" when the browser offers installation | **Not automated:** the browser fires the install event only for a real user on a real profile. Installability criteria are verified by the PWA check |
 | 11 | Budget Finder error text ended with ".." | Punctuation normalised | Rule checked on three messages |
+| 12 | **Blank white screen at localhost:5173.** The app had no error boundary, so any exception thrown while rendering unmounted the whole page. Saved browser data in an unexpected shape could cause one: for example, a saved bill scan without `items` crashed Recent Scans. A service worker left over from a production build on the same origin could also serve stale, cache-first copies of dev modules | Root `AppErrorBoundary` shows the error with **Reload** and **Reset saved data** buttons. Saved cart, location, recent-search and bill-scan data is validated on read. The dev server unregisters any service worker and clears its caches | Reproduced in Chrome with corrupted localStorage (blank page before the fix, renders after); vitest; UI suite |
 
 ## 6. Not verified (and why)
 

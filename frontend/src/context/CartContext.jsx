@@ -7,7 +7,9 @@ const KEY = 'ms_cart';
 export function CartProvider({ children }) {
   const [items, setItems] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(KEY)) || [];
+      const v = JSON.parse(localStorage.getItem(KEY));
+      // Drop anything that is not a well-formed cart line (old formats, hand-edited storage).
+      return Array.isArray(v) ? v.filter((i) => i && typeof i === 'object' && Number.isFinite(i.quantity) && i.quantity > 0) : [];
     } catch {
       return [];
     }

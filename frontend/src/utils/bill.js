@@ -171,7 +171,8 @@ const GUEST_KEY = 'ms_bill_scans';
 export const guestScans = {
   list() {
     try {
-      return JSON.parse(localStorage.getItem(GUEST_KEY)) || [];
+      const v = JSON.parse(localStorage.getItem(GUEST_KEY));
+      return Array.isArray(v) ? v.filter((s) => s && typeof s === 'object' && typeof s._id === 'string' && Array.isArray(s.items)) : [];
     } catch {
       return [];
     }

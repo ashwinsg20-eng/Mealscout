@@ -13,9 +13,18 @@ const read = (k, d) => {
   }
 };
 
+// A usable saved location is an object with numeric coordinates; anything else is ignored.
+const validLoc = (l) => !!l && typeof l === 'object' && Number.isFinite(l.lat) && Number.isFinite(l.lng);
+
 export function LocationProvider({ children }) {
-  const [location, setLoc] = useState(() => read(KEY, null));
-  const [recent, setRecent] = useState(() => read(RECENT, []));
+  const [location, setLoc] = useState(() => {
+    const l = read(KEY, null);
+    return validLoc(l) ? l : null;
+  });
+  const [recent, setRecent] = useState(() => {
+    const r = read(RECENT, []);
+    return Array.isArray(r) ? r.filter(validLoc) : [];
+  });
   const [pickerOpen, setPickerOpen] = useState(false);
 
   useEffect(() => {
