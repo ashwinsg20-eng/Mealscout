@@ -5,7 +5,12 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
+    // Bind to IPv4 loopback explicitly. With plain "localhost", Node may listen on IPv6 ::1 only, and any client that
+    // reaches localhost over IPv4 (some embedded browsers, adb reverse) gets ERR_CONNECTION_REFUSED.
+    // Browsers try both addresses for "localhost", so http://localhost:5173 keeps working. Loopback only: not on the LAN.
+    host: '127.0.0.1',
     port: 5173,
+    strictPort: true, // fail clearly instead of silently moving to 5174 when 5173 is taken
     proxy: {
       '/api': {
         target: process.env.VITE_API_PROXY || 'http://localhost:5000',
