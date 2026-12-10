@@ -87,10 +87,11 @@ export function dietAllows(diet, d) {
   switch (diet) {
     case 'veg':
       return d.foodType === 'veg' || d.foodType === 'vegan';
+    // The catalogue marks verified vegan / Jain dishes with isVegan / isJain (null = unknown, never assumed).
     case 'vegan':
-      return d.foodType === 'vegan';
+      return d.foodType === 'vegan' || d.isVegan === true;
     case 'jain':
-      return d.jain === true;
+      return d.jain === true || d.isJain === true;
     default:
       return true;
   }
@@ -816,7 +817,9 @@ function diagnose(candidates, r, restaurantCount) {
   const etaOk = servingsOk.filter((c) => c.evaluation.chosen.withinEta);
   if (r.maxEta != null && servingsOk.length && !etaOk.length) {
     const minEta = Math.min(...servingsOk.map((c) => c.evaluation.chosen.etaMinutes ?? Infinity));
-    out.push({ type: 'delivery', message: `No combination arrives within ${r.maxEta} minutes. The fastest estimate is ~${minEta} min.`, suggestion: `Allow ${Math.ceil(minEta / 10) * 10} minutes or choose “No preference”.` });
+    // suggest one of the delivery-time choices the planner actually offers (20 / 30 / 40 / 60 min)
+    const nextEta = [20, 30, 40, 60].find((m) => m >= minEta);
+    out.push({ type: 'delivery', message: `No combination arrives within ${r.maxEta} minutes. The fastest estimate is ~${minEta} min.`, suggestion: nextEta ? `Allow ${nextEta} minutes or choose “No preference”.` : 'Choose “No preference” for delivery time.' });
   }
   const pool = etaOk.length ? etaOk : servingsOk;
   if (pool.length && pool.every((c) => !c.evaluation.chosen.withinBudget)) {

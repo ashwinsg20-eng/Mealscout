@@ -5,7 +5,7 @@ const { Schema, model } = mongoose;
 const preferencesSchema = new Schema(
   {
     cuisines: { type: [String], default: [] },
-    diet: { type: String, enum: ['any', 'veg', 'non-veg', 'egg', 'vegan'], default: 'any' },
+    diet: { type: String, enum: ['any', 'veg', 'non-veg', 'egg', 'vegan', 'jain'], default: 'any' },
     favoritePlatforms: { type: [String], default: [] },
     budgetPerMealPaise: { type: Number, default: null },
     maxEtaMinutes: { type: Number, default: null },

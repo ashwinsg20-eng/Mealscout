@@ -118,7 +118,7 @@ function normaliseCostInput(b = {}) {
  * comparison engine; the cheapest complete, available option wins. Nothing is priced where no
  * platform lists the dish.
  */
-export async function cookVsOrder(key, body, { origin, user }) {
+export async function cookVsOrder(key, body, { origin, radiusKm, user }) {
   const r = await getRecipeOr404(key);
   if (!r.hasRecipe) throw notFound('No ingredient list for this dish yet');
   const input = normaliseCostInput(body);
@@ -129,7 +129,7 @@ export async function cookVsOrder(key, body, { origin, user }) {
   for (const v of variants) {
     const per = servingsPerOrderUnit(v.portionSize, r.category);
     const quantity = Math.min(50, Math.max(1, Math.ceil(input.servings / per - 1e-9)));
-    const cmp = await compareDish({ dishId: v.dishId, origin, quantity, user, includeAlternatives: false });
+    const cmp = await compareDish({ dishId: v.dishId, origin, ...(radiusKm ? { radiusKm } : {}), quantity, user, includeAlternatives: false });
     const options = cmp.ranked.filter((o) => o.available && o.complete);
     const cheapest = options.sort((a, b) => a.finalPaise - b.finalPaise)[0];
     checked.push({ dishId: v.dishId, name: v.name, quantity, servingsPerUnit: per, options: options.length });

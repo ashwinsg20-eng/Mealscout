@@ -104,6 +104,8 @@ const QTY_PATTERNS = [
   [/^\s*(\d{1,2})\s*(?:x|×|\*)\s+/i, 'prefix'], // "2 x Biryani"
   [/\bqty\.?\s*[:\-]?\s*(\d{1,2})\b/i, 'qty'], // "Qty: 2"
   [/\s*\((\d{1,2})\)\s*$/, 'paren'], // "Biryani (2)"
+  // "Paneer Tikka 2" (same cell as the price). Only 1–20, so dish names like "Chicken 65" stay intact.
+  [/(?<=\p{L})\s+([1-9]|1\d|20)\s*$/u, 'trailing'],
 ];
 
 function cleanName(s) {
@@ -122,7 +124,14 @@ function splitRow(row) {
     const am = amountsIn(cells[i].text);
     if (!am.length) continue;
     const a = am[am.length - 1];
-    const cellLabel = cells[i].text.slice(0, am[0].start).trim();
+    // Label = text before the line amount, minus other money tokens (e.g. a struck-through original
+    // price "₹300 ₹250"). Bare 1–2 digit numbers stay: they are quantities ("Biryani x 2 ₹500").
+    let cellLabel = cells[i].text.slice(0, a.start);
+    for (const p of am.slice(0, -1).reverse()) {
+      const isQty = !p.explicitCurrency && p.paise % 100 === 0 && p.paise <= 9900 && !/[.,]/.test(cells[i].text.slice(p.start, p.end));
+      if (!isQty) cellLabel = cellLabel.slice(0, p.start) + ' ' + cellLabel.slice(p.end);
+    }
+    cellLabel = cellLabel.trim();
     const labelParts = cells.slice(0, i).map((c) => c.text);
     if (cellLabel) labelParts.push(cellLabel);
     const middle = cells.slice(1, i).map((c) => c.text.trim());

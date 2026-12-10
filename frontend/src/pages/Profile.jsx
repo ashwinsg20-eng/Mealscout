@@ -48,7 +48,7 @@ function Preferences() {
           <div className="flex flex-wrap gap-2">{CUISINES.map((c) => <button key={c} className={chip(p.cuisines.includes(c))} onClick={() => toggleIn('cuisines', c)} aria-pressed={p.cuisines.includes(c)}>{c}</button>)}</div>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
-          <label><span className="label">Diet</span><select className="input" value={p.diet} onChange={(e) => setP({ ...p, diet: e.target.value })}>{['any', 'veg', 'non-veg', 'egg', 'vegan'].map((d) => <option key={d}>{d}</option>)}</select></label>
+          <label><span className="label">Diet</span><select className="input" value={p.diet} onChange={(e) => setP({ ...p, diet: e.target.value })}>{['any', 'veg', 'non-veg', 'egg', 'vegan', 'jain'].map((d) => <option key={d}>{d}</option>)}</select></label>
           <label><span className="label">Budget per meal (₹)</span><input className="input" type="number" min="0" value={p.budgetPerMealPaise ? p.budgetPerMealPaise / 100 : ''} onChange={(e) => setP({ ...p, budgetPerMealPaise: e.target.value === '' ? null : rupeesToPaise(e.target.value) })} /></label>
           <label><span className="label">Max delivery time (min)</span><input className="input" type="number" min="10" max="180" value={p.maxEtaMinutes ?? ''} onChange={(e) => setP({ ...p, maxEtaMinutes: e.target.value === '' ? null : Number(e.target.value) })} /></label>
         </div>

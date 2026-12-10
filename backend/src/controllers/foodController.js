@@ -193,7 +193,8 @@ export async function compare(req, res) {
   const b = req.body;
   const origin = await resolveLocation(b.location);
   const t0 = Date.now();
-  const r = await compareDish({ ...b, origin, user: req.user });
+  // the app sends the user's radius inside `location`; it wins over the schema's default top-level 7 km
+  const r = await compareDish({ ...b, radiusKm: b.location.radiusKm ?? b.radiusKm, origin, user: req.user });
   r.tookMs = Date.now() - t0;
   recordSearch(req, { kind: 'comparison', query: r.reference.name, dishId: b.dishId, locality: origin.locality, resultCount: r.ranked.length, bestFinalPaise: r.summary.cheapest?.finalPaise, potentialSavingsPaise: r.summary.maxSavingsPaise });
   res.json(r);

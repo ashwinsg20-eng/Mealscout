@@ -7,7 +7,8 @@ export const detail = async (req, res) => res.json(await getRecipe(req.params.ke
 export const video = async (req, res) => res.json(await recipeVideo(req.params.key, req.query.lang));
 export const cost = async (req, res) => res.json(await homemadeCost(req.params.key, req.body));
 export async function compare(req, res) {
-  const origin = await resolveLocation(req.body.location || {});
-  res.json(await cookVsOrder(req.params.key, req.body, { origin, user: req.user }));
+  const { radiusKm, ...loc } = req.body.location || {};
+  const origin = await resolveLocation(loc);
+  res.json(await cookVsOrder(req.params.key, req.body, { origin, radiusKm, user: req.user }));
 }
 export const kitchen = async (req, res) => res.json(await recommend(req.body));

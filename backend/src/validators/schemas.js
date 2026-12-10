@@ -18,6 +18,9 @@ export const location = {
   lng: z.coerce.number().min(-180).max(180).optional(),
   locality: z.string().trim().max(80).optional(),
   pin: z.string().trim().regex(/^[1-9]\d{5}$/).optional(),
+  // The app's saved location carries the user's search radius (LocationPicker -> locParams), so every
+  // endpoint that takes a location must accept it; strict schemas used to reject it with a 400.
+  radiusKm: z.coerce.number().min(0.5).max(15).optional(),
 };
 export const locationBody = z.object(location).optional();
 
@@ -115,7 +118,7 @@ export const changePassword = z.object({ currentPassword: z.string().max(200), n
 export const preferences = z
   .object({
     cuisines: z.array(z.string().max(40)).max(20),
-    diet: z.enum(['any', 'veg', 'non-veg', 'egg', 'vegan']),
+    diet: z.enum(['any', 'veg', 'non-veg', 'egg', 'vegan', 'jain']),
     favoritePlatforms: z.array(platformEnum).max(5),
     budgetPerMealPaise: z.number().int().min(0).max(10_000_000).nullable(),
     maxEtaMinutes: z.number().int().min(10).max(180).nullable(),
@@ -267,7 +270,7 @@ export const groupSplitBody = z
 const sessionPrefs = z
   .object({ diets: dietCounts, cards: groupCards, maxEta: groupCore.maxEta, optimizeFor: groupCore.optimizeFor, singlePlatformOnly: groupCore.singlePlatformOnly, includeDrinks: groupCore.includeDrinks })
   .strict();
-const sessionLocation = z.object({ locality: z.string().trim().max(80).optional(), pin: z.string().trim().regex(/^[1-9]\d{5}$/).optional(), lat: z.number().min(-90).max(90).optional(), lng: z.number().min(-180).max(180).optional(), label: z.string().trim().max(120).optional() }).strict();
+const sessionLocation = z.object({ locality: z.string().trim().max(80).optional(), pin: z.string().trim().regex(/^[1-9]\d{5}$/).optional(), lat: z.number().min(-90).max(90).optional(), lng: z.number().min(-180).max(180).optional(), radiusKm: z.number().min(0.5).max(15).optional(), label: z.string().trim().max(120).optional() }).strict();
 export const groupCreateBody = z
   .object({ name: z.string().trim().min(1).max(60).optional(), size: groupCore.size, budgetPaise: groupCore.budgetPaise, prefs: sessionPrefs, location: sessionLocation, ownerName: z.string().trim().max(40).optional(), ownerPrefs: groupMember.partial().optional() })
   .strict();
