@@ -133,6 +133,23 @@ cd backend; npm run test:live      # 19 workflows on the real DB, AI service and
 node scripts/e2e/ui-smoke.mjs      # real Chrome: 12 pages × phone/tablet/desktop × light/dark + Budget Finder click-through
 ```
 
+**Admin tests** need an admin account. Either use your own (created with `npm run create-admin`), with the password typed privately:
+
+```powershell
+$env:LIVE_ADMIN_EMAIL = "<admin email>"
+$s = Read-Host "Admin password" -AsSecureString
+$env:LIVE_ADMIN_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))
+cd backend; npm run test:live; cd ..                  # 20/20 incl. the admin workflow
+node scripts/e2e/ui-smoke.mjs --admin-only            # signs in through the UI and opens all 8 admin tabs
+Remove-Item Env:LIVE_ADMIN_PASSWORD
+```
+
+or let a throwaway admin run them (random password, never shown; account and test data deleted afterwards; development only):
+
+```powershell
+node scripts/e2e/with-temp-admin.mjs "npm --prefix backend run test:live" "node scripts/e2e/ui-smoke.mjs --admin-only"
+```
+
 Results and coverage: [TEST_REPORT.md](TEST_REPORT.md).
 
 ## 6. Demo script (≈10 min)

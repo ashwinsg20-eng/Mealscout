@@ -25,7 +25,7 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 |---|---|
 | Features, UI, pink Cook Yourself banner | Done; unchanged in the final round |
 | Automated tests | 210 pass / 0 fail / 1 skipped |
-| Admin account | **Owner action:** create with `npm run create-admin` (private password), then run `npm run test:live` with `LIVE_ADMIN_EMAIL` / `LIVE_ADMIN_PASSWORD` |
+| Admin account and admin tests | **Owner action.** No admin exists yet. Create one with `npm run create-admin` (private password), then run the admin tests (README §5): the live admin workflow (dashboard, users, restaurants, coupons, datasets, import preview) and the admin UI check (all 8 tabs). Alternatively `scripts/e2e/with-temp-admin.mjs` runs both with a throwaway admin. Access *denial* for guests and normal users is verified |
 | Android PWA install | **Owner action:** DEMO_GUIDE §6 (USB + `adb reverse`, production preview) |
 | GitHub | Branch `feat/final-functionality` committed locally. **Owner action:** push (needs GitHub sign-in). `main` unchanged until a merge is approved |
 | Dependency advisories | 19 → 16: 3 fixed without breaking changes (uuid override). 16 need major upgrades, documented in KNOWN_LIMITATIONS §4 |

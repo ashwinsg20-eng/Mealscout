@@ -8,7 +8,9 @@
 //   node scripts/e2e/ui-smoke.mjs --base http://localhost:4173 --pwa   # production preview + PWA checks
 //   options: --shots <dir> to save screenshots, --chrome <path>, --flows-only (skip the page matrix),
 //            --bills <dir> to also drive the Bill Scanner with synthetic bills from
-//            ai-service/tests/fixtures/make_bills.py (file picker, OCR, review, confirm, compare, drag & drop)
+//            ai-service/tests/fixtures/make_bills.py (file picker, OCR, review, confirm, compare, drag & drop),
+//            --admin / --admin-only to sign in as LIVE_ADMIN_EMAIL / LIVE_ADMIN_PASSWORD and open every admin tab
+//            (use scripts/e2e/with-temp-admin.mjs to run it with a temporary admin account)
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,6 +24,8 @@ const BASE = arg('base', 'http://localhost:5173');
 const SHOTS = arg('shots', null);
 const PWA_ONLY = process.argv.includes('--pwa-only');
 const PWA = PWA_ONLY || process.argv.includes('--pwa');
+const ADMIN_ONLY = process.argv.includes('--admin-only');
+const ADMIN = ADMIN_ONLY || process.argv.includes('--admin');
 const CHROME =
   arg('chrome') ||
   process.env.CHROME_PATH ||
@@ -131,7 +135,7 @@ await evaluate(`localStorage.setItem('ms_location', ${JSON.stringify(JSON.string
 
 // ---------------------------------------------------------------- 1. every page × viewport × theme
 const FLOWS_ONLY = process.argv.includes('--flows-only');
-for (const theme of PWA_ONLY || FLOWS_ONLY ? [] : ['light', 'dark']) {
+for (const theme of PWA_ONLY || FLOWS_ONLY || ADMIN_ONLY ? [] : ['light', 'dark']) {
   await evaluate(`localStorage.setItem('ms_theme', '${theme}'); true`);
   for (const [vp, w, h, mobile] of VIEWPORTS) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
@@ -163,7 +167,7 @@ for (const theme of PWA_ONLY || FLOWS_ONLY ? [] : ['light', 'dark']) {
 
 // ---------------------------------------------------------------- 2. Smart Budget Finder (click-through)
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-if (!PWA_ONLY) {
+if (!PWA_ONLY && !ADMIN_ONLY) {
 problems = [];
 await open('/');
 let status = '';
@@ -277,6 +281,43 @@ if (BILLS) {
   if (!(await evaluate(`/Unsupported file\\. Upload a JPG/.test(document.body.innerText)`))) problems.push('no "Unsupported file" message for the invalid file');
   record('bill scanner: pick file → OCR → review → confirm → compare; drag & drop; invalid file refused', problems);
 }
+}
+
+// ---------------------------------------------------------------- 6. Admin dashboard (opt-in: --admin / --admin-only)
+if (ADMIN) {
+  const email = process.env.LIVE_ADMIN_EMAIL;
+  const password = process.env.LIVE_ADMIN_PASSWORD;
+  const until = async (expr, ms = 15000) => {
+    for (let t = 0; t < ms; t += 300) {
+      if (await evaluate(expr)) return true;
+      await sleep(300);
+    }
+    return false;
+  };
+  await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+  problems = [];
+  if (!email || !password) problems.push('no admin credentials: set LIVE_ADMIN_EMAIL / LIVE_ADMIN_PASSWORD');
+  else {
+    await open('/admin');
+    if (!(await until(`location.pathname === '/login'`))) problems.push('signed-out visit to /admin did not go to sign-in');
+    const fill = (id, v) => evaluate(`(() => { const el = document.getElementById(${JSON.stringify(id)}); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, ${JSON.stringify(v)}); el.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+    await fill('email', email);
+    await fill('pw', password);
+    await evaluate(`document.getElementById('pw').form.requestSubmit()`);
+    if (!(await until(`location.pathname === '/admin' && !!document.querySelector('[role=tablist]')`))) problems.push(`after sign-in expected /admin with tabs, got ${await evaluate('location.pathname')}`);
+    for (const tab of ['analytics', 'dataset', 'import', 'coupons', 'menu', 'users', 'logs', 'integrations']) {
+      await evaluate(`[...document.querySelectorAll('[role=tab]')].find((b) => b.innerText.trim().toLowerCase() === ${JSON.stringify(tab)})?.click()`);
+      const shown = await until(`[...document.querySelectorAll('[role=tab]')].find((b) => b.innerText.trim().toLowerCase() === ${JSON.stringify(tab)})?.getAttribute('aria-selected') === 'true' && !document.querySelector('[aria-busy="true"], .animate-pulse, .ms-skel')`);
+      if (!shown) problems.push(`tab "${tab}" did not finish loading`);
+      await sleep(800);
+      const body = await evaluate(`document.querySelector('main')?.innerText.length || 0`);
+      if (body < 80) problems.push(`tab "${tab}" looks empty`);
+    }
+    await evaluate(`fetch('/api/auth/logout', { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': decodeURIComponent((document.cookie.match(/ms_csrf=([^;]+)/) || [])[1] || '') } }).then((r) => r.status)`);
+    await open('/admin');
+    if (!(await until(`location.pathname === '/login'`))) problems.push('after sign-out /admin was still reachable');
+  }
+  record('admin dashboard: guest redirected; sign-in; analytics, dataset, import, coupons, menu, users, logs, integrations tabs; sign-out closes /admin', problems);
 }
 
 // ---------------------------------------------------------------- 3. PWA (needs the production build: vite preview)

@@ -341,20 +341,81 @@ test('location: states, cities, search, reverse geocode (GPS), serviceability', 
 });
 
 // ---------------------------------------------------------------- 10. Admin (optional: needs an existing admin)
-test('admin: dataset stats, quality, exports and health (needs LIVE_ADMIN_EMAIL / LIVE_ADMIN_PASSWORD)', async (t) => {
-  if (!process.env.LIVE_ADMIN_EMAIL) return t.skip('no admin credentials provided');
+test('admin: dashboard, users, restaurants, menu, coupons, datasets, import preview (needs LIVE_ADMIN_EMAIL / LIVE_ADMIN_PASSWORD)', async (t) => {
+  if (!process.env.LIVE_ADMIN_EMAIL) return t.skip('no admin credentials provided (see scripts/e2e/with-temp-admin.mjs)');
   const adm = client();
   await adm('GET', '/auth/csrf');
   const login = await adm('POST', '/auth/login', { email: process.env.LIVE_ADMIN_EMAIL, password: process.env.LIVE_ADMIN_PASSWORD });
-  assert.equal(login.status, 200);
-  assert.equal((await adm('GET', '/admin/dataset/stats')).status, 200);
-  assert.equal((await adm('GET', '/admin/data-status')).status, 200);
-  assert.equal((await adm('GET', '/admin/coupons')).status, 200);
-  assert.equal((await adm('GET', '/admin/restaurants')).status, 200);
+  assert.equal(login.status, 200, 'admin can sign in');
+  const me = (await adm('GET', '/auth/profile')).data.user;
+  assert.equal(me.role, 'admin');
+
+  // dashboard: every admin read endpoint answers
+  for (const p of ADMIN_READS) assert.equal((await adm('GET', p)).status, 200, `admin can read ${p}`);
+  const stats = (await adm('GET', '/admin/dataset/stats')).data;
+  assert.ok(JSON.stringify(stats).length > 200, 'dataset statistics are populated');
+
+  // datasets: dish search and CSV export
+  const dishes = await adm('GET', '/admin/dataset/dishes?q=biryani');
+  assert.equal(dishes.status, 200);
+  assert.match(JSON.stringify(dishes.data), /biryani/i, 'dish search finds biryani');
   const exp = await adm('GET', '/admin/dataset/export?collection=dishes&format=csv&limit=5');
   assert.equal(exp.status, 200);
-  for (const p of ADMIN_READS) assert.equal((await adm('GET', p)).status, 200, `admin can read ${p}`);
-  assert.equal((await adm('GET', '/auth/profile')).data.user.role, 'admin');
+  assert.ok(String(exp.data).split('\n').filter(Boolean).length >= 2, 'CSV export has a header and rows');
+
+  // user management: suspend ends the user's session and blocks sign-in; reactivate restores it; no self-suspension
+  const users = (await adm('GET', '/admin/users?limit=100')).data.users;
+  const bobRow = users.find((u) => u.email === Bm.email);
+  assert.ok(bobRow, 'test user listed for the admin');
+  assert.equal(bobRow.passwordHash, undefined, 'password hashes are never listed');
+  const b2 = client();
+  await b2('GET', '/auth/csrf');
+  assert.equal((await b2('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 200);
+  assert.equal((await adm('PUT', `/admin/users/${bobRow._id}/status`, { status: 'suspended' })).status, 200);
+  assert.equal((await b2('GET', '/auth/profile')).status, 401, 'suspension ends the existing session');
+  assert.equal((await client()('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 401, 'suspended user cannot sign in');
+  assert.equal((await adm('PUT', `/admin/users/${bobRow._id}/status`, { status: 'active' })).status, 200);
+  const b3 = client();
+  await b3('GET', '/auth/csrf');
+  assert.equal((await b3('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 200, 'reactivated user can sign in');
+  await b3('POST', '/auth/logout');
+  assert.equal((await adm('PUT', `/admin/users/${me._id}/status`, { status: 'suspended' })).status, 400, 'an admin cannot suspend themself');
+
+  // restaurant management: create, find, disable / enable, refuse unconfirmed delete, delete (test data only)
+  const rid = `E2E-R-${stamp}`;
+  const rest = { restaurantId: rid, name: `E2E Test Kitchen ${stamp}`, locality: 'Nerul', city: 'Navi Mumbai', lat: 19.033, lng: 73.0297, foodType: 'veg', dataType: 'simulated' };
+  assert.equal((await adm('POST', '/admin/restaurants', rest)).status, 200, 'restaurant created');
+  assert.ok((await adm('GET', `/admin/restaurants?q=${encodeURIComponent(rest.name)}`)).data.restaurants.some((r) => r.restaurantId === rid), 'new restaurant is listed');
+  assert.equal((await adm('PATCH', `/admin/dataset/restaurants/${rid}`, { disabled: true })).status, 200, 'restaurant disabled');
+  assert.equal((await adm('PATCH', `/admin/dataset/restaurants/${rid}`, { disabled: false })).status, 200, 'restaurant re-enabled');
+  assert.equal((await adm('DELETE', `/admin/restaurants/${rid}`)).status, 400, 'delete needs ?confirm=yes');
+  assert.equal((await adm('DELETE', `/admin/restaurants/${rid}?confirm=yes`)).status, 200, 'restaurant deleted');
+  assert.ok(!(await adm('GET', `/admin/restaurants?q=${encodeURIComponent(rest.name)}`)).data.restaurants.length, 'deleted restaurant is gone');
+
+  // coupon management: create (paused, simulated: never offered to users), edit, list, delete
+  const coupon = { code: `E2E-${stamp}`, platformId: 'swiggy', discountType: 'flat', value: 5000, minOrderPaise: 0, status: 'paused', verificationStatus: 'simulated', dataType: 'simulated', expiresAt: new Date(Date.now() + 86400000).toISOString(), description: 'automated admin test' };
+  const created = await adm('POST', '/admin/coupons', coupon);
+  assert.equal(created.status, 201, JSON.stringify(created.data).slice(0, 200));
+  const cid = created.data.coupon._id;
+  assert.equal((await adm('PUT', `/admin/coupons/${cid}`, { ...coupon, description: 'automated admin test (edited)' })).status, 200, 'coupon edited');
+  assert.ok((await adm('GET', '/admin/coupons')).data.coupons.some((c) => c._id === cid && c.description.endsWith('(edited)')), 'edit is saved');
+  assert.equal((await adm('DELETE', `/admin/coupons/${cid}`)).status, 400, 'delete needs ?confirm=yes');
+  assert.equal((await adm('DELETE', `/admin/coupons/${cid}?confirm=yes`)).status, 200, 'coupon deleted');
+  assert.ok(!(await adm('GET', '/admin/coupons')).data.coupons.some((c) => c._id === cid), 'deleted coupon is gone');
+
+  // menu management: listing visible; invalid edits are rejected before anything is written
+  const menu = (await adm('GET', '/admin/menu?limit=1')).data;
+  assert.ok(menu.total > 0 && menu.listings.length === 1, 'menu listings are listed');
+  assert.equal((await adm('PUT', `/admin/menu/${menu.listings[0]._id}`, { pricePaise: -5 })).status, 400, 'invalid price rejected');
+
+  // data import: preview (dry run, the default) validates rows and writes no listings
+  const sample = readFileSync(path.join(ROOT, 'datasets', 'simulated', 'listings.csv'), 'utf8').split(/\r?\n/).slice(0, 3).join('\n');
+  const form = new FormData();
+  form.append('file', new Blob([sample], { type: 'text/csv' }), 'e2e-preview.csv');
+  const preview = await adm('POST', '/admin/import', form);
+  assert.equal(preview.status, 200, JSON.stringify(preview.data).slice(0, 200));
+  assert.equal((await adm('GET', '/admin/menu?limit=1')).data.total, menu.total, 'preview wrote no listings');
+
   await adm('POST', '/auth/logout');
   assert.equal((await adm('GET', '/admin/dataset/stats')).status, 401, 'admin routes closed again after logout');
 });
