@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 10 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 207 automated checks pass, 0 fail, 1 skipped (live admin test, needs an admin account). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
+_Last updated: 10 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 210 automated checks pass, 0 fail, 1 skipped (live admin sign-in test: waits for the owner to create an admin account). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
 
 ## Test status (10 Dec 2026, Windows 11 laptop)
 
@@ -8,13 +8,28 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 
 - Backend unit + API (in-memory MongoDB): **89/89**
 - AI service pytest: **17/17**
-- Frontend vitest: **5/5**, and `vite build` succeeds
+- Frontend vitest: **7/7**, and `vite build` succeeds
 - Extension: **1/1**
-- **Live workflows** on the running stack (`npm run test:live`): **18/18**, plus 1 skipped (admin)
+- **Live workflows** on the running stack (`npm run test:live`): **19/19**, plus 1 skipped (admin sign-in; admin access *denial* is verified)
 - **Real Chrome** (`scripts/e2e/ui-smoke.mjs`): **72** page checks (12 pages × 3 sizes × light/dark) + **4** click-throughs (Budget Finder, Smart Cart, Cook Yourself, Bill Scanner)
 - **PWA** on the production preview: **1/1**
 
+- **Database persistence:** a full stop → start cycle left all 31 collections unchanged
+- **Blank-screen fix:** root error boundary, validation of saved browser data, dev service-worker cleanup
+
 (The first build was written in a workspace without package downloads; that limitation no longer applies.)
+
+## Readiness (10 Dec 2026)
+
+| Item | Status |
+|---|---|
+| Features, UI, pink Cook Yourself banner | Done; unchanged in the final round |
+| Automated tests | 210 pass / 0 fail / 1 skipped |
+| Admin account | **Owner action:** create with `npm run create-admin` (private password), then run `npm run test:live` with `LIVE_ADMIN_EMAIL` / `LIVE_ADMIN_PASSWORD` |
+| Android PWA install | **Owner action:** DEMO_GUIDE §6 (USB + `adb reverse`, production preview) |
+| GitHub | Branch `feat/final-functionality` committed locally. **Owner action:** push (needs GitHub sign-in). `main` unchanged until a merge is approved |
+| Dependency advisories | Reviewed, documented in KNOWN_LIMITATIONS §4; major upgrades postponed |
+| Daily start/stop | DEMO_GUIDE §5 |
 
 ## Feature status
 

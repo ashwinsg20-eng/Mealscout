@@ -18,7 +18,7 @@ A 12–15 minute presentation script, with a checklist for before the demo and a
    ```
 6. **Warm up:** open the Home page, set the location to **Nerul**, and scan one bill. The OCR model loads on the first scan, which takes a few extra seconds.
 7. **Don't edit code during the demo.** The dev server restarts on file changes (OneDrive sync can also trigger this).
-8. Optional proof: `cd backend; npm run test:live` (about 1 minute) shows 18 passing live workflows.
+8. Optional proof: `cd backend; npm run test:live` (about 1 minute) shows 19 passing live workflows (20 with admin credentials set).
 
 ## 2. Script
 
@@ -58,3 +58,54 @@ See [documentation/VIVA_GUIDE.md](documentation/VIVA_GUIDE.md). Short answers to
 - *Are the prices real?* No, they are simulated and labelled, because no platform offers a public API and scraping breaks their terms. The comparison engine would work unchanged with partner data.
 - *Where is the AI?* Dish matching (fuzzy + semantic embeddings, F1 0.93 on the labelled test set), multilingual search, the natural-language assistant, and OCR of bill screenshots.
 - *How do you keep user data private?* Per-user query scoping, CSRF, bcrypt, HTTP-only cookies and redaction in the scanner. Bill images are never stored.
+
+## 5. Daily use: start and stop
+
+Run these in PowerShell, from the project folder (`...\MealScout\mealscout`).
+
+| Task | Command |
+|---|---|
+| **Start everything** (MongoDB, AI service, API, website) | `powershell -ExecutionPolicy Bypass -File .\start-mealscout.ps1` |
+| Start without opening the browser | add `-NoBrowser` |
+| **Stop everything** | `powershell -ExecutionPolicy Bypass -File .\start-mealscout.ps1 -Stop` |
+| Is it healthy? | open http://localhost:5000/api/ready (expect `"ready":true`) |
+| Open the app | http://localhost:5173, or in VS Code: Ctrl+Shift+P → **Simple Browser: Show** → `http://localhost:5173` |
+
+- Start is safe to run twice: anything already running is skipped.
+- Stop only touches MealScout's ports (5173, 5000, 8000, 27017). FabSmart (Expo, 8081) is left alone.
+- Your data persists across restarts and reboots. It lives in `backend\.local-mongo-data`. A full stop → start cycle was verified on 10 Dec 2026 with all 31 collections unchanged. Don't delete that folder.
+- Logs are in `logs\` if something fails to start.
+
+## 6. Install MealScout on an Android phone (PWA)
+
+A phone can install MealScout only from a **secure origin**: `https://`, or `http://localhost`. The phone reaches the laptop's `localhost` over USB, so no certificate and no paid service are needed. Use the **production build**: the service worker (offline mode) is enabled only there, and the dev server should not be exposed to a network.
+
+**One-time phone setup:** Settings → About phone → tap **Build number** 7 times → Developer options → turn on **USB debugging**.
+
+**Each time:**
+1. Start MealScout as usual (section 5); the API must be running.
+2. Build and serve the production app (second PowerShell window):
+   ```powershell
+   cd frontend
+   npm run build
+   npm run preview          # serves http://localhost:4173 and proxies /api to the backend
+   ```
+3. Plug in the phone by USB, accept the "Allow USB debugging?" prompt, then:
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" devices                 # the phone must be listed as "device"
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:4173 tcp:4173
+   ```
+4. On the phone, open **Chrome** → `http://localhost:4173`.
+5. Install: Chrome menu ⋮ → **Install app** (or **Add to Home screen** → Install). You can also use **Install the app** in the MealScout footer when it appears.
+
+**Test checklist on the phone:**
+- [ ] The MealScout icon is on the home screen and opens full-screen, without the browser address bar.
+- [ ] Set location → Nerul; search "biryani"; open a comparison.
+- [ ] Bill Scanner: take or pick a screenshot → the review screen appears.
+- [ ] Turn on airplane mode and reopen the app. The app shell loads and shows the offline banner; no prices are shown from cache.
+- [ ] Turn airplane mode off. The banner disappears and data loads again.
+
+**Notes:**
+- The installed app keeps working only while the phone is connected (`adb reverse`) and the laptop is serving. A permanent install needs an HTTPS deployment, which is not part of this local project.
+- Wi-Fi without USB is possible: run `npm run preview -- --host`, allow Node through Windows Firewall on **Private** networks only, then on the phone open `chrome://flags` → *Insecure origins treated as secure* → add `http://<laptop-IP>:4173` → Relaunch. Use this only on your home network, and turn the flag off afterwards.
+- To undo the USB forwarding: `adb reverse --remove-all`.

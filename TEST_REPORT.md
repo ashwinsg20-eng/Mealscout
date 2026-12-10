@@ -12,12 +12,12 @@ All numbers below come from the final run after all fixes. Nothing has been esti
 | AI service (pytest) | Normalisation, fuzzy + semantic matching, query parser, API endpoints, OCR on synthetic bills | 17 | 0 | 0 |
 | Frontend (vitest) | Number/price formatting, post-login redirect safety, malformed saved browser data | 7 | 0 | 0 |
 | Browser extension | Platform domain adapters | 1 | 0 | 0 |
-| **Live workflows** | Real HTTP against the running stack: **real seeded MongoDB, real Python AI service, real local OCR** | 18 | 0 | 1 |
+| **Live workflows** | Real HTTP against the running stack: **real seeded MongoDB, real Python AI service, real local OCR**, incl. admin access control | 19 | 0 | 1 |
 | **Real-browser UI** | Installed Chrome: 12 pages × phone / tablet / desktop × light / dark (72 checks), plus 4 click-through workflows (Budget Finder, Smart Cart, Cook Yourself ingredients, Bill Scanner) | 76 | 0 | 0 |
 | PWA | Production build: manifest, icons, service worker, offline reload | 1 | 0 | 0 |
-| **Total** | | **209** | **0** | **1** |
+| **Total** | | **210** | **0** | **1** |
 
-The skipped test is the live **admin** workflow. It needs an admin account, and none exists in the local database yet (see §5). The admin API is still covered by the in-memory suite: role checks, dataset tools and coupon/menu management.
+The skipped test is the live **admin** workflow, which signs in as a real admin. No admin account exists in the local database yet; it has to be created by the project owner with a private password (DEMO_GUIDE §1.4). Run it with `LIVE_ADMIN_EMAIL` / `LIVE_ADMIN_PASSWORD` set and it becomes 20/20. What *is* verified live without an admin: every admin route refuses guests (401) and signed-in normal users (403), and a normal user cannot promote themself. The in-memory suite also covers the admin API with an admin role.
 
 The frontend production build (`vite build`) succeeds.
 
@@ -60,6 +60,7 @@ The live suite creates two throwaway accounts (`e2e-…@example.test`) and delet
 | Auth | Register; duplicate email gets the same generic reply and does **not** overwrite the password; weak password rejected; login never returns the hash; refresh keeps the session; logout → 401 on protected routes |
 | Privacy | Jain diet preference saved; favourites, saved locations, history. A second user can neither see nor delete the first user's favourite. Guests get 401, normal users get 403 on admin routes |
 | Security | NoSQL operator injection → 400; missing CSRF → 403; CORS allows only the app origin; rate-limit headers present |
+| Admin access control | All 11 admin read routes → 401 for guests, 403 for a signed-in user; 6 admin write routes (coupons, import, price simulation, restaurants, user status, delete) → 403; a self-registered account has role `user`; sending `role: "admin"` in a profile update is ignored; the `/admin` page sends guests to sign-in |
 | Location | 36 states, Maharashtra cities, "vashi" search, GPS reverse geocode (19.033, 73.0297 → Nerul), serviceability |
 
 ## 4. Real-browser UI coverage
@@ -104,10 +105,23 @@ Click-through workflows (phone size, real clicks and real API calls):
 
 ## 6. Not verified (and why)
 
-- **Live admin workflow:** no admin account exists locally. Creating one sets a password, so it was left to the project owner (`npm run create-admin`). Admin is covered by the in-memory API tests.
+- **Live admin sign-in and admin dashboard:** no admin account exists locally. Creating one sets a password, so it is left to the project owner (`npm run create-admin`). Access *denial* is verified live (see §3); admin *success* paths are covered by the in-memory API tests.
 - **Real platform bill screenshots:** OCR was tested on synthetic bills that imitate each platform's layout. No real screenshots were used, for privacy reasons.
 - **Camera capture:** the "Take photo" input uses the same handler as the file picker (verified), but opening a real camera needs a physical device.
 - **GPS permission prompt in a physical phone browser:** the GPS → locality path was tested through the API (reverse geocode). The browser permission dialog was not driven by automation.
-- **Installing the PWA from a real Android Chrome:** installability criteria (manifest, icons, service worker) were verified; the install itself needs a user gesture on a device.
+- **Installing the PWA from a real Android Chrome:** installability criteria (manifest, icons, service worker, offline shell) were verified, and the production preview was confirmed to serve the app and proxy the API on port 4173. The install itself needs a user gesture on a device: follow DEMO_GUIDE §6 (USB + `adb reverse`).
 - **YouTube Data API:** no API key is configured, so recipe videos are the curated list plus labelled YouTube search links. Both were verified to be valid youtube.com URLs.
 - **Dependency upgrades:** `npm audit` reports advisories that need major-version upgrades. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) §4 for each one and why it is or is not reachable.
+
+## 7. Final verification round (10 Dec 2026)
+
+| Check | Method | Result |
+|---|---|---|
+| Blank white screen at :5173 | Reproduced in Chrome with malformed saved browser data → whole app unmounted. Fixed with a root error boundary, validation of saved data, and dev-mode service-worker cleanup (bug #12) | Fixed; vitest + UI suite pass |
+| **Database persistence across restart** | Marker document written and counts of all 31 collections recorded → `start-mealscout.ps1 -Stop` (all four ports confirmed down) → start again → compare | Marker survived; **0 differences in 31 collections** (users 5, dishes 2,098, restaurants 5,730, menu listings 102,372, coupons 1,724, localities 155,558). Marker removed afterwards |
+| App after restart | UI workflows (Budget Finder, Smart Cart, Cook Yourself, Bill Scanner with OCR) | 4/4 pass |
+| Admin access control (live) | New live test, see §3 | Pass |
+| PWA production preview | `npm run preview` on :4173 → `/api/ready` through the preview proxy | `ready: true, database: up, aiService: up` |
+| FabSmart isolation | Port 8081 checked before and after every stop/start | Untouched, running throughout |
+| Dependency advisories | `npm audit`: backend 9, frontend 10; all but one need major upgrades | Not upgraded; each assessed in KNOWN_LIMITATIONS §4 (none reachable in the local demo as configured) |
+

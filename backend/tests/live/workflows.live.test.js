@@ -353,7 +353,25 @@ test('admin: dataset stats, quality, exports and health (needs LIVE_ADMIN_EMAIL 
   assert.equal((await adm('GET', '/admin/restaurants')).status, 200);
   const exp = await adm('GET', '/admin/dataset/export?collection=dishes&format=csv&limit=5');
   assert.equal(exp.status, 200);
+  for (const p of ADMIN_READS) assert.equal((await adm('GET', p)).status, 200, `admin can read ${p}`);
+  assert.equal((await adm('GET', '/auth/profile')).data.user.role, 'admin');
   await adm('POST', '/auth/logout');
+  assert.equal((await adm('GET', '/admin/dataset/stats')).status, 401, 'admin routes closed again after logout');
+});
+
+const ADMIN_READS = ['/admin/analytics', '/admin/coupons', '/admin/data-status', '/admin/dataset/dishes', '/admin/dataset/stats', '/admin/import-logs', '/admin/integration-status', '/admin/menu', '/admin/restaurants', '/admin/security-logs', '/admin/users'];
+const ADMIN_WRITES = [['POST', '/admin/coupons'], ['POST', '/admin/import'], ['POST', '/admin/observations/simulate'], ['POST', '/admin/restaurants'], ['PUT', '/admin/users/000000000000000000000000/status'], ['DELETE', '/admin/restaurants/000000000000000000000000']];
+
+test('admin access control: guests get 401 and signed-in normal users get 403 on every admin route', async () => {
+  for (const p of ADMIN_READS) assert.equal((await client()('GET', p)).status, 401, `guest ${p}`);
+  const user = client();
+  await user('GET', '/auth/csrf');
+  assert.equal((await user('POST', '/auth/login', { email: A.email, password: A.password })).status, 200);
+  assert.equal((await user('GET', '/auth/profile')).data.user.role, 'user', 'self-registration never grants admin');
+  for (const p of ADMIN_READS) assert.equal((await user('GET', p)).status, 403, `normal user ${p}`);
+  for (const [m, p] of ADMIN_WRITES) assert.equal((await user(m, p, {})).status, 403, `normal user ${m} ${p}`);
+  const sneaky = await user('PUT', '/users/preferences', { diet: 'veg', role: 'admin' });
+  assert.notEqual((await user('GET', '/auth/profile')).data.user.role, 'admin', `profile update cannot escalate role (status ${sneaky.status})`);
 });
 
 test('auth: logout ends the session (protected routes return 401 afterwards)', async () => {
