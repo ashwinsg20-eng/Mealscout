@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Puzzle, ShieldCheck, Chrome } from 'lucide-react';
+import { Puzzle, ShieldCheck, Globe } from 'lucide-react';
 import { api, errMsg } from '../services/api.js';
 import { Notice } from '../components/ui.jsx';
 
@@ -54,7 +54,7 @@ export default function Static({ page }) {
           <H>Install (developer mode)</H>
           <ol className="list-decimal space-y-1 pl-6"><li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>)</li><li>Turn on <strong>Developer mode</strong></li><li>Click <strong>Load unpacked</strong> and select the <code>extension/</code> folder of this project</li><li>Pin MealScout and open its options to set the API URL if it isn’t <code>http://localhost:5000</code></li></ol>
           <H>Compatibility</H>
-          <p className="flex items-center gap-2"><Chrome className="h-4 w-4" /> Chrome & Edge (Manifest V3). The extension cannot read native mobile apps; on phones, use the PWA and “Share → MealScout”.</p>
+          <p className="flex items-center gap-2"><Globe className="h-4 w-4" /> Chrome & Edge (Manifest V3). The extension cannot read native mobile apps; on phones, use the PWA and “Share → MealScout”.</p>
           <H>Privacy</H>
           <p className="flex items-start gap-2"><ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-save" /> Permissions are limited to <code>activeTab</code>, <code>scripting</code> and <code>storage</code>. It never reads passwords, OTPs, payment details or cookies of delivery sites, never edits your cart or places orders, and never swaps affiliate links.</p>
         </Page>
