@@ -1,4 +1,4 @@
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 import crypto from 'node:crypto';
 import { safeEqual } from '../security/tokens.js';
 import { ApiError } from '../utils/http.js';
