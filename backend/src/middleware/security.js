@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import crypto from 'node:crypto';
 import { safeEqual } from '../security/tokens.js';
 import { ApiError } from '../utils/http.js';
@@ -56,7 +56,7 @@ export const loginLimiter = rateLimit({
   limit: 10,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
-  keyGenerator: (req) => `${req.ip}|${String(req.body?.email || '').toLowerCase()}`,
+  keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${String(req.body?.email || '').toLowerCase()}`,
   handler,
 });
 export const aiLimiter = rateLimit({ windowMs: 60 * 1000, limit: browse(30), standardHeaders: 'draft-7', legacyHeaders: false, handler });
