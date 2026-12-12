@@ -15,6 +15,7 @@ Files in this folder:
 | `setup-server.sh` | One-time VM setup: Docker, VM firewall, `.env` with fresh random secrets |
 | `env.production.example` | Template for `.env` (no secrets) |
 | `backup.sh` | Daily database backup on the VM, keeps the last 14 |
+| `healthcheck.sh`, `install-cron.sh` | 5-minute health check with automatic restart; installs both cron jobs |
 
 ---
 
@@ -92,7 +93,7 @@ docker compose run --rm --no-deps -v ~/restore:/restore:ro backend node ../scrip
 rm -rf ~/restore ~/mealscout-data.tgz       # the data is now in MongoDB
 ```
 
-The backup contains the local user accounts (with hashed passwords) and their history. If you want to remove some of them, decide before copying.
+The full backup contains the local user accounts (with hashed passwords) and their history. **Default: copy only the food dataset.** Copy only the catalogue `.jsonl` files and a trimmed `manifest.json` (14 collections, about 292k documents, 10 MB compressed). User collections (`users`, `sessions`, `auditlogs`, `groupsessions`, …) are copied only with the owner's approval.
 
 ## Step 6: Start MealScout
 
@@ -117,16 +118,16 @@ curl -s https://mealscout-yourname.duckdns.org/api/ready
 2. Menu ⋮ → **Install app** (or *Add to Home screen*).
 3. MealScout now opens like an app, with the laptop switched off.
 
-## Step 9: Daily backups
+## Step 9: Daily backups and health monitor
 
 ```bash
-chmod +x ~/mealscout/deploy/oracle/backup.sh
-(crontab -l 2>/dev/null; echo "30 2 * * * bash $HOME/mealscout/deploy/oracle/backup.sh >> $HOME/mealscout-backups/backup.log 2>&1") | crontab -
-bash ~/mealscout/deploy/oracle/backup.sh       # run once now to test
+bash ~/mealscout/deploy/oracle/install-cron.sh   # daily backup at 02:30 + health check every 5 minutes
+bash ~/mealscout/deploy/oracle/backup.sh         # run once now to test
 ```
 
-Now and then, copy one backup to the laptop:
-`scp -i ... ubuntu@<IP>:~/mealscout-backups/<file> .`
+- **Health check** (`healthcheck.sh`): calls the public `/api/ready`. If it fails twice in a row, it starts any stopped container, then restarts the API and AI service if needed. Everything goes to `~/mealscout-health.log`.
+- **Restarts:** containers restart automatically (`restart: unless-stopped`), and Docker starts at boot, so the app comes back after a server reboot.
+- **Copy a backup to the laptop** now and then: `scp -i ... ubuntu@<IP>:~/mealscout-backups/<file> .`
 
 ## Updating later
 
