@@ -1,0 +1,326 @@
+[
+ {
+  "stateId": "AN",
+  "name": "Andaman and Nicobar Islands",
+  "kind": "ut",
+  "geonamesAdmin1": "01",
+  "localities": 102,
+  "cities": 8,
+  "districts": 3
+ },
+ {
+  "stateId": "AP",
+  "name": "Andhra Pradesh",
+  "kind": "state",
+  "geonamesAdmin1": "02",
+  "localities": 10493,
+  "cities": 250,
+  "districts": 14
+ },
+ {
+  "stateId": "AR",
+  "name": "Arunachal Pradesh",
+  "kind": "state",
+  "geonamesAdmin1": "30",
+  "localities": 302,
+  "cities": 26,
+  "districts": 17
+ },
+ {
+  "stateId": "AS",
+  "name": "Assam",
+  "kind": "state",
+  "geonamesAdmin1": "03",
+  "localities": 4023,
+  "cities": 199,
+  "districts": 23
+ },
+ {
+  "stateId": "BR",
+  "name": "Bihar",
+  "kind": "state",
+  "geonamesAdmin1": "34",
+  "localities": 9113,
+  "cities": 244,
+  "districts": 38
+ },
+ {
+  "stateId": "CH",
+  "name": "Chandigarh",
+  "kind": "ut",
+  "geonamesAdmin1": "05",
+  "localities": 56,
+  "cities": 5,
+  "districts": 1
+ },
+ {
+  "stateId": "CG",
+  "name": "Chhattisgarh",
+  "kind": "state",
+  "geonamesAdmin1": "37",
+  "localities": 3170,
+  "cities": 178,
+  "districts": 20
+ },
+ {
+  "stateId": "DH",
+  "name": "Dadra and Nagar Haveli and Daman and Diu",
+  "kind": "ut",
+  "geonamesAdmin1": "52",
+  "localities": 59,
+  "cities": 16,
+  "districts": 3
+ },
+ {
+  "stateId": "DL",
+  "name": "Delhi",
+  "kind": "ut",
+  "geonamesAdmin1": "07",
+  "localities": 562,
+  "cities": 107,
+  "districts": 9
+ },
+ {
+  "stateId": "GA",
+  "name": "Goa",
+  "kind": "state",
+  "geonamesAdmin1": "33",
+  "localities": 257,
+  "cities": 72,
+  "districts": 2
+ },
+ {
+  "stateId": "GJ",
+  "name": "Gujarat",
+  "kind": "state",
+  "geonamesAdmin1": "09",
+  "localities": 8917,
+  "cities": 358,
+  "districts": 27
+ },
+ {
+  "stateId": "HR",
+  "name": "Haryana",
+  "kind": "state",
+  "geonamesAdmin1": "10",
+  "localities": 2698,
+  "cities": 151,
+  "districts": 19
+ },
+ {
+  "stateId": "HP",
+  "name": "Himachal Pradesh",
+  "kind": "state",
+  "geonamesAdmin1": "11",
+  "localities": 2791,
+  "cities": 38,
+  "districts": 12
+ },
+ {
+  "stateId": "JK",
+  "name": "Jammu and Kashmir",
+  "kind": "ut",
+  "geonamesAdmin1": "12",
+  "localities": 1620,
+  "cities": 104,
+  "districts": 18
+ },
+ {
+  "stateId": "JH",
+  "name": "Jharkhand",
+  "kind": "state",
+  "geonamesAdmin1": "38",
+  "localities": 3275,
+  "cities": 196,
+  "districts": 24
+ },
+ {
+  "stateId": "KA",
+  "name": "Karnataka",
+  "kind": "state",
+  "geonamesAdmin1": "19",
+  "localities": 9689,
+  "cities": 350,
+  "districts": 30
+ },
+ {
+  "stateId": "KL",
+  "name": "Kerala",
+  "kind": "state",
+  "geonamesAdmin1": "13",
+  "localities": 5058,
+  "cities": 513,
+  "districts": 14
+ },
+ {
+  "stateId": "LA",
+  "name": "Ladakh",
+  "kind": "ut",
+  "geonamesAdmin1": "41",
+  "localities": 111,
+  "cities": 4,
+  "districts": 2
+ },
+ {
+  "stateId": "LD",
+  "name": "Lakshadweep",
+  "kind": "ut",
+  "geonamesAdmin1": "14",
+  "localities": 10,
+  "cities": 6,
+  "districts": 1
+ },
+ {
+  "stateId": "MP",
+  "name": "Madhya Pradesh",
+  "kind": "state",
+  "geonamesAdmin1": "35",
+  "localities": 8324,
+  "cities": 460,
+  "districts": 53
+ },
+ {
+  "stateId": "MH",
+  "name": "Maharashtra",
+  "kind": "state",
+  "geonamesAdmin1": "16",
+  "localities": 12627,
+  "cities": 515,
+  "districts": 34
+ },
+ {
+  "stateId": "MN",
+  "name": "Manipur",
+  "kind": "state",
+  "geonamesAdmin1": "17",
+  "localities": 711,
+  "cities": 38,
+  "districts": 13
+ },
+ {
+  "stateId": "ML",
+  "name": "Meghalaya",
+  "kind": "state",
+  "geonamesAdmin1": "18",
+  "localities": 501,
+  "cities": 20,
+  "districts": 7
+ },
+ {
+  "stateId": "MZ",
+  "name": "Mizoram",
+  "kind": "state",
+  "geonamesAdmin1": "31",
+  "localities": 401,
+  "cities": 16,
+  "districts": 8
+ },
+ {
+  "stateId": "NL",
+  "name": "Nagaland",
+  "kind": "state",
+  "geonamesAdmin1": "20",
+  "localities": 330,
+  "cities": 20,
+  "districts": 11
+ },
+ {
+  "stateId": "OD",
+  "name": "Odisha",
+  "kind": "state",
+  "geonamesAdmin1": "21",
+  "localities": 8224,
+  "cities": 191,
+  "districts": 31
+ },
+ {
+  "stateId": "PY",
+  "name": "Puducherry",
+  "kind": "ut",
+  "geonamesAdmin1": "22",
+  "localities": 95,
+  "cities": 10,
+  "districts": 3
+ },
+ {
+  "stateId": "PB",
+  "name": "Punjab",
+  "kind": "state",
+  "geonamesAdmin1": "23",
+  "localities": 3817,
+  "cities": 212,
+  "districts": 23
+ },
+ {
+  "stateId": "RJ",
+  "name": "Rajasthan",
+  "kind": "state",
+  "geonamesAdmin1": "24",
+  "localities": 10332,
+  "cities": 304,
+  "districts": 32
+ },
+ {
+  "stateId": "SK",
+  "name": "Sikkim",
+  "kind": "state",
+  "geonamesAdmin1": "29",
+  "localities": 210,
+  "cities": 7,
+  "districts": 4
+ },
+ {
+  "stateId": "TN",
+  "name": "Tamil Nadu",
+  "kind": "state",
+  "geonamesAdmin1": "25",
+  "localities": 11869,
+  "cities": 1015,
+  "districts": 32
+ },
+ {
+  "stateId": "TG",
+  "name": "Telangana",
+  "kind": "state",
+  "geonamesAdmin1": "40",
+  "localities": 5838,
+  "cities": 179,
+  "districts": 15
+ },
+ {
+  "stateId": "TR",
+  "name": "Tripura",
+  "kind": "state",
+  "geonamesAdmin1": "26",
+  "localities": 711,
+  "cities": 41,
+  "districts": 7
+ },
+ {
+  "stateId": "UP",
+  "name": "Uttar Pradesh",
+  "kind": "state",
+  "geonamesAdmin1": "36",
+  "localities": 17705,
+  "cities": 496,
+  "districts": 71
+ },
+ {
+  "stateId": "UK",
+  "name": "Uttarakhand",
+  "kind": "state",
+  "geonamesAdmin1": "39",
+  "localities": 2729,
+  "cities": 44,
+  "districts": 13
+ },
+ {
+  "stateId": "WB",
+  "name": "West Bengal",
+  "kind": "state",
+  "geonamesAdmin1": "28",
+  "localities": 8816,
+  "cities": 183,
+  "districts": 24
+ }
+]

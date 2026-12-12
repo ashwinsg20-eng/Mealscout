@@ -1,0 +1,18 @@
+{
+  "generator": "scripts/seed/generate_demo_dataset.py",
+  "seed": 42,
+  "generatedAt": "2026-12-01T12:00:00Z",
+  "dataType": "simulated",
+  "license": "Generated for MealScout; free to use for this project",
+  "disclaimer": "All restaurants, prices, ratings, coupons and history are fictional.",
+  "counts": {
+    "platforms": 5,
+    "localities": 15,
+    "outlets": 135,
+    "dishes": 63,
+    "platformListings": 300,
+    "menuListings": 2369,
+    "coupons": 15,
+    "priceObservations": 7306
+  }
+}

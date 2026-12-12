@@ -1,0 +1,292 @@
+{
+ "categories": [
+  {
+   "categoryId": "breakfast",
+   "name": "breakfast",
+   "dishCount": 60
+  },
+  {
+   "categoryId": "lunch",
+   "name": "lunch",
+   "dishCount": 21
+  },
+  {
+   "categoryId": "dinner",
+   "name": "dinner",
+   "dishCount": 9
+  },
+  {
+   "categoryId": "snacks",
+   "name": "snacks",
+   "dishCount": 119
+  },
+  {
+   "categoryId": "street-food",
+   "name": "street food",
+   "dishCount": 73
+  },
+  {
+   "categoryId": "fast-food",
+   "name": "fast food",
+   "dishCount": 25
+  },
+  {
+   "categoryId": "pizza",
+   "name": "pizza",
+   "dishCount": 46
+  },
+  {
+   "categoryId": "burgers",
+   "name": "burgers",
+   "dishCount": 31
+  },
+  {
+   "categoryId": "sandwiches",
+   "name": "sandwiches",
+   "dishCount": 35
+  },
+  {
+   "categoryId": "rolls-wraps",
+   "name": "rolls & wraps",
+   "dishCount": 40
+  },
+  {
+   "categoryId": "momos",
+   "name": "momos",
+   "dishCount": 42
+  },
+  {
+   "categoryId": "noodles",
+   "name": "noodles",
+   "dishCount": 44
+  },
+  {
+   "categoryId": "fried-rice",
+   "name": "fried rice",
+   "dishCount": 23
+  },
+  {
+   "categoryId": "biryani",
+   "name": "biryani",
+   "dishCount": 77
+  },
+  {
+   "categoryId": "rice-dishes",
+   "name": "rice dishes",
+   "dishCount": 165
+  },
+  {
+   "categoryId": "dal",
+   "name": "dal",
+   "dishCount": 28
+  },
+  {
+   "categoryId": "curries",
+   "name": "curries",
+   "dishCount": 142
+  },
+  {
+   "categoryId": "indian-breads",
+   "name": "indian breads",
+   "dishCount": 65
+  },
+  {
+   "categoryId": "thalis",
+   "name": "thalis",
+   "dishCount": 41
+  },
+  {
+   "categoryId": "combos",
+   "name": "combos",
+   "dishCount": 23
+  },
+  {
+   "categoryId": "family-meals",
+   "name": "family meals",
+   "dishCount": 14
+  },
+  {
+   "categoryId": "chicken",
+   "name": "chicken",
+   "dishCount": 283
+  },
+  {
+   "categoryId": "mutton",
+   "name": "mutton",
+   "dishCount": 125
+  },
+  {
+   "categoryId": "egg",
+   "name": "egg",
+   "dishCount": 118
+  },
+  {
+   "categoryId": "seafood",
+   "name": "seafood",
+   "dishCount": 138
+  },
+  {
+   "categoryId": "vegetarian",
+   "name": "vegetarian",
+   "dishCount": 1403
+  },
+  {
+   "categoryId": "vegan",
+   "name": "vegan",
+   "dishCount": 691
+  },
+  {
+   "categoryId": "jain",
+   "name": "jain",
+   "dishCount": 441
+  },
+  {
+   "categoryId": "salads",
+   "name": "salads",
+   "dishCount": 32
+  },
+  {
+   "categoryId": "soups",
+   "name": "soups",
+   "dishCount": 56
+  },
+  {
+   "categoryId": "healthy-meals",
+   "name": "healthy meals",
+   "dishCount": 31
+  },
+  {
+   "categoryId": "high-protein",
+   "name": "high-protein",
+   "dishCount": 18
+  },
+  {
+   "categoryId": "desserts",
+   "name": "desserts",
+   "dishCount": 92
+  },
+  {
+   "categoryId": "indian-sweets",
+   "name": "indian sweets",
+   "dishCount": 142
+  },
+  {
+   "categoryId": "cakes",
+   "name": "cakes",
+   "dishCount": 20
+  },
+  {
+   "categoryId": "pastries",
+   "name": "pastries",
+   "dishCount": 16
+  },
+  {
+   "categoryId": "bakery",
+   "name": "bakery",
+   "dishCount": 65
+  },
+  {
+   "categoryId": "chocolates",
+   "name": "chocolates",
+   "dishCount": 38
+  },
+  {
+   "categoryId": "ice-creams",
+   "name": "ice creams",
+   "dishCount": 45
+  },
+  {
+   "categoryId": "kulfi",
+   "name": "kulfi",
+   "dishCount": 12
+  },
+  {
+   "categoryId": "tea",
+   "name": "tea",
+   "dishCount": 34
+  },
+  {
+   "categoryId": "coffee",
+   "name": "coffee",
+   "dishCount": 19
+  },
+  {
+   "categoryId": "cold-coffee",
+   "name": "cold coffee",
+   "dishCount": 10
+  },
+  {
+   "categoryId": "milkshakes",
+   "name": "milkshakes",
+   "dishCount": 26
+  },
+  {
+   "categoryId": "smoothies",
+   "name": "smoothies",
+   "dishCount": 8
+  },
+  {
+   "categoryId": "fruit-juices",
+   "name": "fruit juices",
+   "dishCount": 16
+  },
+  {
+   "categoryId": "lassi",
+   "name": "lassi",
+   "dishCount": 12
+  },
+  {
+   "categoryId": "mocktails",
+   "name": "mocktails",
+   "dishCount": 22
+  },
+  {
+   "categoryId": "regional-beverages",
+   "name": "regional beverages",
+   "dishCount": 68
+  },
+  {
+   "categoryId": "festival-foods",
+   "name": "festival foods",
+   "dishCount": 23
+  },
+  {
+   "categoryId": "seasonal",
+   "name": "seasonal",
+   "dishCount": 79
+  }
+ ],
+ "sections": [
+  "biryani",
+  "pizza",
+  "burgers",
+  "chinese",
+  "north indian",
+  "south indian",
+  "rolls",
+  "sandwiches",
+  "momos",
+  "desserts",
+  "beverages",
+  "thali",
+  "snacks",
+  "fast food",
+  "healthy food",
+  "breakfast",
+  "curries",
+  "indian breads",
+  "rice & dal",
+  "seafood",
+  "street food",
+  "indian sweets",
+  "bakery",
+  "ice creams",
+  "soups & salads",
+  "regional specials",
+  "pasta",
+  "asian",
+  "middle eastern",
+  "mexican",
+  "kebabs & grills"
+ ]
+}

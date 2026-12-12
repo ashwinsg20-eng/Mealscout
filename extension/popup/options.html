@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><link rel="stylesheet" href="popup.css" /><title>MealScout settings</title></head>
+  <body style="width:auto;max-width:480px;padding:12px">
+    <h2>MealScout settings</h2>
+    <label for="api">API base URL</label><input id="api" placeholder="http://localhost:5000" />
+    <label for="app">Web app URL</label><input id="app" placeholder="http://localhost:5173" />
+    <button id="save">Save</button>
+    <p class="muted">If you change the API to a non-localhost URL, Chrome will ask you to grant access to that host. Add the extension's origin (chrome-extension://&lt;id&gt;) to FRONTEND_ORIGINS on the backend.</p>
+    <p id="msg" class="muted"></p>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

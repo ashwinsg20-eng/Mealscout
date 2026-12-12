@@ -1,0 +1,649 @@
+{
+ "note": "Real RapidOCR output for synthetic, invented bills (ai-service/tests/fixtures/make_bills.py). No real customer data.",
+ "swiggy": [
+  {
+   "text": "Swiggy",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Swiggy",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Konkan Kitchen - Nerul",
+   "score": 0.964,
+   "cells": [
+    {
+     "text": "Konkan Kitchen - Nerul",
+     "score": 0.964
+    }
+   ]
+  },
+  {
+   "text": "Chicken Dum Biryani x 2  598",
+   "score": 0.98,
+   "cells": [
+    {
+     "text": "Chicken Dum Biryani x 2",
+     "score": 0.98
+    },
+    {
+     "text": "598",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Paneer Butter Masala x 1  289",
+   "score": 0.999,
+   "cells": [
+    {
+     "text": "Paneer Butter Masala x 1",
+     "score": 0.999
+    },
+    {
+     "text": "289",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Item Total  天887",
+   "score": 0.832,
+   "cells": [
+    {
+     "text": "Item Total",
+     "score": 0.988
+    },
+    {
+     "text": "天887",
+     "score": 0.832
+    }
+   ]
+  },
+  {
+   "text": "Delivery Fee | 4.2 kms  ₹46",
+   "score": 0.857,
+   "cells": [
+    {
+     "text": "Delivery Fee | 4.2 kms",
+     "score": 0.972
+    },
+    {
+     "text": "₹46",
+     "score": 0.857
+    }
+   ]
+  },
+  {
+   "text": "Platform fee  ₹10",
+   "score": 0.877,
+   "cells": [
+    {
+     "text": "Platform fee",
+     "score": 1
+    },
+    {
+     "text": "₹10",
+     "score": 0.877
+    }
+   ]
+  },
+  {
+   "text": "Restaurant Packaging  30",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Restaurant Packaging",
+     "score": 1
+    },
+    {
+     "text": "30",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "GST and Restaurant Charges  ₹48.35",
+   "score": 0.937,
+   "cells": [
+    {
+     "text": "GST and Restaurant Charges",
+     "score": 1
+    },
+    {
+     "text": "₹48.35",
+     "score": 0.937
+    }
+   ]
+  },
+  {
+   "text": "Item Discount (TRYNEW)  -₹120",
+   "score": 0.897,
+   "cells": [
+    {
+     "text": "Item Discount (TRYNEW)",
+     "score": 1
+    },
+    {
+     "text": "-₹120",
+     "score": 0.897
+    }
+   ]
+  },
+  {
+   "text": "To Pay  ₹901.35",
+   "score": 0.907,
+   "cells": [
+    {
+     "text": "To Pay",
+     "score": 0.998
+    },
+    {
+     "text": "₹901.35",
+     "score": 0.907
+    }
+   ]
+  }
+ ],
+ "zomato_blurry": [
+  {
+   "text": "zomato",
+   "score": 0.752,
+   "cells": [
+    {
+     "text": "zomato",
+     "score": 0.752
+    }
+   ]
+  },
+  {
+   "text": "Box Bowl Desi",
+   "score": 0.962,
+   "cells": [
+    {
+     "text": "Box Bowl Desi",
+     "score": 0.962
+    }
+   ]
+  },
+  {
+   "text": "Order #ZM93812· Delivered",
+   "score": 0.98,
+   "cells": [
+    {
+     "text": "Order #ZM93812· Delivered",
+     "score": 0.98
+    }
+   ]
+  },
+  {
+   "text": "1 x Veg Dum Biryani  249",
+   "score": 0.979,
+   "cells": [
+    {
+     "text": "1 x Veg Dum Biryani",
+     "score": 0.979
+    },
+    {
+     "text": "249",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Item total  249.00",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Item total",
+     "score": 1
+    },
+    {
+     "text": "249.00",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Delivery charge  35.00",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Delivery charge",
+     "score": 1
+    },
+    {
+     "text": "35.00",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Platform fee  6.00",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Platform fee",
+     "score": 1
+    },
+    {
+     "text": "6.00",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Packaging charges  20.00",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Packaging charges",
+     "score": 1
+    },
+    {
+     "text": "20.00",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Taxes  13.45",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Taxes",
+     "score": 1
+    },
+    {
+     "text": "13.45",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Grand Total  323.45",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Grand Total",
+     "score": 1
+    },
+    {
+     "text": "323.45",
+     "score": 1
+    }
+   ]
+  }
+ ],
+ "eatclub": [
+  {
+   "text": "EatClub",
+   "score": 1,
+   "cells": [
+    {
+     "text": "EatClub",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Mumbai Munchies",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Mumbai Munchies",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Masala Dosa  2  238",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Masala Dosa",
+     "score": 1
+    },
+    {
+     "text": "2",
+     "score": 1
+    },
+    {
+     "text": "238",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Cold Coffee  1  ₹129",
+   "score": 0.875,
+   "cells": [
+    {
+     "text": "Cold Coffee",
+     "score": 1
+    },
+    {
+     "text": "1",
+     "score": 1
+    },
+    {
+     "text": "₹129",
+     "score": 0.875
+    }
+   ]
+  },
+  {
+   "text": "Subtotal  367",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Subtotal",
+     "score": 1
+    },
+    {
+     "text": "367",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Delivery Charges  25",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Delivery Charges",
+     "score": 1
+    },
+    {
+     "text": "25",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Packing Charges  ₹15",
+   "score": 0.861,
+   "cells": [
+    {
+     "text": "Packing Charges",
+     "score": 1
+    },
+    {
+     "text": "₹15",
+     "score": 0.861
+    }
+   ]
+  },
+  {
+   "text": "GST  ₹18.35",
+   "score": 0.935,
+   "cells": [
+    {
+     "text": "GST",
+     "score": 1
+    },
+    {
+     "text": "₹18.35",
+     "score": 0.935
+    }
+   ]
+  },
+  {
+   "text": "Coupon discount  - 40",
+   "score": 0.909,
+   "cells": [
+    {
+     "text": "Coupon discount",
+     "score": 1
+    },
+    {
+     "text": "- 40",
+     "score": 0.909
+    }
+   ]
+  },
+  {
+   "text": "Total Payable  385.35",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Total Payable",
+     "score": 1
+    },
+    {
+     "text": "385.35",
+     "score": 1
+    }
+   ]
+  }
+ ],
+ "eatsure": [
+  {
+   "text": "EatSure",
+   "score": 1,
+   "cells": [
+    {
+     "text": "EatSure",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Behrouz Biryani",
+   "score": 0.971,
+   "cells": [
+    {
+     "text": "Behrouz Biryani",
+     "score": 0.971
+    }
+   ]
+  },
+  {
+   "text": "Mutton Biryani (Half) x 1  379",
+   "score": 0.988,
+   "cells": [
+    {
+     "text": "Mutton Biryani (Half) x 1",
+     "score": 0.988
+    },
+    {
+     "text": "379",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Item Total  379",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Item Total",
+     "score": 1
+    },
+    {
+     "text": "379",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Delivery Fee  FREE",
+   "score": 0.996,
+   "cells": [
+    {
+     "text": "Delivery Fee",
+     "score": 0.996
+    },
+    {
+     "text": "FREE",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Handling Fee  ₹12",
+   "score": 0.846,
+   "cells": [
+    {
+     "text": "Handling Fee",
+     "score": 1
+    },
+    {
+     "text": "₹12",
+     "score": 0.846
+    }
+   ]
+  },
+  {
+   "text": "Taxes & Charges  ₹19",
+   "score": 0.902,
+   "cells": [
+    {
+     "text": "Taxes & Charges",
+     "score": 0.999
+    },
+    {
+     "text": "₹19",
+     "score": 0.902
+    }
+   ]
+  },
+  {
+   "text": "Amount Payable  ₹410",
+   "score": 0.859,
+   "cells": [
+    {
+     "text": "Amount Payable",
+     "score": 0.997
+    },
+    {
+     "text": "₹410",
+     "score": 0.859
+    }
+   ]
+  }
+ ],
+ "toing_photo": [
+  {
+   "text": "Toing",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Toing",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Vada Pav Corner",
+   "score": 0.964,
+   "cells": [
+    {
+     "text": "Vada Pav Corner",
+     "score": 0.964
+    }
+   ]
+  },
+  {
+   "text": "Vada Pav x 3  105",
+   "score": 0.989,
+   "cells": [
+    {
+     "text": "Vada Pav x 3",
+     "score": 0.989
+    },
+    {
+     "text": "105",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Item total  105",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Item total",
+     "score": 1
+    },
+    {
+     "text": "105",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Delivery fee  29",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Delivery fee",
+     "score": 1
+    },
+    {
+     "text": "29",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Platform fee  ₹0",
+   "score": 0.569,
+   "cells": [
+    {
+     "text": "Platform fee",
+     "score": 1
+    },
+    {
+     "text": "₹0",
+     "score": 0.569
+    }
+   ]
+  },
+  {
+   "text": "Packaging  ₹0",
+   "score": 0.573,
+   "cells": [
+    {
+     "text": "Packaging",
+     "score": 1
+    },
+    {
+     "text": "₹0",
+     "score": 0.573
+    }
+   ]
+  },
+  {
+   "text": "Taxes  5.25",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Taxes",
+     "score": 1
+    },
+    {
+     "text": "5.25",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "text": "Total  139.25",
+   "score": 1,
+   "cells": [
+    {
+     "text": "Total",
+     "score": 1
+    },
+    {
+     "text": "139.25",
+     "score": 1
+    }
+   ]
+  }
+ ]
+}

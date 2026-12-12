@@ -1,0 +1,72 @@
+[
+ {
+  "platformId": "swiggy",
+  "city": "*",
+  "deliveryBasePaise": 2500,
+  "deliveryPerKmPaise": 800,
+  "freeDeliveryAbovePaise": null,
+  "platformFeePaise": 1000,
+  "smallOrderFeePaise": 2500,
+  "smallOrderThresholdPaise": 14900,
+  "taxRatePct": 5,
+  "maxServiceKm": 8,
+  "membershipName": "Demo One",
+  "dataType": "simulated"
+ },
+ {
+  "platformId": "zomato",
+  "city": "*",
+  "deliveryBasePaise": 3000,
+  "deliveryPerKmPaise": 900,
+  "freeDeliveryAbovePaise": null,
+  "platformFeePaise": 1200,
+  "smallOrderFeePaise": 2500,
+  "smallOrderThresholdPaise": 14900,
+  "taxRatePct": 5,
+  "maxServiceKm": 8,
+  "membershipName": "Demo Gold",
+  "dataType": "simulated"
+ },
+ {
+  "platformId": "eatclub",
+  "city": "*",
+  "deliveryBasePaise": 1900,
+  "deliveryPerKmPaise": 500,
+  "freeDeliveryAbovePaise": 29900,
+  "platformFeePaise": 500,
+  "smallOrderFeePaise": 0,
+  "smallOrderThresholdPaise": 0,
+  "taxRatePct": 5,
+  "maxServiceKm": 6,
+  "membershipName": "Demo Club",
+  "dataType": "simulated"
+ },
+ {
+  "platformId": "eatsure",
+  "city": "*",
+  "deliveryBasePaise": 2900,
+  "deliveryPerKmPaise": 600,
+  "freeDeliveryAbovePaise": 39900,
+  "platformFeePaise": 800,
+  "smallOrderFeePaise": 0,
+  "smallOrderThresholdPaise": 0,
+  "taxRatePct": 5,
+  "maxServiceKm": 7,
+  "membershipName": null,
+  "dataType": "simulated"
+ },
+ {
+  "platformId": "toing",
+  "city": "*",
+  "deliveryBasePaise": 1500,
+  "deliveryPerKmPaise": 700,
+  "freeDeliveryAbovePaise": null,
+  "platformFeePaise": 0,
+  "smallOrderFeePaise": 0,
+  "smallOrderThresholdPaise": 0,
+  "taxRatePct": 5,
+  "maxServiceKm": 6,
+  "membershipName": null,
+  "dataType": "simulated"
+ }
+]

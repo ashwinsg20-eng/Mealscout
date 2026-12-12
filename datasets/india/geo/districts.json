@@ -1,0 +1,3950 @@
+[
+ {
+  "districtId": "AN-nicobar",
+  "name": "Nicobar",
+  "stateId": "AN",
+  "state": "Andaman and Nicobar Islands"
+ },
+ {
+  "districtId": "AN-north-and-middle-andaman",
+  "name": "North And Middle Andaman",
+  "stateId": "AN",
+  "state": "Andaman and Nicobar Islands"
+ },
+ {
+  "districtId": "AN-south-andaman",
+  "name": "South Andaman",
+  "stateId": "AN",
+  "state": "Andaman and Nicobar Islands"
+ },
+ {
+  "districtId": "AP-ananthapur",
+  "name": "Ananthapur",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-chittoor",
+  "name": "Chittoor",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-cuddapah",
+  "name": "Cuddapah",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-east-godavari",
+  "name": "East Godavari",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-guntur",
+  "name": "Guntur",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-krishna",
+  "name": "Krishna",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-kurnool",
+  "name": "Kurnool",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-nellore",
+  "name": "Nellore",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-peddapalli",
+  "name": "Peddapalli",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-prakasam",
+  "name": "Prakasam",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-srikakulam",
+  "name": "Srikakulam",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-visakhapatnam",
+  "name": "Visakhapatnam",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-vizianagaram",
+  "name": "Vizianagaram",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AP-west-godavari",
+  "name": "West Godavari",
+  "stateId": "AP",
+  "state": "Andhra Pradesh"
+ },
+ {
+  "districtId": "AR-changlang",
+  "name": "Changlang",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-dibang-valley",
+  "name": "Dibang Valley",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-east-kameng",
+  "name": "East Kameng",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-east-siang",
+  "name": "East Siang",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-kurung-kumey",
+  "name": "Kurung Kumey",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-lohit",
+  "name": "Lohit",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-longding",
+  "name": "Longding",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-lower-dibang-valley",
+  "name": "Lower Dibang Valley",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-lower-subansiri",
+  "name": "Lower Subansiri",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-namsai",
+  "name": "Namsai",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-papum-pare",
+  "name": "Papum Pare",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-tawang",
+  "name": "Tawang",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-tirap",
+  "name": "Tirap",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-upper-siang",
+  "name": "Upper Siang",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-upper-subansiri",
+  "name": "Upper Subansiri",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-west-kameng",
+  "name": "West Kameng",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AR-west-siang",
+  "name": "West Siang",
+  "stateId": "AR",
+  "state": "Arunachal Pradesh"
+ },
+ {
+  "districtId": "AS-barpeta",
+  "name": "Barpeta",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-bongaigaon",
+  "name": "Bongaigaon",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-cachar",
+  "name": "Cachar",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-darrang",
+  "name": "Darrang",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-dhemaji",
+  "name": "Dhemaji",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-dhubri",
+  "name": "Dhubri",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-dibrugarh",
+  "name": "Dibrugarh",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-goalpara",
+  "name": "Goalpara",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-golaghat",
+  "name": "Golaghat",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-hailakandi",
+  "name": "Hailakandi",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-jorhat",
+  "name": "Jorhat",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-kamrup",
+  "name": "Kamrup",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-karbi-anglong",
+  "name": "Karbi Anglong",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-karimganj",
+  "name": "Karimganj",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-kokrajhar",
+  "name": "Kokrajhar",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-lakhimpur",
+  "name": "Lakhimpur",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-marigaon",
+  "name": "Marigaon",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-nagaon",
+  "name": "Nagaon",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-nalbari",
+  "name": "Nalbari",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-north-cachar-hills",
+  "name": "North Cachar Hills",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-sibsagar",
+  "name": "Sibsagar",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-sonitpur",
+  "name": "Sonitpur",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "AS-tinsukia",
+  "name": "Tinsukia",
+  "stateId": "AS",
+  "state": "Assam"
+ },
+ {
+  "districtId": "BR-araria",
+  "name": "Araria",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-arwal",
+  "name": "Arwal",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-aurangabad-bh",
+  "name": "Aurangabad(BH)",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-banka",
+  "name": "Banka",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-begusarai",
+  "name": "Begusarai",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-bhagalpur",
+  "name": "Bhagalpur",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-bhojpur",
+  "name": "Bhojpur",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-buxar",
+  "name": "Buxar",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-darbhanga",
+  "name": "Darbhanga",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-east-champaran",
+  "name": "East Champaran",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-gaya",
+  "name": "Gaya",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-gopalganj",
+  "name": "Gopalganj",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-jamui",
+  "name": "Jamui",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-jehanabad",
+  "name": "Jehanabad",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-kaimur-bhabua",
+  "name": "Kaimur (Bhabua)",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-katihar",
+  "name": "Katihar",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-khagaria",
+  "name": "Khagaria",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-kishanganj",
+  "name": "Kishanganj",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-lakhisarai",
+  "name": "Lakhisarai",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-madhepura",
+  "name": "Madhepura",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-madhubani",
+  "name": "Madhubani",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-munger",
+  "name": "Munger",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-muzaffarpur",
+  "name": "Muzaffarpur",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-nalanda",
+  "name": "Nalanda",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-nawada",
+  "name": "Nawada",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-patna",
+  "name": "Patna",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-purnia",
+  "name": "Purnia",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-rohtas",
+  "name": "Rohtas",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-saharsa",
+  "name": "Saharsa",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-samastipur",
+  "name": "Samastipur",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-saran",
+  "name": "Saran",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-sheikhpura",
+  "name": "Sheikhpura",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-sheohar",
+  "name": "Sheohar",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-sitamarhi",
+  "name": "Sitamarhi",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-siwan",
+  "name": "Siwan",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-supaul",
+  "name": "Supaul",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-vaishali",
+  "name": "Vaishali",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "BR-west-champaran",
+  "name": "West Champaran",
+  "stateId": "BR",
+  "state": "Bihar"
+ },
+ {
+  "districtId": "CG-bastar",
+  "name": "Bastar",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-bijapur-cgh",
+  "name": "Bijapur(CGH)",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-bilaspur-cgh",
+  "name": "Bilaspur(CGH)",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-dantewada",
+  "name": "Dantewada",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-dhamtari",
+  "name": "Dhamtari",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-durg",
+  "name": "Durg",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-gariaband",
+  "name": "Gariaband",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-janjgir-champa",
+  "name": "Janjgir-champa",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-jashpur",
+  "name": "Jashpur",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-kabirdham",
+  "name": "Kabirdham",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-kanker",
+  "name": "Kanker",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-kawardha",
+  "name": "Kawardha",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-korba",
+  "name": "Korba",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-koriya",
+  "name": "Koriya",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-mahasamund",
+  "name": "Mahasamund",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-narayanpur",
+  "name": "Narayanpur",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-raigarh",
+  "name": "Raigarh",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-raipur",
+  "name": "Raipur",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-rajnandgaon",
+  "name": "Rajnandgaon",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CG-surguja",
+  "name": "Surguja",
+  "stateId": "CG",
+  "state": "Chhattisgarh"
+ },
+ {
+  "districtId": "CH-chandigarh",
+  "name": "Chandigarh",
+  "stateId": "CH",
+  "state": "Chandigarh"
+ },
+ {
+  "districtId": "DH-dadra-nagar-haveli",
+  "name": "Dadra & Nagar Haveli",
+  "stateId": "DH",
+  "state": "Dadra and Nagar Haveli and Daman and Diu"
+ },
+ {
+  "districtId": "DH-daman",
+  "name": "Daman",
+  "stateId": "DH",
+  "state": "Dadra and Nagar Haveli and Daman and Diu"
+ },
+ {
+  "districtId": "DH-diu",
+  "name": "Diu",
+  "stateId": "DH",
+  "state": "Dadra and Nagar Haveli and Daman and Diu"
+ },
+ {
+  "districtId": "DL-central-delhi",
+  "name": "Central Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-east-delhi",
+  "name": "East Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-new-delhi",
+  "name": "New Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-north-delhi",
+  "name": "North Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-north-east-delhi",
+  "name": "North East Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-north-west-delhi",
+  "name": "North West Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-south-delhi",
+  "name": "South Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-south-west-delhi",
+  "name": "South West Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "DL-west-delhi",
+  "name": "West Delhi",
+  "stateId": "DL",
+  "state": "Delhi"
+ },
+ {
+  "districtId": "GA-north-goa",
+  "name": "North Goa",
+  "stateId": "GA",
+  "state": "Goa"
+ },
+ {
+  "districtId": "GA-south-goa",
+  "name": "South Goa",
+  "stateId": "GA",
+  "state": "Goa"
+ },
+ {
+  "districtId": "GJ-ahmedabad",
+  "name": "Ahmedabad",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-amreli",
+  "name": "Amreli",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-anand",
+  "name": "Anand",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-banaskantha",
+  "name": "Banaskantha",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-bharuch",
+  "name": "Bharuch",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-bhavnagar",
+  "name": "Bhavnagar",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-dahod",
+  "name": "Dahod",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-gandhi-nagar",
+  "name": "Gandhi Nagar",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-jamnagar",
+  "name": "Jamnagar",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-junagadh",
+  "name": "Junagadh",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-kachchh",
+  "name": "Kachchh",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-kheda",
+  "name": "Kheda",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-morbi",
+  "name": "MORBI",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-mahesana",
+  "name": "Mahesana",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-narmada",
+  "name": "Narmada",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-navsari",
+  "name": "Navsari",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-panch-mahals",
+  "name": "Panch Mahals",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-patan",
+  "name": "Patan",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-porbandar",
+  "name": "Porbandar",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-rajkot",
+  "name": "Rajkot",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-sabarkantha",
+  "name": "Sabarkantha",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-surat",
+  "name": "Surat",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-surendra-nagar",
+  "name": "Surendra Nagar",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-tapi",
+  "name": "Tapi",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-the-dangs",
+  "name": "The Dangs",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-vadodara",
+  "name": "Vadodara",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "GJ-valsad",
+  "name": "Valsad",
+  "stateId": "GJ",
+  "state": "Gujarat"
+ },
+ {
+  "districtId": "HP-bilaspur-hp",
+  "name": "Bilaspur (HP)",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-chamba",
+  "name": "Chamba",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-hamirpur-hp",
+  "name": "Hamirpur(HP)",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-kangra",
+  "name": "Kangra",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-kinnaur",
+  "name": "Kinnaur",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-kullu",
+  "name": "Kullu",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-lahul-spiti",
+  "name": "Lahul & Spiti",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-mandi",
+  "name": "Mandi",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-shimla",
+  "name": "Shimla",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-sirmaur",
+  "name": "Sirmaur",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-solan",
+  "name": "Solan",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HP-una",
+  "name": "Una",
+  "stateId": "HP",
+  "state": "Himachal Pradesh"
+ },
+ {
+  "districtId": "HR-ambala",
+  "name": "Ambala",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-bhiwani",
+  "name": "Bhiwani",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-faridabad",
+  "name": "Faridabad",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-fatehabad",
+  "name": "Fatehabad",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-gurgaon",
+  "name": "Gurgaon",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-hisar",
+  "name": "Hisar",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-jhajjar",
+  "name": "Jhajjar",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-jind",
+  "name": "Jind",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-kaithal",
+  "name": "Kaithal",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-karnal",
+  "name": "Karnal",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-kurukshetra",
+  "name": "Kurukshetra",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-mahendragarh",
+  "name": "Mahendragarh",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-panchkula",
+  "name": "Panchkula",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-panipat",
+  "name": "Panipat",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-rewari",
+  "name": "Rewari",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-rohtak",
+  "name": "Rohtak",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-sirsa",
+  "name": "Sirsa",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-sonipat",
+  "name": "Sonipat",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "HR-yamuna-nagar",
+  "name": "Yamuna Nagar",
+  "stateId": "HR",
+  "state": "Haryana"
+ },
+ {
+  "districtId": "JH-bokaro",
+  "name": "Bokaro",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-chatra",
+  "name": "Chatra",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-deoghar",
+  "name": "Deoghar",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-dhanbad",
+  "name": "Dhanbad",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-dumka",
+  "name": "Dumka",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-east-singhbhum",
+  "name": "East Singhbhum",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-garhwa",
+  "name": "Garhwa",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-giridh",
+  "name": "Giridh",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-godda",
+  "name": "Godda",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-gumla",
+  "name": "Gumla",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-hazaribag",
+  "name": "Hazaribag",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-jamtara",
+  "name": "Jamtara",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-khunti",
+  "name": "Khunti",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-koderma",
+  "name": "Koderma",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-latehar",
+  "name": "Latehar",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-lohardaga",
+  "name": "Lohardaga",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-pakur",
+  "name": "Pakur",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-palamau",
+  "name": "Palamau",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-ramgarh",
+  "name": "Ramgarh",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-ranchi",
+  "name": "Ranchi",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-sahibganj",
+  "name": "Sahibganj",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-seraikela-kharsawan",
+  "name": "Seraikela-kharsawan",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-simdega",
+  "name": "Simdega",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JH-west-singhbhum",
+  "name": "West Singhbhum",
+  "stateId": "JH",
+  "state": "Jharkhand"
+ },
+ {
+  "districtId": "JK-ananthnag",
+  "name": "Ananthnag",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-bandipur",
+  "name": "Bandipur",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-baramulla",
+  "name": "Baramulla",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-budgam",
+  "name": "Budgam",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-doda",
+  "name": "Doda",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-ganderbal",
+  "name": "Ganderbal",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-jammu",
+  "name": "Jammu",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-kathua",
+  "name": "Kathua",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-kulgam",
+  "name": "Kulgam",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-kupwara",
+  "name": "Kupwara",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-poonch",
+  "name": "Poonch",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-pulwama",
+  "name": "Pulwama",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-rajauri",
+  "name": "Rajauri",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-reasi",
+  "name": "Reasi",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-samba",
+  "name": "Samba",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-shopian",
+  "name": "Shopian",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-srinagar",
+  "name": "Srinagar",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "JK-udhampur",
+  "name": "Udhampur",
+  "stateId": "JK",
+  "state": "Jammu and Kashmir"
+ },
+ {
+  "districtId": "KA-bagalkot",
+  "name": "Bagalkot",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-ballari",
+  "name": "Ballari",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-bangalore-rural",
+  "name": "Bangalore Rural",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-belagavi",
+  "name": "Belagavi",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-bengaluru",
+  "name": "Bengaluru",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-bidar",
+  "name": "Bidar",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-chamrajnagar",
+  "name": "Chamrajnagar",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-chikkaballapur",
+  "name": "Chikkaballapur",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-chikkamagaluru",
+  "name": "Chikkamagaluru",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-chitradurga",
+  "name": "Chitradurga",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-dakshina-kannada",
+  "name": "Dakshina Kannada",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-davangere",
+  "name": "Davangere",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-dharwad",
+  "name": "Dharwad",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-gadag",
+  "name": "Gadag",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-hassan",
+  "name": "Hassan",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-haveri",
+  "name": "Haveri",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-kalaburagi",
+  "name": "Kalaburagi",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-kodagu",
+  "name": "Kodagu",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-kolar",
+  "name": "Kolar",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-koppal",
+  "name": "Koppal",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-mandya",
+  "name": "Mandya",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-mysuru",
+  "name": "Mysuru",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-raichur",
+  "name": "Raichur",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-ramanagar",
+  "name": "Ramanagar",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-shivamogga",
+  "name": "Shivamogga",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-tumakuru",
+  "name": "Tumakuru",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-udupi",
+  "name": "Udupi",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-uttara-kannada",
+  "name": "Uttara Kannada",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-vijayapura",
+  "name": "Vijayapura",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KA-yadgir",
+  "name": "Yadgir",
+  "stateId": "KA",
+  "state": "Karnataka"
+ },
+ {
+  "districtId": "KL-alappuzha",
+  "name": "Alappuzha",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-ernakulam",
+  "name": "Ernakulam",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-idukki",
+  "name": "Idukki",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-kannur",
+  "name": "Kannur",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-kasargod",
+  "name": "Kasargod",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-kollam",
+  "name": "Kollam",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-kottayam",
+  "name": "Kottayam",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-kozhikode",
+  "name": "Kozhikode",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-malappuram",
+  "name": "Malappuram",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-palakkad",
+  "name": "Palakkad",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-pathanamthitta",
+  "name": "Pathanamthitta",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-thiruvananthapuram",
+  "name": "Thiruvananthapuram",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-thrissur",
+  "name": "Thrissur",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "KL-wayanad",
+  "name": "Wayanad",
+  "stateId": "KL",
+  "state": "Kerala"
+ },
+ {
+  "districtId": "LA-kargil",
+  "name": "Kargil",
+  "stateId": "LA",
+  "state": "Ladakh"
+ },
+ {
+  "districtId": "LA-leh",
+  "name": "Leh",
+  "stateId": "LA",
+  "state": "Ladakh"
+ },
+ {
+  "districtId": "LD-lakshadweep",
+  "name": "Lakshadweep",
+  "stateId": "LD",
+  "state": "Lakshadweep"
+ },
+ {
+  "districtId": "MH-ahmed-nagar",
+  "name": "Ahmed Nagar",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-akola",
+  "name": "Akola",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-amravati",
+  "name": "Amravati",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-aurangabad",
+  "name": "Aurangabad",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-beed",
+  "name": "Beed",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-bhandara",
+  "name": "Bhandara",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-buldhana",
+  "name": "Buldhana",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-chandrapur",
+  "name": "Chandrapur",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-dhule",
+  "name": "Dhule",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-gadchiroli",
+  "name": "Gadchiroli",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-gondia",
+  "name": "Gondia",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-hingoli",
+  "name": "Hingoli",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-jalgaon",
+  "name": "Jalgaon",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-jalna",
+  "name": "Jalna",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-kolhapur",
+  "name": "Kolhapur",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-latur",
+  "name": "Latur",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-mumbai",
+  "name": "Mumbai",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-nagpur",
+  "name": "Nagpur",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-nanded",
+  "name": "Nanded",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-nandurbar",
+  "name": "Nandurbar",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-nashik",
+  "name": "Nashik",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-osmanabad",
+  "name": "Osmanabad",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-parbhani",
+  "name": "Parbhani",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-pune",
+  "name": "Pune",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-raigarh-mh",
+  "name": "Raigarh(MH)",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-ratnagiri",
+  "name": "Ratnagiri",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-sangli",
+  "name": "Sangli",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-satara",
+  "name": "Satara",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-sindhudurg",
+  "name": "Sindhudurg",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-solapur",
+  "name": "Solapur",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-thane",
+  "name": "Thane",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-wardha",
+  "name": "Wardha",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-washim",
+  "name": "Washim",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "MH-yavatmal",
+  "name": "Yavatmal",
+  "stateId": "MH",
+  "state": "Maharashtra"
+ },
+ {
+  "districtId": "ML-east-garo-hills",
+  "name": "East Garo Hills",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "ML-east-khasi-hills",
+  "name": "East Khasi Hills",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "ML-jaintia-hills",
+  "name": "Jaintia Hills",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "ML-ri-bhoi",
+  "name": "Ri Bhoi",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "ML-south-garo-hills",
+  "name": "South Garo Hills",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "ML-west-garo-hills",
+  "name": "West Garo Hills",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "ML-west-khasi-hills",
+  "name": "West Khasi Hills",
+  "stateId": "ML",
+  "state": "Meghalaya"
+ },
+ {
+  "districtId": "MN-bishnupur",
+  "name": "Bishnupur",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-chandel",
+  "name": "Chandel",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-churachandpur",
+  "name": "Churachandpur",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-imphal-east",
+  "name": "Imphal East",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-imphal-west",
+  "name": "Imphal West",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-jaribam",
+  "name": "Jaribam",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-kakching",
+  "name": "Kakching",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-kangpokpi",
+  "name": "Kangpokpi",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-senapati",
+  "name": "Senapati",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-tamenglong",
+  "name": "Tamenglong",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-tengnoupal",
+  "name": "Tengnoupal",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-thoubal",
+  "name": "Thoubal",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MN-ukhrul",
+  "name": "Ukhrul",
+  "stateId": "MN",
+  "state": "Manipur"
+ },
+ {
+  "districtId": "MP-alirajpur",
+  "name": "Alirajpur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-anuppur",
+  "name": "Anuppur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-ashok-nagar",
+  "name": "Ashok Nagar",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-balaghat",
+  "name": "Balaghat",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-barwani",
+  "name": "Barwani",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-betul",
+  "name": "Betul",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-bhind",
+  "name": "Bhind",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-bhopal",
+  "name": "Bhopal",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-burhanpur",
+  "name": "Burhanpur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-chhatarpur",
+  "name": "Chhatarpur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-chhindwara",
+  "name": "Chhindwara",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-damoh",
+  "name": "Damoh",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-datia",
+  "name": "Datia",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-dewas",
+  "name": "Dewas",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-dhar",
+  "name": "Dhar",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-dindori",
+  "name": "Dindori",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-east-nimar",
+  "name": "East Nimar",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-guna",
+  "name": "Guna",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-gwalior",
+  "name": "Gwalior",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-harda",
+  "name": "Harda",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-hoshangabad",
+  "name": "Hoshangabad",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-indore",
+  "name": "Indore",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-jabalpur",
+  "name": "Jabalpur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-jhabua",
+  "name": "Jhabua",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-katni",
+  "name": "Katni",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-khandwa",
+  "name": "Khandwa",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-khargone",
+  "name": "Khargone",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-mandla",
+  "name": "Mandla",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-mandsaur",
+  "name": "Mandsaur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-morena",
+  "name": "Morena",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-narsinghpur",
+  "name": "Narsinghpur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-neemuch",
+  "name": "Neemuch",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-panna",
+  "name": "Panna",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-raisen",
+  "name": "Raisen",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-rajgarh",
+  "name": "Rajgarh",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-ratlam",
+  "name": "Ratlam",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-rewa",
+  "name": "Rewa",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-sagar",
+  "name": "Sagar",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-sainkheda",
+  "name": "Sainkheda",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-satna",
+  "name": "Satna",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-sehore",
+  "name": "Sehore",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-seoni",
+  "name": "Seoni",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-shahdol",
+  "name": "Shahdol",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-shajapur",
+  "name": "Shajapur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-sheopur",
+  "name": "Sheopur",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-shivpuri",
+  "name": "Shivpuri",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-sidhi",
+  "name": "Sidhi",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-singrauli",
+  "name": "Singrauli",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-tikamgarh",
+  "name": "Tikamgarh",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-ujjain",
+  "name": "Ujjain",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-umaria",
+  "name": "Umaria",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-vidisha",
+  "name": "Vidisha",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MP-west-nimar",
+  "name": "West Nimar",
+  "stateId": "MP",
+  "state": "Madhya Pradesh"
+ },
+ {
+  "districtId": "MZ-aizawl",
+  "name": "Aizawl",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-champhai",
+  "name": "Champhai",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-kolasib",
+  "name": "Kolasib",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-lawngtlai",
+  "name": "Lawngtlai",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-lunglei",
+  "name": "Lunglei",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-mammit",
+  "name": "Mammit",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-saiha",
+  "name": "Saiha",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "MZ-serchhip",
+  "name": "Serchhip",
+  "stateId": "MZ",
+  "state": "Mizoram"
+ },
+ {
+  "districtId": "NL-dimapur",
+  "name": "Dimapur",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-kiphire",
+  "name": "Kiphire",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-kohima",
+  "name": "Kohima",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-longleng",
+  "name": "Longleng",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-mokokchung",
+  "name": "Mokokchung",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-mon",
+  "name": "Mon",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-peren",
+  "name": "Peren",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-phek",
+  "name": "Phek",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-tuensang",
+  "name": "Tuensang",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-wokha",
+  "name": "Wokha",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "NL-zunhebotto",
+  "name": "Zunhebotto",
+  "stateId": "NL",
+  "state": "Nagaland"
+ },
+ {
+  "districtId": "OD-angul",
+  "name": "Angul",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-balangir",
+  "name": "Balangir",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-baleswar",
+  "name": "Baleswar",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-bargarh",
+  "name": "Bargarh",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-bhadrak",
+  "name": "Bhadrak",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-boudh",
+  "name": "Boudh",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-cuttack",
+  "name": "Cuttack",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-debagarh",
+  "name": "Debagarh",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-dhenkanal",
+  "name": "Dhenkanal",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-gajapati",
+  "name": "Gajapati",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-ganjam",
+  "name": "Ganjam",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-jagatsinghapur",
+  "name": "Jagatsinghapur",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-jajapur",
+  "name": "Jajapur",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-jharsuguda",
+  "name": "Jharsuguda",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-kalahandi",
+  "name": "Kalahandi",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-kandhamal",
+  "name": "Kandhamal",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-kendrapara",
+  "name": "Kendrapara",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-kendujhar",
+  "name": "Kendujhar",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-keonjhargarh",
+  "name": "Keonjhargarh",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-khorda",
+  "name": "Khorda",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-koraput",
+  "name": "Koraput",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-malkangiri",
+  "name": "Malkangiri",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-mayurbhanj",
+  "name": "Mayurbhanj",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-nabarangapur",
+  "name": "Nabarangapur",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-nayagarh",
+  "name": "Nayagarh",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-nuapada",
+  "name": "Nuapada",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-puri",
+  "name": "Puri",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-rayagada",
+  "name": "Rayagada",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-sambalpur",
+  "name": "Sambalpur",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-sonapur",
+  "name": "Sonapur",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "OD-sundergarh",
+  "name": "Sundergarh",
+  "stateId": "OD",
+  "state": "Odisha"
+ },
+ {
+  "districtId": "PB-amritsar",
+  "name": "Amritsar",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-barnala",
+  "name": "Barnala",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-bathinda",
+  "name": "Bathinda",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-faridkot",
+  "name": "Faridkot",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-fatehgarh-sahib",
+  "name": "Fatehgarh Sahib",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-fazilka",
+  "name": "Fazilka",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-firozpur",
+  "name": "Firozpur",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-gurdaspur",
+  "name": "Gurdaspur",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-hoshiarpur",
+  "name": "Hoshiarpur",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-jalandhar",
+  "name": "Jalandhar",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-kapurthala",
+  "name": "Kapurthala",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-ludhiana",
+  "name": "Ludhiana",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-mansa",
+  "name": "Mansa",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-moga",
+  "name": "Moga",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-mohali",
+  "name": "Mohali",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-muktsar",
+  "name": "Muktsar",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-nawanshahr",
+  "name": "Nawanshahr",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-pathankot",
+  "name": "Pathankot",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-patiala",
+  "name": "Patiala",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-ropar",
+  "name": "Ropar",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-rupnagar",
+  "name": "Rupnagar",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-sangrur",
+  "name": "Sangrur",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PB-tarn-taran",
+  "name": "Tarn Taran",
+  "stateId": "PB",
+  "state": "Punjab"
+ },
+ {
+  "districtId": "PY-karaikal",
+  "name": "Karaikal",
+  "stateId": "PY",
+  "state": "Puducherry"
+ },
+ {
+  "districtId": "PY-mahe",
+  "name": "Mahe",
+  "stateId": "PY",
+  "state": "Puducherry"
+ },
+ {
+  "districtId": "PY-pondicherry",
+  "name": "Pondicherry",
+  "stateId": "PY",
+  "state": "Puducherry"
+ },
+ {
+  "districtId": "RJ-ajmer",
+  "name": "Ajmer",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-alwar",
+  "name": "Alwar",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-banswara",
+  "name": "Banswara",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-baran",
+  "name": "Baran",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-barmer",
+  "name": "Barmer",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-bharatpur",
+  "name": "Bharatpur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-bhilwara",
+  "name": "Bhilwara",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-bikaner",
+  "name": "Bikaner",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-bundi",
+  "name": "Bundi",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-chittorgarh",
+  "name": "Chittorgarh",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-churu",
+  "name": "Churu",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-dausa",
+  "name": "Dausa",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-dholpur",
+  "name": "Dholpur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-dungarpur",
+  "name": "Dungarpur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-ganganagar",
+  "name": "Ganganagar",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-hanumangarh",
+  "name": "Hanumangarh",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-jaipur",
+  "name": "Jaipur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-jaisalmer",
+  "name": "Jaisalmer",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-jalor",
+  "name": "Jalor",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-jhalawar",
+  "name": "Jhalawar",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-jhujhunu",
+  "name": "Jhujhunu",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-jodhpur",
+  "name": "Jodhpur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-karauli",
+  "name": "Karauli",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-kota",
+  "name": "Kota",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-nagaur",
+  "name": "Nagaur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-pali",
+  "name": "Pali",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-rajsamand",
+  "name": "Rajsamand",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-sawai-madhopur",
+  "name": "Sawai Madhopur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-sikar",
+  "name": "Sikar",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-sirohi",
+  "name": "Sirohi",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-tonk",
+  "name": "Tonk",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "RJ-udaipur",
+  "name": "Udaipur",
+  "stateId": "RJ",
+  "state": "Rajasthan"
+ },
+ {
+  "districtId": "SK-east-sikkim",
+  "name": "East Sikkim",
+  "stateId": "SK",
+  "state": "Sikkim"
+ },
+ {
+  "districtId": "SK-north-sikkim",
+  "name": "North Sikkim",
+  "stateId": "SK",
+  "state": "Sikkim"
+ },
+ {
+  "districtId": "SK-south-sikkim",
+  "name": "South Sikkim",
+  "stateId": "SK",
+  "state": "Sikkim"
+ },
+ {
+  "districtId": "SK-west-sikkim",
+  "name": "West Sikkim",
+  "stateId": "SK",
+  "state": "Sikkim"
+ },
+ {
+  "districtId": "TG-adilabad",
+  "name": "Adilabad",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-hyderabad",
+  "name": "Hyderabad",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-jayashankar",
+  "name": "Jayashankar",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-k-v-rangareddy",
+  "name": "K.V.Rangareddy",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-karim-nagar",
+  "name": "Karim Nagar",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-khammam",
+  "name": "Khammam",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-mahabub-nagar",
+  "name": "Mahabub Nagar",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-mahabubabad",
+  "name": "Mahabubabad",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-medak",
+  "name": "Medak",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-nalgonda",
+  "name": "Nalgonda",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-nizamabad",
+  "name": "Nizamabad",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-rajanna-sircilla",
+  "name": "Rajanna Sircilla",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-siddipet",
+  "name": "Siddipet",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-suryapet",
+  "name": "Suryapet",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TG-warangal",
+  "name": "Warangal",
+  "stateId": "TG",
+  "state": "Telangana"
+ },
+ {
+  "districtId": "TN-ariyalur",
+  "name": "Ariyalur",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-chennai",
+  "name": "Chennai",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-coimbatore",
+  "name": "Coimbatore",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-cuddalore",
+  "name": "Cuddalore",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-dharmapuri",
+  "name": "Dharmapuri",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-dindigul",
+  "name": "Dindigul",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-erode",
+  "name": "Erode",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-kanchipuram",
+  "name": "Kanchipuram",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-kanyakumari",
+  "name": "Kanyakumari",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-karur",
+  "name": "Karur",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-krishnagiri",
+  "name": "Krishnagiri",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-madurai",
+  "name": "Madurai",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-nagapattinam",
+  "name": "Nagapattinam",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-namakkal",
+  "name": "Namakkal",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-nilgiris",
+  "name": "Nilgiris",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-perambalur",
+  "name": "Perambalur",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-pudukkottai",
+  "name": "Pudukkottai",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-ramanathapuram",
+  "name": "Ramanathapuram",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-salem",
+  "name": "Salem",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-sivaganga",
+  "name": "Sivaganga",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tiruppur",
+  "name": "TIRUPPUR",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-thanjavur",
+  "name": "Thanjavur",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-theni",
+  "name": "Theni",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tiruchirappalli",
+  "name": "Tiruchirappalli",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tirunelveli",
+  "name": "Tirunelveli",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tiruvallur",
+  "name": "Tiruvallur",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tiruvannamalai",
+  "name": "Tiruvannamalai",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tiruvarur",
+  "name": "Tiruvarur",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-tuticorin",
+  "name": "Tuticorin",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-vellore",
+  "name": "Vellore",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-villupuram",
+  "name": "Villupuram",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TN-virudhunagar",
+  "name": "Virudhunagar",
+  "stateId": "TN",
+  "state": "Tamil Nadu"
+ },
+ {
+  "districtId": "TR-dhalai",
+  "name": "Dhalai",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "TR-gomti",
+  "name": "Gomti",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "TR-khowai",
+  "name": "Khowai",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "TR-north-tripura",
+  "name": "North Tripura",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "TR-sepahijala",
+  "name": "Sepahijala",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "TR-south-tripura",
+  "name": "South Tripura",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "TR-west-tripura",
+  "name": "West Tripura",
+  "stateId": "TR",
+  "state": "Tripura"
+ },
+ {
+  "districtId": "UK-almora",
+  "name": "Almora",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-bageshwar",
+  "name": "Bageshwar",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-chamoli",
+  "name": "Chamoli",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-champawat",
+  "name": "Champawat",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-dehradun",
+  "name": "Dehradun",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-haridwar",
+  "name": "Haridwar",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-nainital",
+  "name": "Nainital",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-pauri-garhwal",
+  "name": "Pauri Garhwal",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-pithoragarh",
+  "name": "Pithoragarh",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-rudraprayag",
+  "name": "Rudraprayag",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-tehri-garhwal",
+  "name": "Tehri Garhwal",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-udham-singh-nagar",
+  "name": "Udham Singh Nagar",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UK-uttarkashi",
+  "name": "Uttarkashi",
+  "stateId": "UK",
+  "state": "Uttarakhand"
+ },
+ {
+  "districtId": "UP-agra",
+  "name": "Agra",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-aligarh",
+  "name": "Aligarh",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-allahabad",
+  "name": "Allahabad",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-ambedkar-nagar",
+  "name": "Ambedkar Nagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-auraiya",
+  "name": "Auraiya",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-azamgarh",
+  "name": "Azamgarh",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-bagpat",
+  "name": "Bagpat",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-bahraich",
+  "name": "Bahraich",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-ballia",
+  "name": "Ballia",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-balrampur",
+  "name": "Balrampur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-banda",
+  "name": "Banda",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-barabanki",
+  "name": "Barabanki",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-bareilly",
+  "name": "Bareilly",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-basti",
+  "name": "Basti",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-bijnor",
+  "name": "Bijnor",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-budaun",
+  "name": "Budaun",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-bulandshahr",
+  "name": "Bulandshahr",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-chandauli",
+  "name": "Chandauli",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-chitrakoot",
+  "name": "Chitrakoot",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-deoria",
+  "name": "Deoria",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-etah",
+  "name": "Etah",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-etawah",
+  "name": "Etawah",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-faizabad",
+  "name": "Faizabad",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-farrukhabad",
+  "name": "Farrukhabad",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-fatehpur",
+  "name": "Fatehpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-firozabad",
+  "name": "Firozabad",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-gautam-buddha-nagar",
+  "name": "Gautam Buddha Nagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-ghaziabad",
+  "name": "Ghaziabad",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-ghazipur",
+  "name": "Ghazipur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-gonda",
+  "name": "Gonda",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-gorakhpur",
+  "name": "Gorakhpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-hamirpur",
+  "name": "Hamirpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-hapur",
+  "name": "Hapur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-hardoi",
+  "name": "Hardoi",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-hathras",
+  "name": "Hathras",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-jalaun",
+  "name": "Jalaun",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-jaunpur",
+  "name": "Jaunpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-jhansi",
+  "name": "Jhansi",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-jyotiba-phule-nagar",
+  "name": "Jyotiba Phule Nagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-kannauj",
+  "name": "Kannauj",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-kanpur-dehat",
+  "name": "Kanpur Dehat",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-kanpur-nagar",
+  "name": "Kanpur Nagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-kaushambi",
+  "name": "Kaushambi",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-kheri",
+  "name": "Kheri",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-kushinagar",
+  "name": "Kushinagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-lalitpur",
+  "name": "Lalitpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-lucknow",
+  "name": "Lucknow",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-maharajganj",
+  "name": "Maharajganj",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-mahoba",
+  "name": "Mahoba",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-mainpuri",
+  "name": "Mainpuri",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-mathura",
+  "name": "Mathura",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-mau",
+  "name": "Mau",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-meerut",
+  "name": "Meerut",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-mirzapur",
+  "name": "Mirzapur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-moradabad",
+  "name": "Moradabad",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-muzaffarnagar",
+  "name": "Muzaffarnagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-pilibhit",
+  "name": "Pilibhit",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-pratapgarh",
+  "name": "Pratapgarh",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-raebareli",
+  "name": "Raebareli",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-rampur",
+  "name": "Rampur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-saharanpur",
+  "name": "Saharanpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-sant-kabir-nagar",
+  "name": "Sant Kabir Nagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-sant-ravidas-nagar",
+  "name": "Sant Ravidas Nagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-shahjahanpur",
+  "name": "Shahjahanpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-shrawasti",
+  "name": "Shrawasti",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-siddharthnagar",
+  "name": "Siddharthnagar",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-sitapur",
+  "name": "Sitapur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-sonbhadra",
+  "name": "Sonbhadra",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-sultanpur",
+  "name": "Sultanpur",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-unnao",
+  "name": "Unnao",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "UP-varanasi",
+  "name": "Varanasi",
+  "stateId": "UP",
+  "state": "Uttar Pradesh"
+ },
+ {
+  "districtId": "WB-alipurduar",
+  "name": "Alipurduar",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-bankura",
+  "name": "Bankura",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-birbhum",
+  "name": "Birbhum",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-burdwan",
+  "name": "Burdwan",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-cooch-behar",
+  "name": "Cooch Behar",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-darjiling",
+  "name": "Darjiling",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-east-midnapore",
+  "name": "East Midnapore",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-hooghly",
+  "name": "Hooghly",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-howrah",
+  "name": "Howrah",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-jalpaiguri",
+  "name": "Jalpaiguri",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-kalimpong",
+  "name": "Kalimpong",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-kolkata",
+  "name": "Kolkata",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-malda",
+  "name": "Malda",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-medinipur",
+  "name": "Medinipur",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-murshidabad",
+  "name": "Murshidabad",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-nadia",
+  "name": "Nadia",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-north-24-parganas",
+  "name": "North 24 Parganas",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-north-dinajpur",
+  "name": "North Dinajpur",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-paschim-bardhaman",
+  "name": "Paschim Bardhaman",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-purba-bardhaman",
+  "name": "Purba Bardhaman",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-purulia",
+  "name": "Purulia",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-south-24-parganas",
+  "name": "South 24 Parganas",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-south-dinajpur",
+  "name": "South Dinajpur",
+  "stateId": "WB",
+  "state": "West Bengal"
+ },
+ {
+  "districtId": "WB-west-midnapore",
+  "name": "West Midnapore",
+  "stateId": "WB",
+  "state": "West Bengal"
+ }
+]

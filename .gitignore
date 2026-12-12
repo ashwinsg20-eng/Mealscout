@@ -1,0 +1,72 @@
+# ---- dependencies ----
+node_modules/
+
+# ---- environment & secrets (keep the *.env.example templates) ----
+.env
+.env.*
+*.env
+*.env.local
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets*.json
+.claude/settings.local.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ---- local databases & backups ----
+backend/.local-mongo-data/
+*.wt
+*.mongodb
+data/db/
+backups/
+
+# ---- logs ----
+logs/
+*.log
+backend/dev-mailbox.log
+
+# ---- uploads (bill scanner, user screenshots) & temp ----
+uploads/
+**/uploads/
+tmp/
+temp/
+*.tmp
+
+# ---- caches & build output ----
+dist/
+build/
+.cache/
+.vite/
+coverage/
+.eslintcache
+
+# ---- large generated datasets (regenerate with scripts/dataset/*, see DATASET_IMPORT_GUIDE.md) ----
+datasets/raw/geonames/
+datasets/india/generated/
+
+# ---- AI model files ----
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+ai-service/models_cache/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini

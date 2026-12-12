@@ -1,0 +1,16 @@
+{
+  "source": "datasets/simulated/listings.csv",
+  "totalRows": 2369,
+  "accepted": 2369,
+  "rejected": 0,
+  "duplicates": 0,
+  "stats": {
+    "null_Tax_Amount": 2369,
+    "platform_zomato": 831,
+    "platform_toing": 510,
+    "platform_swiggy": 812,
+    "platform_eatclub": 96,
+    "platform_eatsure": 120
+  },
+  "rejects": []
+}

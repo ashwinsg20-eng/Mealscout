@@ -1,0 +1,8 @@
+{
+  "w_fuzzy": 0.7,
+  "w_sem": 0.3,
+  "equivalent": 0.82,
+  "exact": 0.9,
+  "similar": 0.6,
+  "uncertain": 0.5
+}

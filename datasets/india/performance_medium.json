@@ -1,0 +1,162 @@
+{
+ "label": "medium",
+ "base": "http://localhost:5000/api",
+ "measuredAt": "2026-12-08T15:16:21.573Z",
+ "rounds": 1,
+ "delayMs": 550,
+ "note": "Wall-clock latency measured from this machine to the local dev server (includes AI-service search calls). Single client, sequential requests.",
+ "endpoints": {
+  "search": {
+   "n": 200,
+   "p50": 136.6,
+   "p95": 262.2,
+   "max": 327.6,
+   "mean": 139.8
+  },
+  "searchBrowse": {
+   "n": 20,
+   "p50": 193.7,
+   "p95": 495.3,
+   "max": 495.3,
+   "mean": 193.3
+  },
+  "deals": {
+   "n": 20,
+   "p50": 162.4,
+   "p95": 343.9,
+   "max": 343.9,
+   "mean": 154.9
+  },
+  "nearby": {
+   "n": 20,
+   "p50": 40.1,
+   "p95": 303.7,
+   "max": 303.7,
+   "mean": 51.3
+  },
+  "locationSearch": {
+   "n": 10,
+   "p50": 16.4,
+   "p95": 19.5,
+   "max": 19.5,
+   "mean": 15
+  },
+  "states": {
+   "n": 1,
+   "p50": 87.9,
+   "p95": 87.9,
+   "max": 87.9,
+   "mean": 87.9
+  },
+  "cities": {
+   "n": 5,
+   "p50": 27,
+   "p95": 44.7,
+   "max": 44.7,
+   "mean": 28.6
+  }
+ },
+ "errors": [],
+ "coverage": {
+  "Mumbai": {
+   "outletsInRange": 87,
+   "available": true,
+   "biryaniResults": 80
+  },
+  "Delhi": {
+   "outletsInRange": 133,
+   "available": true,
+   "biryaniResults": 66
+  },
+  "Bengaluru": {
+   "outletsInRange": 43,
+   "available": true,
+   "biryaniResults": 27
+  },
+  "Hyderabad": {
+   "outletsInRange": 90,
+   "available": true,
+   "biryaniResults": 54
+  },
+  "Chennai": {
+   "outletsInRange": 65,
+   "available": true,
+   "biryaniResults": 44
+  },
+  "Kolkata": {
+   "outletsInRange": 67,
+   "available": true,
+   "biryaniResults": 24
+  },
+  "Pune": {
+   "outletsInRange": 58,
+   "available": true,
+   "biryaniResults": 57
+  },
+  "Ahmedabad": {
+   "outletsInRange": 51,
+   "available": true,
+   "biryaniResults": 15
+  },
+  "Jaipur": {
+   "outletsInRange": 11,
+   "available": true,
+   "biryaniResults": 2
+  },
+  "Lucknow": {
+   "outletsInRange": 40,
+   "available": true,
+   "biryaniResults": 20
+  },
+  "Patna": {
+   "outletsInRange": 27,
+   "available": true,
+   "biryaniResults": 3
+  },
+  "Guwahati": {
+   "outletsInRange": 21,
+   "available": true,
+   "biryaniResults": 4
+  },
+  "Bhubaneswar": {
+   "outletsInRange": 21,
+   "available": true,
+   "biryaniResults": 0
+  },
+  "Kochi": {
+   "outletsInRange": 33,
+   "available": true,
+   "biryaniResults": 24
+  },
+  "Indore": {
+   "outletsInRange": 34,
+   "available": true,
+   "biryaniResults": 2
+  },
+  "Chandigarh": {
+   "outletsInRange": 23,
+   "available": true,
+   "biryaniResults": 0
+  },
+  "Navi Mumbai (demo)": {
+   "outletsInRange": 101,
+   "available": true,
+   "biryaniResults": 75
+  },
+  "Leh": {
+   "outletsInRange": 0,
+   "available": false,
+   "biryaniResults": 0
+  },
+  "Port Blair": {
+   "outletsInRange": 2,
+   "available": true,
+   "biryaniResults": 0
+  },
+  "Rural Kerala (no coverage)": {
+   "outletsInRange": 0,
+   "available": false,
+   "biryaniResults": 0
+  }
+ }
+}

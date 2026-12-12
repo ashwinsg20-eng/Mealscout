@@ -1,0 +1,3409 @@
+[
+ {
+  "restaurantId": "R0001",
+  "name": "Biryani Bay",
+  "outletName": "Biryani Bay - Vashi",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Hyderabadi",
+   "Indian"
+  ],
+  "categories": [
+   "biryani",
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 6, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.076522,
+  "lng": 72.99142,
+  "quality": 0.828,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0002",
+  "name": "Biryani Bay",
+  "outletName": "Biryani Bay - Andheri",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Hyderabadi",
+   "Indian"
+  ],
+  "categories": [
+   "biryani",
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 10, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.121445,
+  "lng": 72.856263,
+  "quality": 0.88,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0003",
+  "name": "Biryani Bay",
+  "outletName": "Biryani Bay - Kharghar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Hyderabadi",
+   "Indian"
+  ],
+  "categories": [
+   "biryani",
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 4, Kharghar, Navi Mumbai",
+  "locality": "Kharghar",
+  "city": "Navi Mumbai",
+  "pinCode": "410210",
+  "lat": 19.051737,
+  "lng": 73.082654,
+  "quality": 0.736,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0004",
+  "name": "Biryani Bay",
+  "outletName": "Biryani Bay - Belapur",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Hyderabadi",
+   "Indian"
+  ],
+  "categories": [
+   "biryani",
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 29, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.036127,
+  "lng": 73.041797,
+  "quality": 0.773,
+  "prepMinutes": 20,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0005",
+  "name": "Nawab's Handi",
+  "outletName": "Nawab's Handi - Sanpada",
+  "cuisines": [
+   "Continental",
+   "Hyderabadi",
+   "Indian",
+   "Mughlai"
+  ],
+  "categories": [
+   "biryani",
+   "north indian",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 40, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.054359,
+  "lng": 73.012096,
+  "quality": 0.878,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0006",
+  "name": "Nawab's Handi",
+  "outletName": "Nawab's Handi - Bandra",
+  "cuisines": [
+   "Continental",
+   "Hyderabadi",
+   "Indian",
+   "Mughlai"
+  ],
+  "categories": [
+   "biryani",
+   "north indian",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 35, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.059712,
+  "lng": 72.820111,
+  "quality": 0.903,
+  "prepMinutes": 12,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0007",
+  "name": "Nawab's Handi",
+  "outletName": "Nawab's Handi - Ghansoli",
+  "cuisines": [
+   "Continental",
+   "Hyderabadi",
+   "Indian",
+   "Mughlai"
+  ],
+  "categories": [
+   "biryani",
+   "north indian",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 24, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.121549,
+  "lng": 72.99934,
+  "quality": 0.814,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0008",
+  "name": "Nawab's Handi",
+  "outletName": "Nawab's Handi - Dadar",
+  "cuisines": [
+   "Continental",
+   "Hyderabadi",
+   "Indian",
+   "Mughlai"
+  ],
+  "categories": [
+   "biryani",
+   "north indian",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 24, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.028111,
+  "lng": 72.846984,
+  "quality": 0.875,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0009",
+  "name": "Nawab's Handi",
+  "outletName": "Nawab's Handi - Thane",
+  "cuisines": [
+   "Continental",
+   "Hyderabadi",
+   "Indian",
+   "Mughlai"
+  ],
+  "categories": [
+   "biryani",
+   "north indian",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 3, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.211567,
+  "lng": 72.987619,
+  "quality": 0.872,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0010",
+  "name": "Deccan Dum House",
+  "outletName": "Deccan Dum House - Seawoods",
+  "cuisines": [
+   "Beverages",
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 40, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.025777,
+  "lng": 73.020699,
+  "quality": 0.742,
+  "prepMinutes": 12,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0011",
+  "name": "Deccan Dum House",
+  "outletName": "Deccan Dum House - Andheri",
+  "cuisines": [
+   "Beverages",
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 20, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.121808,
+  "lng": 72.845735,
+  "quality": 0.803,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0012",
+  "name": "Deccan Dum House",
+  "outletName": "Deccan Dum House - Sanpada",
+  "cuisines": [
+   "Beverages",
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 21, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.065773,
+  "lng": 73.007739,
+  "quality": 0.77,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0013",
+  "name": "Deccan Dum House",
+  "outletName": "Deccan Dum House - Airoli",
+  "cuisines": [
+   "Beverages",
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 40, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.15739,
+  "lng": 73.00436,
+  "quality": 0.796,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0014",
+  "name": "Slice Street",
+  "outletName": "Slice Street - Dadar",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Continental",
+   "Fusion"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "beverages",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 21, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.014474,
+  "lng": 72.847756,
+  "quality": 0.658,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0015",
+  "name": "Slice Street",
+  "outletName": "Slice Street - Juinagar",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Continental",
+   "Fusion"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "beverages",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 20, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.039459,
+  "lng": 73.014102,
+  "quality": 0.671,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0016",
+  "name": "Slice Street",
+  "outletName": "Slice Street - Panvel",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Continental",
+   "Fusion"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "beverages",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.996196,
+  "lng": 73.116827,
+  "quality": 0.747,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0017",
+  "name": "Slice Street",
+  "outletName": "Slice Street - Vashi",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Continental",
+   "Fusion"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "beverages",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 17, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.070909,
+  "lng": 72.986224,
+  "quality": 0.666,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0018",
+  "name": "Slice Street",
+  "outletName": "Slice Street - Sanpada",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Continental",
+   "Fusion"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "beverages",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 26, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.07189,
+  "lng": 73.004432,
+  "quality": 0.735,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0019",
+  "name": "Crust & Co",
+  "outletName": "Crust & Co - Nerul",
+  "cuisines": [
+   "American",
+   "Continental",
+   "Fusion",
+   "Indian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 32, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.02669,
+  "lng": 73.028135,
+  "quality": 0.766,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0020",
+  "name": "Crust & Co",
+  "outletName": "Crust & Co - Ghansoli",
+  "cuisines": [
+   "American",
+   "Continental",
+   "Fusion",
+   "Indian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 10, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.125186,
+  "lng": 73.013644,
+  "quality": 0.826,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0021",
+  "name": "Crust & Co",
+  "outletName": "Crust & Co - Powai",
+  "cuisines": [
+   "American",
+   "Continental",
+   "Fusion",
+   "Indian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.116223,
+  "lng": 72.905947,
+  "quality": 0.8,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0022",
+  "name": "Crust & Co",
+  "outletName": "Crust & Co - Vashi",
+  "cuisines": [
+   "American",
+   "Continental",
+   "Fusion",
+   "Indian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.081033,
+  "lng": 73.001143,
+  "quality": 0.809,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0023",
+  "name": "Crust & Co",
+  "outletName": "Crust & Co - Airoli",
+  "cuisines": [
+   "American",
+   "Continental",
+   "Fusion",
+   "Indian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.161854,
+  "lng": 72.994396,
+  "quality": 0.844,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0024",
+  "name": "Crust & Co",
+  "outletName": "Crust & Co - Thane",
+  "cuisines": [
+   "American",
+   "Continental",
+   "Fusion",
+   "Indian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 29, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.229879,
+  "lng": 72.978092,
+  "quality": 0.829,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0025",
+  "name": "Bun Junction",
+  "outletName": "Bun Junction - Dadar",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian"
+  ],
+  "categories": [
+   "burgers",
+   "fast food",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 9, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.024227,
+  "lng": 72.834427,
+  "quality": 0.719,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0026",
+  "name": "Bun Junction",
+  "outletName": "Bun Junction - Nerul",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian"
+  ],
+  "categories": [
+   "burgers",
+   "fast food",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 1, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.024043,
+  "lng": 73.026859,
+  "quality": 0.668,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0027",
+  "name": "Bun Junction",
+  "outletName": "Bun Junction - Bandra",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian"
+  ],
+  "categories": [
+   "burgers",
+   "fast food",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.07329,
+  "lng": 72.825201,
+  "quality": 0.651,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0028",
+  "name": "Bun Junction",
+  "outletName": "Bun Junction - Airoli",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian"
+  ],
+  "categories": [
+   "burgers",
+   "fast food",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 29, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.161817,
+  "lng": 72.991432,
+  "quality": 0.643,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0029",
+  "name": "Bun Junction",
+  "outletName": "Bun Junction - Sanpada",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian"
+  ],
+  "categories": [
+   "burgers",
+   "fast food",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 16, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.065484,
+  "lng": 73.008804,
+  "quality": 0.725,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0030",
+  "name": "Bun Junction",
+  "outletName": "Bun Junction - Belapur",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian"
+  ],
+  "categories": [
+   "burgers",
+   "fast food",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 16, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.026078,
+  "lng": 73.052747,
+  "quality": 0.73,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0031",
+  "name": "Wok This Way",
+  "outletName": "Wok This Way - Thane",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 27, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.218676,
+  "lng": 72.968286,
+  "quality": 0.736,
+  "prepMinutes": 20,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0032",
+  "name": "Wok This Way",
+  "outletName": "Wok This Way - Panvel",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 32, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.98837,
+  "lng": 73.12222,
+  "quality": 0.786,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0033",
+  "name": "Wok This Way",
+  "outletName": "Wok This Way - Bandra",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 34, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.058215,
+  "lng": 72.838222,
+  "quality": 0.752,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0034",
+  "name": "Wok This Way",
+  "outletName": "Wok This Way - Airoli",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 34, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.167675,
+  "lng": 73.000819,
+  "quality": 0.732,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0035",
+  "name": "Dragon Bowl Express",
+  "outletName": "Dragon Bowl Express - Sanpada",
+  "cuisines": [
+   "Beverages",
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 34, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.06573,
+  "lng": 73.012436,
+  "quality": 0.617,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0036",
+  "name": "Dragon Bowl Express",
+  "outletName": "Dragon Bowl Express - Dadar",
+  "cuisines": [
+   "Beverages",
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 4, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.009013,
+  "lng": 72.852778,
+  "quality": 0.742,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0037",
+  "name": "Dragon Bowl Express",
+  "outletName": "Dragon Bowl Express - Nerul",
+  "cuisines": [
+   "Beverages",
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 15, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.030678,
+  "lng": 73.018148,
+  "quality": 0.658,
+  "prepMinutes": 12,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0038",
+  "name": "Dragon Bowl Express",
+  "outletName": "Dragon Bowl Express - Airoli",
+  "cuisines": [
+   "Beverages",
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 7, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.155648,
+  "lng": 73.010774,
+  "quality": 0.721,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0039",
+  "name": "Dragon Bowl Express",
+  "outletName": "Dragon Bowl Express - Ghansoli",
+  "cuisines": [
+   "Beverages",
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "chinese",
+   "momos",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 33, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.12383,
+  "lng": 72.997079,
+  "quality": 0.651,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0040",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Sanpada",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 5, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.068623,
+  "lng": 73.015441,
+  "quality": 0.721,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0041",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Juinagar",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 17, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.052022,
+  "lng": 73.014444,
+  "quality": 0.878,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0042",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Thane",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.221383,
+  "lng": 72.9777,
+  "quality": 0.772,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0043",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Powai",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 26, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.114312,
+  "lng": 72.90111,
+  "quality": 0.761,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0044",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Andheri",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 17, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.120294,
+  "lng": 72.833428,
+  "quality": 0.874,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0045",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Panvel",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 7, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.991959,
+  "lng": 73.11944,
+  "quality": 0.746,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0046",
+  "name": "Punjab Tadka",
+  "outletName": "Punjab Tadka - Vashi",
+  "cuisines": [
+   "Kolkata",
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi"
+  ],
+  "categories": [
+   "north indian",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.087531,
+  "lng": 72.998324,
+  "quality": 0.737,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0047",
+  "name": "Udupi Corner",
+  "outletName": "Udupi Corner - Airoli",
+  "cuisines": [
+   "Beverages",
+   "Maharashtrian",
+   "South Indian"
+  ],
+  "categories": [
+   "south indian",
+   "breakfast",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 28, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.146505,
+  "lng": 73.004117,
+  "quality": 0.82,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0048",
+  "name": "Udupi Corner",
+  "outletName": "Udupi Corner - Panvel",
+  "cuisines": [
+   "Beverages",
+   "Maharashtrian",
+   "South Indian"
+  ],
+  "categories": [
+   "south indian",
+   "breakfast",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 29, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.987445,
+  "lng": 73.130381,
+  "quality": 0.913,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0049",
+  "name": "Udupi Corner",
+  "outletName": "Udupi Corner - Belapur",
+  "cuisines": [
+   "Beverages",
+   "Maharashtrian",
+   "South Indian"
+  ],
+  "categories": [
+   "south indian",
+   "breakfast",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 35, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.03512,
+  "lng": 73.044551,
+  "quality": 0.815,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0050",
+  "name": "Udupi Corner",
+  "outletName": "Udupi Corner - Sanpada",
+  "cuisines": [
+   "Beverages",
+   "Maharashtrian",
+   "South Indian"
+  ],
+  "categories": [
+   "south indian",
+   "breakfast",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 23, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.073867,
+  "lng": 73.004332,
+  "quality": 0.912,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0051",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Belapur",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 28, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.016769,
+  "lng": 73.041347,
+  "quality": 0.83,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0052",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Airoli",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 24, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.151674,
+  "lng": 73.000336,
+  "quality": 0.871,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0053",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Ghansoli",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 39, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.116771,
+  "lng": 72.992866,
+  "quality": 0.787,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0054",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Andheri",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 3, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.124382,
+  "lng": 72.858053,
+  "quality": 0.782,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0055",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Dadar",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 32, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.017883,
+  "lng": 72.846898,
+  "quality": 0.722,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0056",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Powai",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.113386,
+  "lng": 72.900566,
+  "quality": 0.83,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0057",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Bandra",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 19, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.068228,
+  "lng": 72.836343,
+  "quality": 0.807,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0058",
+  "name": "Konkan Kitchen",
+  "outletName": "Konkan Kitchen - Nerul",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "South Indian",
+   "Street Food"
+  ],
+  "categories": [
+   "thali",
+   "snacks",
+   "breakfast"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 26, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.042928,
+  "lng": 73.038879,
+  "quality": 0.815,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0059",
+  "name": "Roll Republic",
+  "outletName": "Roll Republic - Thane",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "rolls",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 31, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.225919,
+  "lng": 72.980878,
+  "quality": 0.715,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0060",
+  "name": "Roll Republic",
+  "outletName": "Roll Republic - Powai",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "rolls",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.114381,
+  "lng": 72.906784,
+  "quality": 0.736,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0061",
+  "name": "Roll Republic",
+  "outletName": "Roll Republic - Airoli",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "rolls",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 10, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.168713,
+  "lng": 73.0064,
+  "quality": 0.672,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0062",
+  "name": "Roll Republic",
+  "outletName": "Roll Republic - Ghansoli",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "rolls",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 4, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.123661,
+  "lng": 73.00484,
+  "quality": 0.759,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0063",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Belapur",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 3, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.025332,
+  "lng": 73.031575,
+  "quality": 0.73,
+  "prepMinutes": 12,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0064",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Juinagar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 18, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.064073,
+  "lng": 73.024079,
+  "quality": 0.763,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0065",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Bandra",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 3, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.058411,
+  "lng": 72.832327,
+  "quality": 0.64,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0066",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Thane",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 37, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.22969,
+  "lng": 72.980279,
+  "quality": 0.742,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0067",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Andheri",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 1, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.108807,
+  "lng": 72.849068,
+  "quality": 0.765,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0068",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Powai",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 26, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.116852,
+  "lng": 72.904467,
+  "quality": 0.728,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0069",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Kharghar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 28, Kharghar, Navi Mumbai",
+  "locality": "Kharghar",
+  "city": "Navi Mumbai",
+  "pinCode": "410210",
+  "lat": 19.045752,
+  "lng": 73.073573,
+  "quality": 0.674,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0070",
+  "name": "Mumbai Munchies",
+  "outletName": "Mumbai Munchies - Vashi",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "snacks",
+   "sandwiches",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 10, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.075382,
+  "lng": 73.006268,
+  "quality": 0.646,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0071",
+  "name": "Green Fork",
+  "outletName": "Green Fork - Juinagar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "healthy food",
+   "beverages",
+   "sandwiches"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.051822,
+  "lng": 73.015161,
+  "quality": 0.878,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0072",
+  "name": "Green Fork",
+  "outletName": "Green Fork - Andheri",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "healthy food",
+   "beverages",
+   "sandwiches"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 14, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.118732,
+  "lng": 72.841675,
+  "quality": 0.82,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0073",
+  "name": "Green Fork",
+  "outletName": "Green Fork - Panvel",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "healthy food",
+   "beverages",
+   "sandwiches"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 31, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.981769,
+  "lng": 73.112355,
+  "quality": 0.902,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0074",
+  "name": "Green Fork",
+  "outletName": "Green Fork - Kharghar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "healthy food",
+   "beverages",
+   "sandwiches"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 1, Kharghar, Navi Mumbai",
+  "locality": "Kharghar",
+  "city": "Navi Mumbai",
+  "pinCode": "410210",
+  "lat": 19.054751,
+  "lng": 73.061343,
+  "quality": 0.767,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0075",
+  "name": "Green Fork",
+  "outletName": "Green Fork - Vashi",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "healthy food",
+   "beverages",
+   "sandwiches"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.087616,
+  "lng": 72.99264,
+  "quality": 0.887,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0076",
+  "name": "Green Fork",
+  "outletName": "Green Fork - Ghansoli",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Street Food"
+  ],
+  "categories": [
+   "healthy food",
+   "beverages",
+   "sandwiches"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 1, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.133074,
+  "lng": 72.997265,
+  "quality": 0.902,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0077",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Sanpada",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 32, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.056621,
+  "lng": 72.99488,
+  "quality": 0.952,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0078",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Ghansoli",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 33, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.12604,
+  "lng": 73.004762,
+  "quality": 0.887,
+  "prepMinutes": 12,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0079",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Airoli",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 4, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.164407,
+  "lng": 72.996826,
+  "quality": 0.909,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0080",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Bandra",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 8, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.063639,
+  "lng": 72.836368,
+  "quality": 0.885,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0081",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Powai",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 26, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.1314,
+  "lng": 72.909438,
+  "quality": 0.879,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0082",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Kharghar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 22, Kharghar, Navi Mumbai",
+  "locality": "Kharghar",
+  "city": "Navi Mumbai",
+  "pinCode": "410210",
+  "lat": 19.046979,
+  "lng": 73.078717,
+  "quality": 0.817,
+  "prepMinutes": 20,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0083",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Juinagar",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 39, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.054867,
+  "lng": 73.003549,
+  "quality": 0.873,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0084",
+  "name": "Sweet Spoon",
+  "outletName": "Sweet Spoon - Thane",
+  "cuisines": [
+   "Beverages",
+   "Continental",
+   "Indian"
+  ],
+  "categories": [
+   "desserts",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 15, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.209528,
+  "lng": 72.989342,
+  "quality": 0.956,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0085",
+  "name": "Momo Mountain",
+  "outletName": "Momo Mountain - Airoli",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "momos",
+   "chinese"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 13, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.152933,
+  "lng": 73.003208,
+  "quality": 0.827,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0086",
+  "name": "Momo Mountain",
+  "outletName": "Momo Mountain - Andheri",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "momos",
+   "chinese"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 9, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.122725,
+  "lng": 72.859137,
+  "quality": 0.752,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0087",
+  "name": "Momo Mountain",
+  "outletName": "Momo Mountain - Juinagar",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "momos",
+   "chinese"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 20, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.061185,
+  "lng": 73.028339,
+  "quality": 0.713,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0088",
+  "name": "Momo Mountain",
+  "outletName": "Momo Mountain - Dadar",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "momos",
+   "chinese"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 30, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.007178,
+  "lng": 72.856327,
+  "quality": 0.682,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0089",
+  "name": "Momo Mountain",
+  "outletName": "Momo Mountain - Bandra",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "momos",
+   "chinese"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 7, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.060617,
+  "lng": 72.819781,
+  "quality": 0.76,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0090",
+  "name": "Momo Mountain",
+  "outletName": "Momo Mountain - Thane",
+  "cuisines": [
+   "Indo-Chinese",
+   "Tibetan"
+  ],
+  "categories": [
+   "momos",
+   "chinese"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 20, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.221294,
+  "lng": 72.967245,
+  "quality": 0.713,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0091",
+  "name": "Box Bowl Desi",
+  "outletName": "Box Bowl Desi - Seawoods",
+  "cuisines": [
+   "Hyderabadi",
+   "Kolkata",
+   "Maharashtrian",
+   "Mughlai"
+  ],
+  "categories": [
+   "north indian",
+   "biryani",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.01263,
+  "lng": 73.027957,
+  "quality": 0.775,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0092",
+  "name": "Box Bowl Desi",
+  "outletName": "Box Bowl Desi - Belapur",
+  "cuisines": [
+   "Hyderabadi",
+   "Kolkata",
+   "Maharashtrian",
+   "Mughlai"
+  ],
+  "categories": [
+   "north indian",
+   "biryani",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 8, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.012225,
+  "lng": 73.034228,
+  "quality": 0.85,
+  "prepMinutes": 19,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0093",
+  "name": "Box Bowl Desi",
+  "outletName": "Box Bowl Desi - Vashi",
+  "cuisines": [
+   "Hyderabadi",
+   "Kolkata",
+   "Maharashtrian",
+   "Mughlai"
+  ],
+  "categories": [
+   "north indian",
+   "biryani",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 7, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.068224,
+  "lng": 72.99694,
+  "quality": 0.755,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0094",
+  "name": "Box Bowl Desi",
+  "outletName": "Box Bowl Desi - Bandra",
+  "cuisines": [
+   "Hyderabadi",
+   "Kolkata",
+   "Maharashtrian",
+   "Mughlai"
+  ],
+  "categories": [
+   "north indian",
+   "biryani",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 28, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.06461,
+  "lng": 72.818329,
+  "quality": 0.807,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0095",
+  "name": "Box Bowl Desi",
+  "outletName": "Box Bowl Desi - Airoli",
+  "cuisines": [
+   "Hyderabadi",
+   "Kolkata",
+   "Maharashtrian",
+   "Mughlai"
+  ],
+  "categories": [
+   "north indian",
+   "biryani",
+   "thali",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 40, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.167007,
+  "lng": 72.99415,
+  "quality": 0.859,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0096",
+  "name": "Pie Planet",
+  "outletName": "Pie Planet - Belapur",
+  "cuisines": [
+   "Continental",
+   "Fusion",
+   "Indian",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 29, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.014325,
+  "lng": 73.030777,
+  "quality": 0.667,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0097",
+  "name": "Pie Planet",
+  "outletName": "Pie Planet - Ghansoli",
+  "cuisines": [
+   "Continental",
+   "Fusion",
+   "Indian",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 3, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.127094,
+  "lng": 73.015972,
+  "quality": 0.667,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0098",
+  "name": "Pie Planet",
+  "outletName": "Pie Planet - Sanpada",
+  "cuisines": [
+   "Continental",
+   "Fusion",
+   "Indian",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 26, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.054612,
+  "lng": 72.998581,
+  "quality": 0.663,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0099",
+  "name": "Pie Planet",
+  "outletName": "Pie Planet - Nerul",
+  "cuisines": [
+   "Continental",
+   "Fusion",
+   "Indian",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 40, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.027029,
+  "lng": 73.028475,
+  "quality": 0.756,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0100",
+  "name": "Pie Planet",
+  "outletName": "Pie Planet - Andheri",
+  "cuisines": [
+   "Continental",
+   "Fusion",
+   "Indian",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 28, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.128156,
+  "lng": 72.83796,
+  "quality": 0.749,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0101",
+  "name": "Pie Planet",
+  "outletName": "Pie Planet - Seawoods",
+  "cuisines": [
+   "Continental",
+   "Fusion",
+   "Indian",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "desserts"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 5, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.019621,
+  "lng": 73.024725,
+  "quality": 0.671,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0102",
+  "name": "Wrap Lab",
+  "outletName": "Wrap Lab - Vashi",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian",
+   "Kolkata"
+  ],
+  "categories": [
+   "rolls",
+   "burgers",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 9, Vashi, Navi Mumbai",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.081872,
+  "lng": 72.997636,
+  "quality": 0.755,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0103",
+  "name": "Wrap Lab",
+  "outletName": "Wrap Lab - Seawoods",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian",
+   "Kolkata"
+  ],
+  "categories": [
+   "rolls",
+   "burgers",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 12, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.012433,
+  "lng": 73.026136,
+  "quality": 0.698,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0104",
+  "name": "Wrap Lab",
+  "outletName": "Wrap Lab - Juinagar",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian",
+   "Kolkata"
+  ],
+  "categories": [
+   "rolls",
+   "burgers",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 29, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.043112,
+  "lng": 73.010487,
+  "quality": 0.759,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0105",
+  "name": "Wrap Lab",
+  "outletName": "Wrap Lab - Dadar",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian",
+   "Kolkata"
+  ],
+  "categories": [
+   "rolls",
+   "burgers",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 24, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.02331,
+  "lng": 72.85626,
+  "quality": 0.771,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0106",
+  "name": "Wrap Lab",
+  "outletName": "Wrap Lab - Bandra",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian",
+   "Kolkata"
+  ],
+  "categories": [
+   "rolls",
+   "burgers",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 10, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.065143,
+  "lng": 72.834314,
+  "quality": 0.821,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0107",
+  "name": "Wrap Lab",
+  "outletName": "Wrap Lab - Panvel",
+  "cuisines": [
+   "American",
+   "Beverages",
+   "Indian",
+   "Kolkata"
+  ],
+  "categories": [
+   "rolls",
+   "burgers",
+   "beverages"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 9, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.99212,
+  "lng": 73.121003,
+  "quality": 0.835,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0108",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Belapur",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 18, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.016528,
+  "lng": 73.047904,
+  "quality": 0.785,
+  "prepMinutes": 24,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0109",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Panvel",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 5, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.983751,
+  "lng": 73.124918,
+  "quality": 0.81,
+  "prepMinutes": 20,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0110",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Andheri",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 28, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.133271,
+  "lng": 72.845217,
+  "quality": 0.729,
+  "prepMinutes": 12,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0111",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Airoli",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 18, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.147866,
+  "lng": 73.002124,
+  "quality": 0.688,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0112",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Sanpada",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 14, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.069534,
+  "lng": 73.013219,
+  "quality": 0.741,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0113",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Bandra",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 31, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.067696,
+  "lng": 72.834187,
+  "quality": 0.76,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0114",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Nerul",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 1, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.035147,
+  "lng": 73.034812,
+  "quality": 0.793,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0115",
+  "name": "Oven Tales",
+  "outletName": "Oven Tales - Seawoods",
+  "cuisines": [
+   "American",
+   "Fusion",
+   "Italian"
+  ],
+  "categories": [
+   "pizza",
+   "fast food"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 5, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.019646,
+  "lng": 73.003607,
+  "quality": 0.689,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0116",
+  "name": "Biryani Brothers",
+  "outletName": "Biryani Brothers - Thane",
+  "cuisines": [
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 3, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.226056,
+  "lng": 72.973057,
+  "quality": 0.773,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0117",
+  "name": "Biryani Brothers",
+  "outletName": "Biryani Brothers - Panvel",
+  "cuisines": [
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 35, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 19.001265,
+  "lng": 73.124046,
+  "quality": 0.811,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0118",
+  "name": "Biryani Brothers",
+  "outletName": "Biryani Brothers - Sanpada",
+  "cuisines": [
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 21, Sanpada, Navi Mumbai",
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.059275,
+  "lng": 73.016092,
+  "quality": 0.784,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0119",
+  "name": "Biryani Brothers",
+  "outletName": "Biryani Brothers - Bandra",
+  "cuisines": [
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 27, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.06838,
+  "lng": 72.840081,
+  "quality": 0.814,
+  "prepMinutes": 14,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0120",
+  "name": "Biryani Brothers",
+  "outletName": "Biryani Brothers - Juinagar",
+  "cuisines": [
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 21, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.064917,
+  "lng": 73.022649,
+  "quality": 0.812,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0121",
+  "name": "Biryani Brothers",
+  "outletName": "Biryani Brothers - Andheri",
+  "cuisines": [
+   "Hyderabadi",
+   "Mughlai",
+   "North Indian"
+  ],
+  "categories": [
+   "biryani"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 24, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.115603,
+  "lng": 72.851975,
+  "quality": 0.761,
+  "prepMinutes": 16,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0122",
+  "name": "Pocket Plate",
+  "outletName": "Pocket Plate - Dadar",
+  "cuisines": [
+   "American",
+   "Indian",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "snacks",
+   "fast food",
+   "burgers",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 5, Dadar, Mumbai",
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.009627,
+  "lng": 72.857451,
+  "quality": 0.602,
+  "prepMinutes": 15,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0123",
+  "name": "Pocket Plate",
+  "outletName": "Pocket Plate - Thane",
+  "cuisines": [
+   "American",
+   "Indian",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "snacks",
+   "fast food",
+   "burgers",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 9, Thane, Thane",
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.21473,
+  "lng": 72.964705,
+  "quality": 0.722,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0124",
+  "name": "Pocket Plate",
+  "outletName": "Pocket Plate - Panvel",
+  "cuisines": [
+   "American",
+   "Indian",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "snacks",
+   "fast food",
+   "burgers",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 21, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.98797,
+  "lng": 73.103653,
+  "quality": 0.684,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0125",
+  "name": "Pocket Plate",
+  "outletName": "Pocket Plate - Andheri",
+  "cuisines": [
+   "American",
+   "Indian",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "snacks",
+   "fast food",
+   "burgers",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 30, Andheri, Mumbai",
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.131083,
+  "lng": 72.843039,
+  "quality": 0.604,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0126",
+  "name": "Pocket Plate",
+  "outletName": "Pocket Plate - Seawoods",
+  "cuisines": [
+   "American",
+   "Indian",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "snacks",
+   "fast food",
+   "burgers",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 36, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.029807,
+  "lng": 73.020584,
+  "quality": 0.7,
+  "prepMinutes": 20,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0127",
+  "name": "Pocket Plate",
+  "outletName": "Pocket Plate - Ghansoli",
+  "cuisines": [
+   "American",
+   "Indian",
+   "Kolkata",
+   "North Indian"
+  ],
+  "categories": [
+   "snacks",
+   "fast food",
+   "burgers",
+   "rolls"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 25, Ghansoli, Navi Mumbai",
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.128735,
+  "lng": 73.0096,
+  "quality": 0.626,
+  "prepMinutes": 23,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0128",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Nerul",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 33, Nerul, Navi Mumbai",
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.035291,
+  "lng": 73.039221,
+  "quality": 0.655,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0129",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Seawoods",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 18, Seawoods, Navi Mumbai",
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.030471,
+  "lng": 73.018255,
+  "quality": 0.713,
+  "prepMinutes": 22,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0130",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Bandra",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 10, Bandra, Mumbai",
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.054321,
+  "lng": 72.820647,
+  "quality": 0.688,
+  "prepMinutes": 13,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0131",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Belapur",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 23, Belapur, Navi Mumbai",
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.025919,
+  "lng": 73.025016,
+  "quality": 0.668,
+  "prepMinutes": 21,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0132",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Powai",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 34, Powai, Mumbai",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.117693,
+  "lng": 72.90249,
+  "quality": 0.734,
+  "prepMinutes": 18,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0133",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Juinagar",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 21, Juinagar, Navi Mumbai",
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.059471,
+  "lng": 73.013433,
+  "quality": 0.787,
+  "prepMinutes": 20,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0134",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Panvel",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 27, Panvel, Navi Mumbai",
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.984381,
+  "lng": 73.13097,
+  "quality": 0.79,
+  "prepMinutes": 25,
+  "dataType": "simulated"
+ },
+ {
+  "restaurantId": "R0135",
+  "name": "Thrifty Tiffin",
+  "outletName": "Thrifty Tiffin - Airoli",
+  "cuisines": [
+   "Maharashtrian",
+   "North Indian",
+   "Punjabi",
+   "South Indian"
+  ],
+  "categories": [
+   "thali",
+   "breakfast",
+   "north indian"
+  ],
+  "foodType": "mixed",
+  "address": "Shop 24, Airoli, Navi Mumbai",
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.150868,
+  "lng": 73.003494,
+  "quality": 0.757,
+  "prepMinutes": 17,
+  "dataType": "simulated"
+ }
+]

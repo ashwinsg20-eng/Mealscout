@@ -1,0 +1,1910 @@
+{
+  "info": {
+    "name": "MealScout API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run 'Auth > GET /auth/csrf' first; Postman keeps cookies. Set header X-CSRF-Token to the ms_csrf cookie value for writes when signed in."
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "GET /health [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/health",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ready",
+      "item": [
+        {
+          "name": "GET /ready [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/ready",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "GET /auth/csrf [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/csrf",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /auth/register [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\",\n  \"email\": \"asha@example.com\",\n  \"password\": \"Tandoori-Night-42\",\n  \"acceptTerms\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/login [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"asha@example.com\",\n  \"password\": \"Tandoori-Night-42\",\n  \"remember\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/2fa/login [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/2fa/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/logout [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/logout",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/refresh [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/refresh",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/verify-email [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/verify-email",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/resend-verification [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/resend-verification",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/forgot-password [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/reset-password [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/reset-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/change-password [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/change-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /auth/profile [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/profile",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /auth/sessions [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /auth/sessions/:id [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/auth/sessions/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /auth/2fa/setup [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/2fa/setup",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/2fa/enable [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/2fa/enable",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/2fa/disable [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/2fa/disable",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /auth/google/config [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/google/config",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /auth/google [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/google",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "location",
+      "item": [
+        {
+          "name": "POST /location/geocode [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/location/geocode",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Nerul\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /location/reverse-geocode [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/location/reverse-geocode",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /location/serviceability [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/location/serviceability",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "restaurants",
+      "item": [
+        {
+          "name": "GET /restaurants/nearby [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/restaurants/nearby?locality=Vashi",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /restaurants [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/restaurants",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /restaurants/:id [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/restaurants/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /restaurants/:id/menu [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/restaurants/{{id}}/menu",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods",
+      "item": [
+        {
+          "name": "GET /foods/search [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/foods/search?q=chicken%20biryani&locality=Nerul",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /foods/suggestions [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/foods/suggestions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /foods/categories [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/foods/categories",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /foods/resolve-url [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/foods/resolve-url",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.swiggy.com/restaurants/biryani-bay-vashi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /foods/:id [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/foods/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "platforms",
+      "item": [
+        {
+          "name": "GET /platforms [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/platforms",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /platforms/status [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/platforms/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /platforms/capabilities [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/platforms/capabilities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "item": [
+        {
+          "name": "POST /compare [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/compare",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dishId\": \"D001\",\n  \"location\": {\n    \"locality\": \"Nerul\"\n  },\n  \"quantity\": 1,\n  \"mode\": \"best\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /compare/cart [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/compare/cart",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"dishId\": \"D001\",\n      \"restaurantId\": \"R0001\",\n      \"quantity\": 2\n    }\n  ],\n  \"location\": {\n    \"locality\": \"Vashi\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "coupons",
+      "item": [
+        {
+          "name": "POST /coupons/optimize [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/coupons/optimize",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deals",
+      "item": [
+        {
+          "name": "GET /deals [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/deals?locality=Vashi&budget=200",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "recommendations",
+      "item": [
+        {
+          "name": "POST /recommendations [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/recommendations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "prices",
+      "item": [
+        {
+          "name": "GET /prices/history [public]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/prices/history",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ai",
+      "item": [
+        {
+          "name": "POST /ai/search [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/ai/search",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /ai/match [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/ai/match",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /ai/explain [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/ai/explain",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /ai/chat [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/ai/chat",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Dinner for two under 500 near Vashi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /ai/alternatives [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/ai/alternatives",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "GET /users/preferences [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/users/preferences",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /users/preferences [user]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/users/preferences",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /users/history [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/users/history",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /users/history [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/users/history",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /users/favorites [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/users/favorites",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /users/favorites [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/users/favorites",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /users/favorites/:id [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/users/favorites/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /users/locations [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/users/locations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /users/locations [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/users/locations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /users/locations/:id [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/users/locations/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /users/export [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/users/export",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /users/account [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/users/account",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "item": [
+        {
+          "name": "GET /alerts [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/alerts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /alerts [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/alerts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "PUT /alerts/:id [user]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/alerts/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /alerts/:id [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/alerts/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "item": [
+        {
+          "name": "GET /notifications [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/notifications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /notifications/preferences [user]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/notifications/preferences",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "PUT /notifications/:id/read [user]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/notifications/{{id}}/read",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "expenses",
+      "item": [
+        {
+          "name": "GET /expenses [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/expenses",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /expenses [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/expenses",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /expenses/analytics [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/expenses/analytics",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /expenses/export [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/expenses/export",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /expenses/import [user]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/expenses/import",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "PUT /expenses/:id [user]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/expenses/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /expenses/:id [user]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/expenses/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "budgets",
+      "item": [
+        {
+          "name": "GET /budgets [user]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/budgets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /budgets [user]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/budgets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "item": [
+        {
+          "name": "POST /feedback [public]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/feedback",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "GET /admin/analytics [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/analytics",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/data-status [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/data-status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/integration-status [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/integration-status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/import-logs [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/import-logs",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/security-logs [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/security-logs",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/import [admin]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/import",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/restaurants [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/restaurants",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/restaurants [admin]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/restaurants",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/restaurants/:id [admin]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/restaurants/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/menu [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/menu",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /admin/menu/:id [admin]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/menu/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/menu/:id [admin]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/menu/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/coupons [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/coupons",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /admin/coupons [admin]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/coupons",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/coupons/:id [admin]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/coupons/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /admin/coupons/:id [admin]",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/admin/coupons/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /admin/users [admin]",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/admin/users",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PUT /admin/users/:id/status [admin]",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/admin/users/{{id}}/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /admin/observations/simulate [admin]",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/admin/observations/simulate",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

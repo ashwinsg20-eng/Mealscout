@@ -1,0 +1,122 @@
+[
+ {
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.0771,
+  "lng": 72.9986,
+  "approximate": true
+ },
+ {
+  "locality": "Nerul",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.033,
+  "lng": 73.0297,
+  "approximate": true
+ },
+ {
+  "locality": "Seawoods",
+  "city": "Navi Mumbai",
+  "pinCode": "400706",
+  "lat": 19.0213,
+  "lng": 73.0187,
+  "approximate": true
+ },
+ {
+  "locality": "Belapur",
+  "city": "Navi Mumbai",
+  "pinCode": "400614",
+  "lat": 19.0235,
+  "lng": 73.038,
+  "approximate": true
+ },
+ {
+  "locality": "Kharghar",
+  "city": "Navi Mumbai",
+  "pinCode": "410210",
+  "lat": 19.047,
+  "lng": 73.0699,
+  "approximate": true
+ },
+ {
+  "locality": "Panvel",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.9894,
+  "lng": 73.1175,
+  "approximate": true
+ },
+ {
+  "locality": "Sanpada",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.062,
+  "lng": 73.009,
+  "approximate": true
+ },
+ {
+  "locality": "Juinagar",
+  "city": "Navi Mumbai",
+  "pinCode": "400705",
+  "lat": 19.052,
+  "lng": 73.018,
+  "approximate": true
+ },
+ {
+  "locality": "Airoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400708",
+  "lat": 19.159,
+  "lng": 72.9986,
+  "approximate": true
+ },
+ {
+  "locality": "Ghansoli",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.122,
+  "lng": 73.006,
+  "approximate": true
+ },
+ {
+  "locality": "Thane",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.2183,
+  "lng": 72.9781,
+  "approximate": true
+ },
+ {
+  "locality": "Andheri",
+  "city": "Mumbai",
+  "pinCode": "400053",
+  "lat": 19.1197,
+  "lng": 72.8468,
+  "approximate": true
+ },
+ {
+  "locality": "Bandra",
+  "city": "Mumbai",
+  "pinCode": "400050",
+  "lat": 19.0596,
+  "lng": 72.8295,
+  "approximate": true
+ },
+ {
+  "locality": "Dadar",
+  "city": "Mumbai",
+  "pinCode": "400014",
+  "lat": 19.0178,
+  "lng": 72.8478,
+  "approximate": true
+ },
+ {
+  "locality": "Powai",
+  "city": "Mumbai",
+  "pinCode": "400076",
+  "lat": 19.1176,
+  "lng": 72.906,
+  "approximate": true
+ }
+]

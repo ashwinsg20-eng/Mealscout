@@ -1,0 +1,31 @@
+# One-command local stack:  docker compose up --build
+# then (first time) seed:   docker compose exec backend node ../scripts/seed/seed_db.mjs
+# App: http://localhost:8080   API: http://localhost:5000/api/health   AI: http://localhost:8000/health
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+    ports: ["127.0.0.1:27017:27017"]
+  ai:
+    build: { context: ., dockerfile: ai-service/Dockerfile }
+    environment:
+      EMBEDDINGS: auto
+    ports: ["127.0.0.1:8000:8000"]
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on: [mongo, ai]
+    env_file: [backend/.env]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/mealscout
+      AI_SERVICE_URL: http://ai:8000
+      FRONTEND_ORIGINS: http://localhost:8080
+      APP_URL: http://localhost:8080
+      NODE_ENV: development
+    ports: ["127.0.0.1:5000:5000"]
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    depends_on: [backend]
+    ports: ["127.0.0.1:8080:80"]
+volumes:
+  mongo-data:
