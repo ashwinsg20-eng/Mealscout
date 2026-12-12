@@ -62,10 +62,14 @@ export function computeBill({ items, charges = {}, coupon = null }) {
     missing.push('tax');
   }
 
-  // Discount
+  // Discount. Cashback is credited after the order, so it is reported separately and never lowers finalPaise.
   let discount = 0;
   let couponApplied = null;
-  if (coupon) {
+  let cashback = 0;
+  if (coupon && coupon.discountType === 'cashback') {
+    cashback = couponCashback(coupon, subtotal);
+    couponApplied = cashback > 0 ? coupon.code : null;
+  } else if (coupon) {
     const d = couponDiscount(coupon, subtotal, delivery ?? 0, items);
     discount = d;
     couponApplied = d > 0 ? coupon.code : null;
@@ -86,6 +90,7 @@ export function computeBill({ items, charges = {}, coupon = null }) {
     discountPaise: discount,
     couponCode: couponApplied,
     finalPaise: final,
+    cashbackPaise: cashback, // credited later by the platform; NOT included in finalPaise
     complete: missing.length === 0,
     status: missing.length === 0 ? 'complete' : 'estimated',
     missing,
@@ -119,6 +124,7 @@ export function couponDiscount(coupon, subtotalPaise, deliveryPaise, items = [])
       d = n >= (coupon.minItems || 2) ? coupon.value : 0;
       break;
     }
+    case 'cashback': // credited after the order - see couponCashback(); never an immediate discount
     default:
       d = 0;
   }
@@ -126,4 +132,14 @@ export function couponDiscount(coupon, subtotalPaise, deliveryPaise, items = [])
   // A food discount can never exceed the food subtotal (no negative item totals)
   if (coupon.discountType !== 'free_delivery') d = Math.min(d, subtotalPaise);
   return Math.max(0, d);
+}
+
+/** Cashback (paise) a 'cashback' coupon would credit after the order: `value` % of the food subtotal, capped by
+ *  maxDiscountPaise. Does NOT check eligibility and is never subtracted from the payable amount. */
+export function couponCashback(coupon, subtotalPaise) {
+  if (!coupon || coupon.discountType !== 'cashback') return 0;
+  if (coupon.minOrderPaise && subtotalPaise < coupon.minOrderPaise) return 0;
+  let c = Math.floor((subtotalPaise * coupon.value) / 100);
+  if (coupon.maxDiscountPaise !== null && coupon.maxDiscountPaise !== undefined) c = Math.min(c, coupon.maxDiscountPaise);
+  return Math.max(0, c);
 }

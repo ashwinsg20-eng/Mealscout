@@ -192,7 +192,9 @@ function Controls({ quantity, setQuantity, mode, setMode, weights, setWeights, f
         <select className="input w-40" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
           <option value="">Any</option>
           <option value="upi">UPI</option>
+          <option value="card">Card</option>
           <option value="hdfc_card">HDFC card</option>
+          <option value="wallet">Wallet</option>
         </select>
       </label>
     </div>
@@ -294,6 +296,11 @@ function OptionRow({ o, quantity, weights, defaultOpen = false }) {
         <div className="text-right">
           <p className="text-xl font-extrabold">{inr(o.finalPaise)}</p>
           <p className="muted text-xs">{o.complete ? 'final payable' : 'estimated'}{o.bestCoupon ? ` · ${o.bestCoupon.code}` : ''}</p>
+          {o.bestCashback && (
+            <p className="text-xs text-save" title="Cashback is credited by the platform after the order. It is not deducted from the amount you pay.">
+              or {inr(o.bestCashback.cashbackPaise)} cashback later ({o.bestCashback.code})
+            </p>
+          )}
         </div>
         <button className="btn-ghost p-2" onClick={() => setOpen((x) => !x)} aria-expanded={open} aria-label="Show bill breakdown and coupons">
           {open ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}

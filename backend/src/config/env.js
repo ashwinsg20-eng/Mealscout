@@ -21,6 +21,8 @@ const schema = z.object({
   // YouTube Data API v3 key (server-side only; never sent to the browser). Empty = curated links + search fallback.
   YOUTUBE_API_KEY: z.string().optional().default(''),
   ENABLE_JOBS: z.string().default('true'),
+  // Real (non-simulated) prices older than this many days are switched off by the daily dataset maintenance job
+  DATASET_STALE_DAYS: z.coerce.number().int().min(1).max(365).default(30),
 });
 
 const parsed = schema.safeParse(process.env);

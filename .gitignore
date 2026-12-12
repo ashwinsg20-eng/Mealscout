@@ -70,3 +70,8 @@ ai-service/models_cache/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- dataset exports and verified feeds (regenerate with export_dataset.py / import_feed.py) ----
+# Exports are ~670 MB (Medium) of derived files. Verified feeds may carry licences that forbid redistribution: keep them local.
+datasets/india/export/
+datasets/verified/

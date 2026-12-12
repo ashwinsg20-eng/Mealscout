@@ -221,6 +221,16 @@ const menuListingSchema = new Schema(
     dataType: { type: String, enum: DATA_TYPES, required: true },
     source: String,
     collectedAt: { type: Date, required: true },
+    // verified feeds (scripts/dataset/import_feed.py): price before the platform's own markdown, per-item rating,
+    // free-text offer note from the source, provenance and the dish-match score. All null for synthetic data.
+    originalPricePaise: { type: Number, default: undefined, min: 0 },
+    itemRating: { type: Number, default: undefined, min: 0, max: 5 },
+    offerNote: { type: String, default: undefined },
+    sourceUrl: { type: String, default: undefined },
+    verificationStatus: { type: String, enum: ['verified', 'unverified', 'synthetic'], default: undefined },
+    matchScore: { type: Number, default: undefined },
+    // set by dataset maintenance when a real (non-simulated) price is older than the staleness limit
+    staleSince: { type: Date, default: undefined },
     ...datasetFields,
   },
   { timestamps: true },
@@ -232,8 +242,9 @@ const couponSchema = new Schema(
   {
     code: { type: String, required: true, uppercase: true, trim: true, maxlength: 40 },
     platformId: { type: String, required: true, index: true },
-    // bogo: cheapest of each pair free; combo: flat value off when minItems items are ordered together
-    discountType: { type: String, enum: ['percentage', 'flat', 'free_delivery', 'bogo', 'combo'], required: true },
+    // bogo: cheapest of each pair free; combo: flat value off when minItems items are ordered together;
+    // cashback: `value` % (capped by maxDiscountPaise) credited AFTER the order - never deducted from the payable amount
+    discountType: { type: String, enum: ['percentage', 'flat', 'free_delivery', 'bogo', 'combo', 'cashback'], required: true },
     minItems: { type: Number, default: null },
     campaign: String, // e.g. festival name
     offerKind: String, // festival | payment-method | membership | restaurant-specific | first-order | platform
@@ -248,7 +259,8 @@ const couponSchema = new Schema(
     description: { type: String, maxlength: 200 },
     startsAt: Date,
     expiresAt: { type: Date, index: true },
-    status: { type: String, enum: ['active', 'paused', 'retired'], default: 'active' },
+    // expired: set by dataset maintenance once expiresAt has passed (never shown as an active offer)
+    status: { type: String, enum: ['active', 'paused', 'retired', 'expired'], default: 'active' },
     verificationStatus: { type: String, enum: ['verified', 'unverified', 'simulated'], default: 'unverified' },
     dataType: { type: String, enum: DATA_TYPES, required: true },
     source: String,

@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 8 Dec 2026 (India dataset, Medium mode seeded) · Phase: **first full build (Phases 1–20 implemented in code); integration testing on a real machine pending**_
+_Last updated: 12 Dec 2026 (dataset v2 on branch `dataset/nationwide-v2`: exports, validation, verified-feed path, refresh, cashback) · Phase: **first full build (Phases 1–20 implemented in code); integration testing on a real machine pending**_
 
 ## Build environment note (important)
 
@@ -72,6 +72,11 @@ Legend: **IT** = implemented & tested · **INT** = implemented, not fully tested
 | Dataset | Incremental importer (`seed_india.mjs`: checksums, resume, dry run, prune, remove), DB backup/restore, migrations + indexes | IT | See DATASET_IMPORT_GUIDE.md |
 | Dataset | Location: state → city browser, locality/PIN suggestions, radius 3–15 km, coverage notice with nearest covered city (no silent substitution); multilingual search (AI + JS fallback); vegan/Jain/spice/allergen filters; BOGO/combo in the discount engine | IT (unit + API + browser build) | Measured latency: DATASET_QUALITY_REPORT.md |
 | Dataset | Admin → Dataset tab: live quality dashboard, integrity checks, dish verify/disable, CSV/JSONL export (audited) | IT | Dashboard aggregates take about 1.6 s on Medium |
+| Dataset v2 | Exports (12 Dec 2026): flat 20-column listing record + fees/ETA/estimated final price; 12 collections in verified / reference / synthetic sets as CSV, JSON and MongoDB Extended JSON; coverage report; standalone bundle import | IT | `export_dataset.py`, `import_bundle.mjs`, DATASET_COVERAGE_REPORT.md. 0 verified listings: no legitimate source (DATASET_SOURCES.md) |
+| Dataset v2 | Validator (22 issue codes) and verified-feed importer (standardise, validate, de-duplicate, portion split, hybrid dish match, cross-platform outlet identity, offers with expiry) | IT | `validate_dataset.py`, `import_feed.py`; 8 pytest tests incl. a full fixture import |
+| Dataset v2 | Refresh: feed load with retire-missing, remove feed, status; daily maintenance job (expire offers, switch off stale real prices) | IT | `refresh_dataset.mjs`, `services/datasetMaintenance.js`, `DATASET_STALE_DAYS`; 3 DB tests |
+| Comparison | Wallet cashback shown separately from the payable amount; offers combine only when both are stackable; Card / Wallet payment options | IT (unit + browser) | 5 unit tests; headless Edge check of `/compare` |
+| Dataset v2 | Realistic synthetic menus: staples, core items per outlet type, 25 nationwide dishes (generic biryanis, momos, rolls …) | IT | Masala Dosa 83 → 692 listings, Chicken Biryani 104 → 983 |
 | PWA | Manifest, icons, service worker (no API/price caching), share target | INT | |
 | Extension | MV3 popup, on-click page reading, options, minimal permissions | INT (domain test IT) | Load unpacked to test |
 | DevOps | Dockerfiles, docker-compose, GitHub Actions CI, Dependabot | INT | |
@@ -116,10 +121,15 @@ Legend: **IT** = implemented & tested · **INT** = implemented, not fully tested
 - Large mode (500k listings) is gated on a resource check and explicit approval.
 - The homepage `DealCard` stays as it is. Explore uses its own `ExploreDealCard`.
 
+- 12 Dec 2026, dataset v2: the verified set holds only real data (GeoNames) and is empty for listings, because every platform needs approval and the scraped datasets are not licence-cleared. Synthetic listings stay in their own set, are labelled, and have `source_url` null. Real feeds come in only through `import_feed.py` (source URL and licence required) with `VF-` ids and a `feed:<id>` tag, so they can be refreshed or removed without touching anything else.
+- Cashback is never subtracted from the payable amount. It is an alternative to the best instant offer unless both are stackable.
+- The Git repository was initialised on 12 Dec 2026 (baseline commit on `main`); dataset work is on `dataset/nationwide-v2` and is not merged yet.
+
 ## Next tasks
 
 0b. Bill Scanner: collect consented, anonymised real screenshots from each platform to extend the label patterns; consider multi-restaurant splits and a confidence-calibration set.
 0a. Cook Yourself: add a YouTube API key and test the live path; get Hindi/Marathi curated videos and non-veg dishes reviewed by a person; consider a licensed grocery price feed.
+000. Dataset v2: review and merge `dataset/nationwide-v2`; ask Swiggy whether price comparison is allowed under Builders Club (its rules exclude benchmarking) before applying; load the first verified feed with `import_feed.py`.
 00. India dataset: run Large mode once approved (then re-measure with `benchmark.mjs --label large`); add verified dishes to `catalog/curated.py` towards the 10k target; switch Group Planner diet checks to the new vegan/Jain/allergen flags; cache the admin dashboard aggregates at Large scale.
 0. Group Planner: real vegan, Jain and allergen data would turn those conflicts into real plans. Also consider splitting one restaurant across platforms, and a shared market cache (Redis) for more than one instance.
 

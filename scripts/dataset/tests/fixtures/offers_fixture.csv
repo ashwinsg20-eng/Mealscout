@@ -1,0 +1,5 @@
+code,platform,discount_type,value,min_order,max_discount,payment_method,first_order_only,membership_required,restaurant_name,pincode,starts_at,expires_at,source_url,description
+FIXTURE20,swiggy,percentage,20,199,80,,,,Fixture Test Kitchen,400703,2026-12-01T00:00:00Z,2027-01-31T23:59:59Z,https://example.com/fixture/offer1,Fixture 20% off
+FIXTUREOLD,zomato,flat,50,249,,,,,,,2026-10-01T00:00:00Z,2026-11-30T23:59:59Z,https://example.com/fixture/offer2,Expired fixture offer
+FIXTURECB,zomato,cashback,10,199,50,wallet,,,,,2026-12-01T00:00:00Z,2027-01-31T23:59:59Z,https://example.com/fixture/offer3,Fixture wallet cashback
+FIXTURENOSRC,swiggy,flat,30,149,,,,,,,2026-12-01T00:00:00Z,2027-01-31T23:59:59Z,,Missing source

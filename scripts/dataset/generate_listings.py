@@ -74,6 +74,69 @@ BASE_W = {"biryani": 9, "tiffin": 6, "dhaba": 9, "chinese": 9, "pizza": 6, "burg
           "momos": 5, "rolls": 5, "juice": 4, "bakery": 4, "healthy": 2, "seafood": 3, "family": 9, "global": 2, "grill": 4, "icecream": 3}
 
 
+# Everyday dishes that most outlets of the matching kind actually sell. Without this, menus were sampled from each
+# section's pool with a positional bias, so staples like Masala Dosa ended up on only ~80 of 100k listings.
+# Names are exact canonical names from dishes.json; weight STAPLE_WEIGHT vs 1 in the weighted half of the picks.
+STAPLE_WEIGHT = 12
+STAPLES = {
+    "Masala Dosa", "Plain Dosa", "Idli", "Medu Vada", "Rava Dosa", "Onion Uttapam", "Upma", "Ven Pongal", "Mysore Masala Dosa",
+    "Ghee Roast Dosa", "Sambar Vada", "Idli Vada Combo",
+    "Chicken Biryani", "Veg Biryani", "Mutton Biryani", "Hyderabadi Chicken Dum Biryani", "Egg Biryani", "Paneer Biryani", "Chicken Dum Biryani",
+    "Paneer Butter Masala", "Butter Chicken", "Dal Makhani", "Kadai Paneer", "Chicken Curry", "Palak Paneer", "Chana Masala", "Dal Tadka",
+    "Yellow Dal Fry", "Shahi Paneer", "Chicken Tikka Masala", "Malai Kofta", "Egg Curry", "Chole Bhature", "Rajma Chawal", "Aloo Paratha",
+    "Butter Naan", "Tandoori Roti", "Garlic Naan", "Plain Naan", "Butter Roti", "Jeera Rice", "Steamed Rice", "Veg Pulao", "Curd Rice",
+    "Dal Khichdi", "Lemon Rice",
+    "Veg Fried Rice", "Veg Hakka Noodles", "Chicken Fried Rice", "Chicken Hakka Noodles", "Veg Manchurian Dry", "Veg Manchurian Gravy",
+    "Chilli Chicken Dry", "Chilli Paneer Dry", "Gobi Manchurian Dry", "Chicken Manchurian Dry", "Veg Spring Roll", "Veg Hot and Sour Soup",
+    "Margherita Pizza", "Farmhouse Pizza", "Paneer Tikka Pizza", "Chicken Tikka Pizza", "Pepperoni Pizza",
+    "Veg Burger", "Chicken Burger", "Aloo Tikki Burger", "Paneer Burger", "French Fries", "Peri Peri Fries", "Chicken Nuggets", "Garlic Bread",
+    "Pani Puri", "Pav Bhaji", "Vada Pav", "Samosa", "Bhel Puri", "Sev Puri", "Dahi Puri", "Aloo Tikki Chaat", "Papdi Chaat", "Dabeli", "Kachori",
+    "Mix Pakora", "Dhokla", "Bread Pakora", "Misal Pav", "Poha",
+    "Masala Chai", "Filter Coffee", "Cold Coffee", "Sweet Lassi", "Mango Lassi", "Fresh Lime Soda", "Masala Chaas", "Badam Milk",
+    "Gulab Jamun", "Rasgulla", "Kaju Katli", "Rasmalai", "Jalebi", "Gajar Ka Halwa", "Chocolate Brownie",
+    "Veg Steamed Momos", "Chicken Steamed Momos", "Veg Fried Momos", "Chicken Fried Momos", "Chicken Kathi Roll", "Paneer Kathi Roll", "Egg Roll",
+    "Chicken Tikka", "Paneer Tikka", "Tandoori Chicken", "Chicken Seekh Kebab", "Hara Bhara Kebab",
+    "Masala Omelette", "Bread Omelette", "Puri Bhaji", "Veg Thali", "South Indian Thali", "Gujarati Thali", "Chicken Thali", "Fish Thali",
+    "Veg Sandwich", "Veg Grilled Sandwich", "Veg Club Sandwich", "Bombay Sandwich", "Cream of Tomato Soup", "Veg Sweet Corn Soup",
+    "Veg Manchow Soup", "Vanilla Ice Cream Scoop", "Chocolate Ice Cream Scoop", "Malai Kulfi", "Black Forest Cake", "Veg Puff",
+    "Fish Curry", "Prawn Curry",
+}
+
+
+# Core items: what nearly every outlet of a kind sells (name, probability). Added first, still subject to the
+# veg-only / regional / restricted rules in MenuPicker.allowed(); the rest of the menu is sampled as before.
+ARCH_CORE = {
+    "tiffin": [("Masala Dosa", .9), ("Idli", .9), ("Medu Vada", .8), ("Plain Dosa", .7), ("Filter Coffee", .6), ("Rava Dosa", .4), ("Onion Uttapam", .4), ("Upma", .3)],
+    "biryani": [("Chicken Biryani", .9), ("Veg Biryani", .7), ("Mutton Biryani", .6), ("Egg Biryani", .4)],
+    "dhaba": [("Dal Makhani", .8), ("Paneer Butter Masala", .7), ("Butter Naan", .8), ("Tandoori Roti", .8), ("Jeera Rice", .6), ("Butter Chicken", .5), ("Dal Tadka", .5)],
+    "family": [("Paneer Butter Masala", .7), ("Butter Naan", .7), ("Veg Fried Rice", .5), ("Dal Tadka", .5), ("Jeera Rice", .4), ("Chicken Biryani", .4)],
+    "chinese": [("Veg Fried Rice", .9), ("Veg Hakka Noodles", .9), ("Veg Manchurian Dry", .7), ("Chilli Chicken Dry", .6), ("Chicken Fried Rice", .6), ("Chilli Paneer Dry", .5)],
+    "pizza": [("Margherita Pizza", .95), ("Farmhouse Pizza", .7), ("Paneer Tikka Pizza", .5), ("Garlic Bread", .6)],
+    "burgers": [("Veg Burger", .9), ("Aloo Tikki Burger", .7), ("Chicken Burger", .7), ("French Fries", .8)],
+    "street": [("Pani Puri", .8), ("Pav Bhaji", .7), ("Bhel Puri", .6), ("Sev Puri", .5), ("Samosa", .5), ("Vada Pav", .5)],
+    "sweets": [("Gulab Jamun", .8), ("Rasgulla", .6), ("Kaju Katli", .6), ("Samosa", .4), ("Jalebi", .5)],
+    "momos": [("Veg Steamed Momos", .9), ("Chicken Steamed Momos", .8), ("Veg Fried Momos", .6)],
+    "rolls": [("Chicken Kathi Roll", .8), ("Paneer Kathi Roll", .8), ("Egg Roll", .7)],
+    "cafe": [("Cold Coffee", .8), ("Veg Sandwich", .6), ("Masala Chai", .5), ("Chocolate Brownie", .4)],
+    "juice": [("Fresh Lime Soda", .7), ("Mango Lassi", .5), ("Sweet Lassi", .5), ("Cold Coffee", .4)],
+    "grill": [("Chicken Tikka", .9), ("Tandoori Chicken", .8), ("Paneer Tikka", .7), ("Chicken Seekh Kebab", .6)],
+    "bakery": [("Veg Puff", .7), ("Black Forest Cake", .6), ("Chocolate Brownie", .5)],
+    "icecream": [("Vanilla Ice Cream Scoop", .8), ("Chocolate Ice Cream Scoop", .8), ("Malai Kulfi", .5)],
+}
+
+
+# Dishes whose cuisine has a home region but which are sold all over India today (generic biryanis, momos, kathi
+# rolls, tandoor items, butter chicken, lassi ...). They keep their recorded origin (cuisine / regionalStates) but the
+# home-state menu rule does not apply to them. Truly regional dishes (Misal Pav, Ven Pongal, Gujarati Thali ...) are
+# deliberately NOT listed here.
+NATIONWIDE = {
+    "Chicken Biryani", "Veg Biryani", "Mutton Biryani", "Egg Biryani", "Paneer Biryani", "Chicken Dum Biryani", "Hyderabadi Chicken Dum Biryani",
+    "Veg Steamed Momos", "Chicken Steamed Momos", "Veg Fried Momos", "Chicken Fried Momos", "Chicken Kathi Roll", "Paneer Kathi Roll",
+    "Chicken Seekh Kebab", "Chicken Tikka", "Paneer Tikka", "Chicken Tikka Masala", "Tandoori Chicken", "Butter Chicken", "Chole Bhature",
+    "Rajma Chawal", "Aloo Tikki Chaat", "Mango Lassi", "Sweet Lassi", "Gajar Ka Halwa",
+}
+
+
 def h(*parts):
     return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12], 16)
 
@@ -165,12 +228,18 @@ class MenuPicker:
         for d in dishes:
             self.by_section[d["section"]].append(d)
         self.cuisines = cuisines
+        self.by_name = {d["canonicalName"]: d for d in dishes}
+        missing = (STAPLES | NATIONWIDE | {n for v in ARCH_CORE.values() for n, _ in v}) - set(self.by_name)
+        if missing:
+            raise SystemExit(f"STAPLES not in dishes.json: {sorted(missing)}")
 
     def allowed(self, d, state, tier, veg_only, arch):
         if veg_only and d["foodType"] != "veg":
             return False
         if d["restrictedToStates"] and state not in d["restrictedToStates"]:
             return False
+        if d["canonicalName"] in NATIONWIDE:
+            return True
         if d["regionalStates"] and state not in d["regionalStates"]:
             return False  # regional specialities are only menued in their own states
         home = self.cuisines[d["cuisineId"]]["homeStates"]
@@ -190,13 +259,19 @@ class MenuPicker:
         if arch in ("regional", "seafood") and not pools.get("regional specials"):
             return []
         menu, used, tries = [], set(), 0
+        for name, prob in ARCH_CORE.get(arch, []):
+            d = self.by_name[name]
+            if len(menu) < n and rng.random() < prob and self.allowed(d, state, tier, veg_only, arch):
+                used.add(d["dishId"])
+                menu.append(d)
         while len(menu) < n and tries < n * 12:
             tries += 1
             s = wchoice(rng, {k: v for k, v in weights.items() if pools.get(k)}) if any(pools.values()) else None
             if not s:
                 break
             pool = pools[s]
-            d = pool[int(rng.random() ** 1.6 * len(pool))] if rng.random() < .5 else rng.choice(pool)
+            # half the picks favour everyday staples, half are uniform so menus stay varied
+            d = rng.choices(pool, weights=[STAPLE_WEIGHT if x["canonicalName"] in STAPLES else 1 for x in pool], k=1)[0] if rng.random() < .5 else rng.choice(pool)
             if d["dishId"] in used:
                 continue
             used.add(d["dishId"])
@@ -324,6 +399,10 @@ def coupons_for(restaurants, plist, seed):
                     "maxDiscountPaise": 10000, "paymentMethod": "card", "offerKind": "payment-method", "description": "10% off with a card (demo)"})
         out.append({"code": f"DEMO-MEMBER-{p[:3].upper()}", "platformId": p, "discountType": "free_delivery", "value": 0, "minOrderPaise": 19900,
                     "membershipRequired": True, "offerKind": "membership", "description": "Free delivery for members (demo)"})
+        # cashback is credited after the order, so it never reduces the amount payable (shown separately in the app)
+        out.append({"code": f"DEMO-WALLET-{p[:3].upper()}", "platformId": p, "discountType": "cashback", "value": 10, "minOrderPaise": 19900,
+                    "maxDiscountPaise": 5000, "paymentMethod": "wallet", "offerKind": "payment-method",
+                    "description": "10% wallet cashback up to Rs 50, credited after delivery (demo)"})
     by_r = defaultdict(list)
     for pl in plist:
         by_r[pl["restaurantId"]].append(pl["platformId"])
@@ -400,7 +479,10 @@ def main():
             "listingsWithUnknownRestaurant": sum(m["restaurantId"] not in rmap for m in mlist),
             "nonPositivePrices": sum(m["pricePaise"] <= 0 for m in mlist),
             "vegRestaurantsWithNonVegItems": sum(1 for m in mlist if rmap[m["restaurantId"]]["foodType"] == "veg" and dishes[m["dishId"]]["foodType"] != "veg"),
-            "regionalDishesOutsideHomeState": sum(1 for m in mlist if dishes[m["dishId"]]["regionalStates"] and rmap[m["restaurantId"]]["stateId"] not in dishes[m["dishId"]]["regionalStates"]),
+            "regionalDishesOutsideHomeState": sum(1 for m in mlist if dishes[m["dishId"]]["regionalStates"] and dishes[m["dishId"]]["canonicalName"] not in NATIONWIDE
+                                                  and rmap[m["restaurantId"]]["stateId"] not in dishes[m["dishId"]]["regionalStates"]),
+            "nationwideDishesOutsideOriginState": sum(1 for m in mlist if dishes[m["dishId"]]["canonicalName"] in NATIONWIDE and dishes[m["dishId"]]["regionalStates"]
+                                                      and rmap[m["restaurantId"]]["stateId"] not in dishes[m["dishId"]]["regionalStates"]),
             "restrictedDishesOutsideAllowedStates": sum(1 for m in mlist if dishes[m["dishId"]]["restrictedToStates"] and rmap[m["restaurantId"]]["stateId"] not in dishes[m["dishId"]]["restrictedToStates"]),
             "allRecordsLabelledSimulated": all(x["dataType"] == "simulated" for x in restaurants + plist + mlist + coupons),
         },

@@ -1,0 +1,15 @@
+food_name,restaurant_name,platform,state,city,locality,pincode,price,original_price,discount_percentage,coupon_code,rating,rating_type,food_type,portion_size,packaging_charge,source_url,last_updated,is_synthetic,currency
+Paneer Butter Masala,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,280,320,,,4.2,restaurant,Veg,,20,https://example.com/fixture/1,2026-12-10T10:00:00Z,,
+Butter Paneer Masala,Fixture Test Kitchen,zomato,Maharashtra,Navi Mumbai,Vashi,400703,295,,,,4.0,restaurant,veg,,15,https://example.com/fixture/2,2026-12-10T10:05:00Z,,
+Paneer Butter Masala (Full),Fixture Test Kitchen,Zomato,Maharashtra,Navi Mumbai,Vashi,400703,380,,,,,,Veg,,15,https://example.com/fixture/3,2026-12-10T10:05:00Z,,
+Paneer Butter Masala,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,270,,,,4.2,restaurant,Veg,,20,https://example.com/fixture/4,2026-12-01T10:00:00Z,,
+Dal Tadka,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,40070,180,,,,,,Veg,,,https://example.com/fixture/5,2026-12-10T10:00:00Z,,
+Jeera Rice,Fixture Test Kitchen,Zomato,Maharashtra,Navi Mumbai,Vashi,400703,-10,,,,,,Veg,,,https://example.com/fixture/6,2026-12-10T10:00:00Z,,
+Veg Fried Rice,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,190,,,,7,restaurant,Veg,,,https://example.com/fixture/7,2026-12-10T10:00:00Z,,
+Gobi Manchurian,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,210,,,,,,Veg,,,,2026-12-10T10:00:00Z,,
+Chicken Biryani,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,260,,,,,,Veg,,,https://example.com/fixture/9,2026-12-10T10:00:00Z,,
+Xyzzy Quantum Fusion Bowl,Fixture Test Kitchen,EatSure,Maharashtra,Navi Mumbai,Vashi,400703,310,,,,,,Veg,,,https://example.com/fixture/10,2026-12-10T10:00:00Z,,
+Masala Dosa,Fixture Dosa Corner,Toing,Karnataka,Bangalore,Koramangala,560034,1.5,,,,4.4,food,,,,https://example.com/fixture/11,2026-12-11T09:00:00Z,,USD
+PANEER TIKKA,FIXTURE TEST KITCHEN,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,240,,,,,,Veg,,,https://example.com/fixture/12,2026-12-10T10:00:00Z,,
+Aloo Paratha,Fixture Test Kitchen,Swiggy,Maharashtra,Navi Mumbai,Vashi,400703,120,,,,,,Veg,,,https://example.com/fixture/13,2026-12-10T10:00:00Z,true,
+Veg Pulao,Fixture Test Kitchen,Zomato,Orissa,Bhubaneswar,Saheed Nagar,751007,150,,,,,,Veg,,,https://example.com/fixture/14,2026-09-01T10:00:00Z,,

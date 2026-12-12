@@ -2,7 +2,7 @@
 
 This document describes what the India-wide dataset contains, what is real and what is synthetic, and how each
 MealScout feature uses it. The counts below are from the database currently seeded in **Medium** mode
-(measured on 8 Dec 2026). The full breakdown is in [DATASET_QUALITY_REPORT.md](DATASET_QUALITY_REPORT.md).
+(regenerated for dataset v2 on 12 Dec 2026). Full breakdowns: [DATASET_COVERAGE_REPORT.md](DATASET_COVERAGE_REPORT.md) (platform, state, city, category counts) and [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md) (tests and limitations).
 
 > **Demo-mode notice.** Outlet names, prices, packaging fees, ratings, delivery times, which platform lists an outlet,
 > and every offer are **simulated demo data**. They are not real-time or real platform information. The geography is
@@ -19,10 +19,10 @@ MealScout feature uses it. The counts below are from the database currently seed
 | Cuisines | 73 | Editorial taxonomy (regional Indian and international) |
 | Categories / menu sections | 51 / 31 | Editorial |
 | Unique dishes | 2,096 dataset + 2 admin/demo | Editorial names; nutrition is an estimate |
-| Restaurants (outlets) | 5,595 synthetic + 135 original demo | **Synthetic**, fictional names |
-| Platform listings (outlet × platform) | 10,288 | **Synthetic** presence and ratings |
-| Menu listings (dish × outlet × platform) | 100,003 synthetic + 2,369 original demo | **Synthetic** prices |
-| Offers | 1,709 dataset + 15 original demo | **Simulated** (`DEMO-` codes) |
+| Restaurants (outlets) | 5,583 synthetic + 135 original demo | **Synthetic**, fictional names |
+| Platform listings (outlet × platform) | 9,985 | **Synthetic** presence and ratings |
+| Menu listings (dish × outlet × platform) | 100,019 synthetic + 2,369 original demo | **Synthetic** prices |
+| Offers | 1,709 dataset (incl. 5 wallet-cashback) + 15 original demo | **Simulated** (`DEMO-` codes) |
 | Cities / states with outlets | 450 / 36 | — |
 
 ### Targets vs actual (honest status)
@@ -34,8 +34,8 @@ MealScout feature uses it. The counts below are from the database currently seed
 | 10,000+ localities | 155,543 | Met |
 | 60+ cuisines | 73 | Met |
 | 10,000+ unique dishes | **2,096** | **Not met.** Only genuine dishes and real variants are generated; the count was not padded (see §3). |
-| 50,000+ restaurants | 5,595 (Medium) | Not met at Medium; Large mode needs approval |
-| 500,000+ listings | 100,003 (Medium) | Large mode generates 500k but has **not been run** (it needs a resource check and approval) |
+| 50,000+ restaurants | 5,583 (Medium) | Not met at Medium; Large mode needs approval |
+| 500,000+ listings | 100,019 (Medium) | Large mode generates 500k but has **not been run** (it needs a resource check and approval) |
 
 ## 2. Geography
 
@@ -83,7 +83,7 @@ Tikka 2", invented fusions). The brief forbids padding, so the gap is reported i
   - Twenty archetypes (biryani house, tiffin centre, dhaba, sweets, regional kitchen, Chinese, pizza, café, seafood and others) define the menu sections and price level.
   - Names are fictional.
   - The address reads "Synthetic demo outlet near <locality>, <city>, <state> <PIN>". Coordinates are a GeoNames locality point moved by up to 600 m, so they never point at a real shop.
-  - Veg-only outlets (2,689 in Medium) never list non-veg items.
+  - Veg-only outlets (2,712 in Medium) never list non-veg items.
 - **Allocation:**
   - The largest city of every state is chosen first, then the remaining cities by population (60 / 450 / 1,500 cities for Small / Medium / Large).
   - Outlets per city scale with population^0.75.

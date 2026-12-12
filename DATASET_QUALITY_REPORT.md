@@ -1,5 +1,10 @@
 # MealScout India dataset: quality report
 
+> **Dataset v2 (12 Dec 2026):** the Medium dataset was regenerated with realistic menus and reseeded (5,583 outlets,
+> 100,019 listings). Current counts are in [DATASET_COVERAGE_REPORT.md](DATASET_COVERAGE_REPORT.md); tests, validation,
+> new latency numbers and limitations are in [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md). The figures
+> below are the 8 Dec 2026 measurements and are kept for reference.
+
 - **Measured:** 8 Dec 2026, on the local development database seeded in **Medium** mode.
 - **Hardware:** Windows 11 laptop, 12 logical CPUs, 15.7 GB RAM; MongoDB in `mongodb-memory-server`.
 - Every number below was **counted or measured**, not estimated, unless it is marked as an estimate. Live values are available in Admin → Dataset (`GET /api/admin/dataset/stats`).

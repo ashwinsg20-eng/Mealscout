@@ -62,6 +62,7 @@ export function priceListing(listing, { quantity = 1, userCtx = {}, now = new Da
     bill: r.finalBill,
     baselineBill: r.baseline,
     bestCoupon: r.best,
+    bestCashback: r.bestCashback, // credited later; finalPaise does not include it
     coupons: r.evaluated,
     finalPaise: r.finalBill.finalPaise,
     complete: r.finalBill.complete,
