@@ -5,6 +5,7 @@ import { api, ensureCsrf, errMsg } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { Notice, Field } from '../components/ui.jsx';
 import { Logo } from '../layouts/MainLayout.jsx';
+import { safeNext } from '../utils/redirect.js';
 
 function strength(pw) {
   let s = 0;
@@ -63,7 +64,7 @@ export default function Auth({ mode }) {
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
   const [challenge, setChallenge] = useState(null);
-  const next = sp.get('next') && sp.get('next').startsWith('/') && !sp.get('next').startsWith('//') ? sp.get('next') : '/dashboard';
+  const next = safeNext(sp.get('next'));
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
   useEffect(() => {

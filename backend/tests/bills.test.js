@@ -145,3 +145,13 @@ test('payment line never becomes an amount from card digits; used as final only 
   assert.ok(bill.charges.finalPaise.confidence < 0.8);
   assert.match(bill.notes.join(' '), /payment line/);
 });
+
+test('item rows: quantity and price in the same cell, struck-through prices, numeric dish names', () => {
+  const one = (text) => parseBill([{ text, score: 0.95 }, { text: 'Grand Total ₹999', score: 0.95 }]).bill.items[0];
+  const pick = (i) => ({ name: i.name, quantity: i.quantity, assumed: i.quantityAssumed, linePaise: i.linePaise });
+  assert.deepEqual(pick(one('Paneer Butter Masala x 1 ₹240')), { name: 'Paneer Butter Masala', quantity: 1, assumed: false, linePaise: 24000 });
+  assert.deepEqual(pick(one('Paneer Tikka 2 ₹480')), { name: 'Paneer Tikka', quantity: 2, assumed: false, linePaise: 48000 });
+  assert.deepEqual(pick(one('2 x Masala Dosa ₹180')), { name: 'Masala Dosa', quantity: 2, assumed: false, linePaise: 18000 });
+  assert.deepEqual(pick(one('Veg Biryani ₹300 ₹250')), { name: 'Veg Biryani', quantity: 1, assumed: true, linePaise: 25000 }); // struck-through price dropped
+  assert.deepEqual(pick(one('Chicken 65 ₹220')), { name: 'Chicken 65', quantity: 1, assumed: true, linePaise: 22000 }); // dish name, not a quantity
+});

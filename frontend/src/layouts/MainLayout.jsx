@@ -4,7 +4,7 @@ import { MapPin, ShoppingBasket, Bell, Moon, Sun, House, Compass, ArrowLeftRight
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLocationCtx } from '../context/LocationContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { api } from '../services/api.js';
+import { api, isServerDown } from '../services/api.js';
 import LocationPicker from '../components/LocationPicker.jsx';
 import { AnimatedLogoMark } from '../components/home/HeroVisuals.jsx';
 
@@ -53,17 +53,31 @@ export default function MainLayout() {
   // Health check with recovery: only a real network failure (no HTTP response) counts as offline;
   // while offline it re-checks every 5 s and on focus / reconnect, so a backend restart or a brief
   // outage clears the banner by itself instead of sticking until a full page reload.
+  // Any other request that finds the API unreachable fires "ms:server-down" (services/api.js), which starts
+  // the same loop, so an outage that begins after the page loaded is also detected and recovered from.
   useEffect(() => {
     let alive = true;
     let timer;
+    let recovering = false; // the API was found unreachable; announce "ms:server-up" once it answers again
     const check = () => {
       clearTimeout(timer);
       api
         .get('/health', { timeout: 8000 })
-        .then((r) => alive && setDataMode(r.data?.dataMode || 'demo'))
+        .then((r) => {
+          if (!alive) return;
+          setDataMode(r.data?.dataMode || 'demo');
+          if (recovering) {
+            recovering = false;
+            // tell widgets that failed while the API was down (e.g. Smart Budget Finder) to re-check
+            window.dispatchEvent(new Event('ms:server-up'));
+          }
+        })
         .catch((e) => {
           if (!alive) return;
-          if (!e.response) setDataMode('offline');
+          if (isServerDown(e)) {
+            recovering = true;
+            setDataMode('offline');
+          }
           timer = setTimeout(check, 5000);
         });
     };
@@ -71,13 +85,20 @@ export default function MainLayout() {
     const onWake = () => {
       if (document.visibilityState !== 'hidden') check();
     };
+    const onDown = () => {
+      if (recovering) return; // a re-check loop is already running
+      recovering = true;
+      check();
+    };
     window.addEventListener('online', onWake);
     window.addEventListener('focus', onWake);
+    window.addEventListener('ms:server-down', onDown);
     return () => {
       alive = false;
       clearTimeout(timer);
       window.removeEventListener('online', onWake);
       window.removeEventListener('focus', onWake);
+      window.removeEventListener('ms:server-down', onDown);
     };
   }, []);
   // Home: the header sits transparently on the sunset hero, gaining a solid background once scrolled.
@@ -90,6 +111,27 @@ export default function MainLayout() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
   const heroHeader = isHome && !scrolled;
+  // PWA install: keep the browser's install event so the footer can offer "Install the app".
+  const [installEvt, setInstallEvt] = useState(null);
+  useEffect(() => {
+    const onPrompt = (e) => {
+      e.preventDefault();
+      setInstallEvt(e);
+    };
+    const onInstalled = () => setInstallEvt(null);
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+  const install = async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    await installEvt.userChoice.catch(() => {});
+    setInstallEvt(null);
+  };
   // Mobile bottom tabs, each mapped to an existing route.
   const tabs = [
     ['/', 'Home', House, (p) => p === '/'],
@@ -242,6 +284,11 @@ export default function MainLayout() {
               <li><Link to="/cart">Bill scanner</Link></li>
               <li><Link to="/cart/items">Smart cart</Link></li>
               <li><Link to="/extension">Browser extension</Link></li>
+              {installEvt && (
+                <li>
+                  <button type="button" onClick={install} className="hover:underline">Install the app</button>
+                </li>
+              )}
             </ul>
           </div>
           <div>

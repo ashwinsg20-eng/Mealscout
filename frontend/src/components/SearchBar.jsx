@@ -67,7 +67,8 @@ export default function SearchBar({ initial = '', large = false, autoFocus = fal
 
   const recent = (() => {
     try {
-      return JSON.parse(localStorage.getItem(RECENT)) || [];
+      const v = JSON.parse(localStorage.getItem(RECENT));
+      return Array.isArray(v) ? v.filter((s) => typeof s === 'string') : [];
     } catch {
       return [];
     }

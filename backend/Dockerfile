@@ -1,7 +1,7 @@
 FROM node:20-alpine
 WORKDIR /app
 COPY backend/package*.json ./backend/
-RUN cd backend && npm install --omit=dev
+RUN cd backend && npm ci --omit=dev
 COPY backend ./backend
 COPY scripts ./scripts
 COPY datasets/simulated ./datasets/simulated

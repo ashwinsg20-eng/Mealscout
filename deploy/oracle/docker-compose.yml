@@ -1,0 +1,58 @@
+# MealScout production stack for one Linux VM (Option A: Oracle Cloud Always Free, Arm).
+# Run from this folder on the VM:  docker compose up -d --build
+# Only Caddy is reachable from the internet (ports 80/443). MongoDB, the AI service and the
+# API have no published ports. Secrets live in ./.env (created by setup-server.sh, never committed).
+name: mealscout
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [frontend, backend]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/oracle/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data        # HTTPS certificates (keep this volume)
+      - caddy-config:/config
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+  ai:
+    build: { context: ../.., dockerfile: ai-service/Dockerfile }
+    restart: unless-stopped
+    environment:
+      EMBEDDINGS: auto
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+  backend:
+    build: { context: ../.., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      mongo: { condition: service_healthy }
+      ai: { condition: service_started }
+    env_file: [.env]
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/mealscout
+      AI_SERVICE_URL: http://ai:8000
+      FRONTEND_ORIGINS: https://${DOMAIN}
+      APP_URL: https://${DOMAIN}
+  frontend:
+    build: { context: ../.., dockerfile: frontend/Dockerfile }
+    restart: unless-stopped
+    depends_on: [backend]
+volumes:
+  mongo-data:
+  caddy-data:
+  caddy-config:

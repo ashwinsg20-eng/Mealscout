@@ -1,21 +1,38 @@
 # PROJECT_STATUS
 
-_Last updated: 12 Dec 2026 (dataset v2, merged into `main`: exports, validation, verified-feed path, refresh, cashback) · Phase: **first full build (Phases 1–20 implemented in code); integration testing on a real machine pending**_
+_Last updated: 12 Dec 2026 (dataset v2 merged: exports, validation, verified-feed path, refresh, cashback; see [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md)) · final functionality: 11 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 212 automated checks pass, 0 fail, 0 skipped (the admin tests now run with a temporary admin). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
 
-## Build environment note (important)
+## Test status (10 Dec 2026, Windows 11 laptop)
 
-This first build was written in a cloud workspace that **could not download npm or PyPI packages**, so:
+Everything now runs on the real machine with real packages, a real seeded MongoDB, the real Python AI service and local OCR:
 
-- ✅ **Executed and passing here:**
-  - 21 backend algorithm tests (bill, coupons, ranking, geo, matching, Deal Intelligence, cart, money)
-  - the sanitiser test
-  - 9 AI-service pytest tests
-  - extension adapter test
-  - dataset generation, cleaning and validation
-  - the AI evaluation (real measured numbers in `documentation/testing/AI_EVALUATION.md`)
-  - syntax checks of every JS/JSX file, plus a bundle check that all local imports resolve
-- ⏳ **Written, NOT yet executed:** anything that needs installed packages. That covers Express/Mongoose startup, the 9 API integration tests in `backend/tests/api.test.js`, password/JWT tests, FastAPI endpoint tests, `vite build`, and the UI in a browser.
-- **First thing to do on your PC:** follow README §2–5, then run `npm test` in `backend`, `pytest` in `ai-service`, and `npm run build` in `frontend`. Report any failure and fix it before the demo.
+- Backend unit + API (in-memory MongoDB): **89/89**
+- AI service pytest: **17/17**
+- Frontend vitest: **7/7**, and `vite build` succeeds
+- Extension: **1/1**
+- **Live workflows** on the running stack (`npm run test:live`): **20/20**, including the full admin workflow (11 Dec) and admin access denial
+- **Real Chrome** (`scripts/e2e/ui-smoke.mjs`): **72** page checks (12 pages × 3 sizes × light/dark) + **4** click-throughs (Budget Finder, Smart Cart, Cook Yourself, Bill Scanner) + the **admin dashboard** check (8 tabs)
+- **PWA** on the production preview: **1/1**
+
+- **Database persistence:** a full stop → start cycle left all 31 collections unchanged, and a real account's saved data (preferences, favourites, locations, expenses) survived
+- **Blank-screen fix:** root error boundary, validation of saved browser data, dev service-worker cleanup
+
+(The first build was written in a workspace without package downloads; that limitation no longer applies.)
+
+## Readiness (10 Dec 2026)
+
+| Item | Status |
+|---|---|
+| Features, UI, pink Cook Yourself banner | Done; unchanged in the final round |
+| Automated tests | 212 pass / 0 fail / 0 skipped |
+| Admin account and admin tests | **Admin tests: pass (11 Dec 2026)** with a temporary admin created and removed by `scripts/e2e/with-temp-admin.mjs`: live admin workflow (dashboard, users, restaurants, coupons, menu, datasets, import preview) and the admin UI check (all 8 tabs). Cleanup verified: 5 users, 0 admins, no orphaned records. **Owner action:** create your own permanent admin with `npm run create-admin` (private password) when you want to use the dashboard |
+| Android PWA install | **Owner action:** DEMO_GUIDE §6 (USB + `adb reverse`, production preview) |
+| GitHub | Branch `feat/final-functionality` committed locally. **Owner action:** push (needs GitHub sign-in). `main` unchanged until a merge is approved |
+| Dependency advisories | 19 → 16: 3 fixed without breaking changes (uuid override). 16 need major upgrades, documented in KNOWN_LIMITATIONS §4 |
+| User data persistence | Verified: a real account's preferences, favourites, saved locations and expenses survive a full restart |
+| Online deployment | Prepared, **not deployed**. **Option A chosen** (Oracle Cloud Always Free VM, ₹0): ready files and step-by-step guide in `deploy/oracle/` (Caddy HTTPS, production compose, setup and backup scripts). Next: owner creates the DuckDNS and Oracle accounts (DEPLOYMENT.md §9) |
+| Daily start/stop | DEMO_GUIDE §5, from `C:\dev\mealscout` |
+| Location | **Moved out of OneDrive to `C:\dev\mealscout` (10 Dec 2026).** Git history, branches, `.env` files and the database were verified after the move (TEST_REPORT §8). The OneDrive copy is a backup only; delete it only after you approve |
 
 ## Feature status
 
@@ -77,24 +94,33 @@ Legend: **IT** = implemented & tested · **INT** = implemented, not fully tested
 | Dataset v2 | Refresh: feed load with retire-missing, remove feed, status; daily maintenance job (expire offers, switch off stale real prices) | IT | `refresh_dataset.mjs`, `services/datasetMaintenance.js`, `DATASET_STALE_DAYS`; 3 DB tests |
 | Comparison | Wallet cashback shown separately from the payable amount; offers combine only when both are stackable; Card / Wallet payment options | IT (unit + browser) | 5 unit tests; headless Edge check of `/compare` |
 | Dataset v2 | Realistic synthetic menus: staples, core items per outlet type, 25 nationwide dishes (generic biryanis, momos, rolls …) | IT | Masala Dosa 83 → 692 listings, Chicken Biryani 104 → 983 |
-| PWA | Manifest, icons, service worker (no API/price caching), share target | INT | |
+| PWA | Manifest, icons, service worker (no API/price caching), share target, offline app shell, footer "Install the app" | IT (browser, production preview) | Install prompt itself needs a real user gesture on a device |
 | Extension | MV3 popup, on-click page reading, options, minimal permissions | INT (domain test IT) | Load unpacked to test |
 | DevOps | Dockerfiles, docker-compose, GitHub Actions CI, Dependabot | INT | |
 | Docs | Architecture, DB schema, OpenAPI (95 routes) + Postman, security, deployment, AI evaluation | IT (generated) | |
 | Docs | Final report, PPT, viva Q&A, diagrams for report (use case / DFD / activity) | NI | Next phase |
-| Testing | Playwright E2E, OWASP ZAP run, load/performance measurements | NI | Next phase; don't report numbers until measured |
+| Testing | Live E2E on the real stack (`backend/tests/live`, 19 workflows) and real-browser UI suite (`scripts/e2e/ui-smoke.mjs`, DevTools protocol, no extra packages) | IT | 10 Dec 2026. Memory and latency measured: SYSTEM_ARCHITECTURE.md §5 |
+| Testing | OWASP ZAP scan, load testing | NI | Not run |
 | Deploy | Live deployment | NI | Guide ready in `documentation/deployment/` |
 
 ## Known bugs / risks
 
-- Integration code is unexecuted (see above), so expect a few runtime fixes on the first local run.
+- **Fixed 10 Dec 2026** (details and tests in TEST_REPORT.md §5):
+  - Smart Budget Finder showed "Couldn't check right now" because the API was not running and the Vite proxy hid that as a 500. The app now shows the real cause, a Retry button, and recovers automatically.
+  - Cook vs Order, Bill Scanner comparison and group sessions returned 400 for every location chosen in the picker (`radiusKm` rejected); Compare ignored the radius.
+  - Bill parser lost "x 1" quantities when quantity and price shared a cell.
+  - Group Planner ignored the verified `isVegan` / `isJain` flags; its delivery suggestion offered a non-existent option.
+  - Jain added as a profile diet.
+  - Open redirect via `/login?next=/\evil.example`.
+  - Development browsing rate limits raised 5× so a demo laptop cannot lock itself out.
 - Rate limiter and cache are in memory, which only works for a single instance.
+- `npm audit` advisories need major-version upgrades. Not applied before the demo; exposure is assessed in KNOWN_LIMITATIONS.md §4.
 - **Fixed 7 Dec 2026:** `User.googleSub` defaulted to `null`, but a sparse unique index still indexes explicit nulls. Every second local sign-up therefore failed with 409 DUPLICATE, which was also the cause of the authorization and alerts test failures. For an existing database, run `db.users.updateMany({googleSub:null},{$unset:{googleSub:1}})` once.
 - Bill Scanner: tested on synthetic bills only, so real platform screenshots may need new label patterns (all fields are editable). OCR takes about 1.5–3 s per bill on CPU and runs one at a time. Baskets are compared against single restaurants only. Alternative prices are simulated.
 - **Fixed 8 Dec 2026:** the AI Assistant page crashed on unmount in current Edge, because `useEffect(() => el.scrollIntoView(...))` returned the browser's Promise as the cleanup function. The effect body now uses braces.
 - **Fixed 8 Dec 2026:** the `search … typo-tolerant search` API test failed because a category word alone ("biryani") lifted Veg Dum Biryani into the direct matches for "chiken biryani". Category/cuisine-only scores are now capped below the match threshold unless the query is the category itself. Search also demotes dishes whose diet or protein contradicts the query (for example Paneer Biryani for "chicken biryani"; this happened with the AI service too) to alternatives. Backend 87/87, AI 17/17, frontend 3/3.
 - India dataset: outlets, prices, ratings, platform presence and offers are synthetic. Only 2,096 unique dishes against the 10k target. Nutrition is a category estimate, and allergen/vegan/Jain flags come from listed key ingredients (Jain `null` = unknown, never shown as Jain). 15,231 localities keep PIN-level estimated coordinates. Medium has 5,595 outlets (the 50k target needs Large mode, which has not been run). Very small towns have no outlets and show the coverage notice.
-- Group Planner limits (written before the India dataset added derived vegan/Jain/allergen flags; the planner itself has not been switched to them yet): the dataset has no vegan, Jain or allergen data (vegan and Jain members always get a diet conflict; allergy filtering only excludes dishes and never certifies one as safe). Serving sizes are estimated, and reusing one coupon across several orders is flagged but not modelled.
+- Group Planner limits: since 10 Dec 2026 the planner uses the dataset's verified `isVegan` / `isJain` flags (unknown is never assumed), so vegan and Jain members get real plans. Few nearby dishes are verified Jain, so Jain plans are often over budget or slow, and the planner explains this. Allergy filtering only excludes dishes and never certifies one as safe. Serving sizes are estimated, and reusing one coupon across several orders is flagged but not modelled.
 - Cook Yourself: no `YOUTUBE_API_KEY` is configured locally, so only curated videos (English, one channel, vegetarian) and search links are live. Ingredient prices and servings per online portion are estimates. Vegan/Jain status comes only from MealScout ingredient lists.
 - Tailwind config changes need a Vite dev-server restart. A stale server served the new home without the `ms-*` colour utilities, which left the selected mood chip white.
 - Platform badges are styled text, not official logos (no permission to use the logos). The Inter font is not bundled, so the system font is used.
@@ -130,11 +156,11 @@ Legend: **IT** = implemented & tested · **INT** = implemented, not fully tested
 0b. Bill Scanner: collect consented, anonymised real screenshots from each platform to extend the label patterns; consider multi-restaurant splits and a confidence-calibration set.
 0a. Cook Yourself: add a YouTube API key and test the live path; get Hindi/Marathi curated videos and non-veg dishes reviewed by a person; consider a licensed grocery price feed.
 000. Dataset v2 (merged): ask Swiggy whether price comparison is allowed under Builders Club (its rules exclude benchmarking) before applying; load the first verified feed with `import_feed.py`.
-00. India dataset: run Large mode once approved (then re-measure with `benchmark.mjs --label large`); add verified dishes to `catalog/curated.py` towards the 10k target; switch Group Planner diet checks to the new vegan/Jain/allergen flags; cache the admin dashboard aggregates at Large scale.
+00. India dataset: run Large mode once approved (then re-measure with `benchmark.mjs --label large`); add verified dishes to `catalog/curated.py` towards the 10k target; (done 10 Dec: Group Planner uses the vegan/Jain flags); cache the admin dashboard aggregates at Large scale.
 0. Group Planner: real vegan, Jain and allergen data would turn those conflicts into real plans. Also consider splitting one restaurant across platforms, and a shared market cache (Redis) for more than one instance.
 
-1. Run everything locally on Windows and fix runtime issues (README §5).
-2. Playwright E2E for the demo flow; measure API latency (mean/median/P95) with the dataset size recorded.
+1. ~~Run everything locally on Windows and fix runtime issues~~ (done 10 Dec 2026). Create an admin account and run the live admin test (`LIVE_ADMIN_EMAIL` / `LIVE_ADMIN_PASSWORD`).
+2. ~~E2E for the demo flow~~ (done: live + real-browser suites). Still open: P95 latency under load; major dependency upgrades after the demo.
 3. Install `requirements-ml.txt` and rerun the AI evaluation with MiniLM; get a second person to review the labels.
 4. Apply to Swiggy Builders Club if real Swiggy data is wanted.
 5. Report, PPT, viva preparation, then deployment.

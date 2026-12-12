@@ -194,3 +194,15 @@ test('split methods add up exactly, including rounding', () => {
   assert.equal(s.allocatedPaise, 1001);
   assert.equal(s.roundingAdjustmentPaise, 1);
 });
+
+test('dietAllows reads the catalogue flags isVegan / isJain (unknown is never assumed)', () => {
+  const poha = { foodType: 'veg', isVegan: true, isJain: null };
+  const kheer = { foodType: 'veg', isVegan: false, isJain: true };
+  const paneer = { foodType: 'veg', isVegan: null, isJain: null };
+  assert.equal(dietAllows('vegan', poha), true);
+  assert.equal(dietAllows('jain', kheer), true);
+  assert.equal(dietAllows('vegan', paneer), false);
+  assert.equal(dietAllows('jain', paneer), false);
+  assert.equal(dietAllows('jain', poha), false);
+  assert.equal(dietAllows('vegan', { foodType: 'vegan' }), true); // legacy field still honoured
+});
