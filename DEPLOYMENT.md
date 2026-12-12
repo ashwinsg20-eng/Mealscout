@@ -104,6 +104,8 @@ The website as a free static site, and the API and AI service as two free web se
   - Atlas M0 has no backups.
 - **Needs code work first:** the **mongoose 8 → 9 major upgrade** (§4.1) and a same-origin `/api` rewrite on the static site.
 
+**Chosen: Option A (12 Dec 2026).** The ready-to-use files and the full click-by-click guide are in [`deploy/oracle/`](deploy/oracle/README.md): production compose with Caddy (automatic HTTPS), VM setup script, daily backup script. Not yet run on a real VM.
+
 ### Steps for Option A (each "you" step is done by you, privately)
 
 1. **Approval:** choose A (or B/C).
