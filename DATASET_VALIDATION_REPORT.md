@@ -172,4 +172,4 @@ The data is still synthetic. The fix only makes it representative for testing se
    applying. Their published rules exclude "competitive intelligence or benchmarking".
 2. Approve **Large mode** (500k synthetic listings, an estimated 1.5–2 GB) if bigger demo coverage is wanted.
 3. If a licensed vendor is considered, require written proof of platform authorisation before buying.
-4. Merge `dataset/nationwide-v2` into `main` after your review.
+4. ~~Merge `dataset/nationwide-v2` into `main`~~ (done 12 Dec 2026).

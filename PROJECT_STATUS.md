@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 12 Dec 2026 (dataset v2 on branch `dataset/nationwide-v2`: exports, validation, verified-feed path, refresh, cashback) · Phase: **first full build (Phases 1–20 implemented in code); integration testing on a real machine pending**_
+_Last updated: 12 Dec 2026 (dataset v2, merged into `main`: exports, validation, verified-feed path, refresh, cashback) · Phase: **first full build (Phases 1–20 implemented in code); integration testing on a real machine pending**_
 
 ## Build environment note (important)
 
@@ -123,13 +123,13 @@ Legend: **IT** = implemented & tested · **INT** = implemented, not fully tested
 
 - 12 Dec 2026, dataset v2: the verified set holds only real data (GeoNames) and is empty for listings, because every platform needs approval and the scraped datasets are not licence-cleared. Synthetic listings stay in their own set, are labelled, and have `source_url` null. Real feeds come in only through `import_feed.py` (source URL and licence required) with `VF-` ids and a `feed:<id>` tag, so they can be refreshed or removed without touching anything else.
 - Cashback is never subtracted from the payable amount. It is an alternative to the best instant offer unless both are stackable.
-- The Git repository was initialised on 12 Dec 2026 (baseline commit on `main`); dataset work is on `dataset/nationwide-v2` and is not merged yet.
+- The Git repository was initialised on 12 Dec 2026 (baseline commit on `main`); dataset work was done on `dataset/nationwide-v2` and merged into `main` on 12 Dec 2026.
 
 ## Next tasks
 
 0b. Bill Scanner: collect consented, anonymised real screenshots from each platform to extend the label patterns; consider multi-restaurant splits and a confidence-calibration set.
 0a. Cook Yourself: add a YouTube API key and test the live path; get Hindi/Marathi curated videos and non-veg dishes reviewed by a person; consider a licensed grocery price feed.
-000. Dataset v2: review and merge `dataset/nationwide-v2`; ask Swiggy whether price comparison is allowed under Builders Club (its rules exclude benchmarking) before applying; load the first verified feed with `import_feed.py`.
+000. Dataset v2 (merged): ask Swiggy whether price comparison is allowed under Builders Club (its rules exclude benchmarking) before applying; load the first verified feed with `import_feed.py`.
 00. India dataset: run Large mode once approved (then re-measure with `benchmark.mjs --label large`); add verified dishes to `catalog/curated.py` towards the 10k target; switch Group Planner diet checks to the new vegan/Jain/allergen flags; cache the admin dashboard aggregates at Large scale.
 0. Group Planner: real vegan, Jain and allergen data would turn those conflicts into real plans. Also consider splitting one restaurant across platforms, and a shared market cache (Redis) for more than one instance.
 
