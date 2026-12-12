@@ -87,6 +87,16 @@ See [INDIA_FOOD_DATASET.md](INDIA_FOOD_DATASET.md), [DATASET_IMPORT_GUIDE.md](DA
 [DATASET_SOURCES.md](DATASET_SOURCES.md) and [DATASET_QUALITY_REPORT.md](DATASET_QUALITY_REPORT.md).
 Places and PIN codes: GeoNames (CC BY 4.0). Outlets, prices and offers remain simulated demo data.
 
+Exports (CSV / JSON / MongoDB JSON), validation, verified-feed import and automated refresh are covered in
+[DATASET_IMPORT_GUIDE.md §7–10](DATASET_IMPORT_GUIDE.md#7-export-and-validate-csv-json-mongodb-json). Current counts:
+[DATASET_COVERAGE_REPORT.md](DATASET_COVERAGE_REPORT.md). Tests and limitations: [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md).
+
+```powershell
+.\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/export_dataset.py --mode medium
+.\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/validate_dataset.py --mode medium
+node scripts/dataset/refresh_dataset.mjs        # expire offers, switch off stale real prices, show last refresh
+```
+
 ## 4. Run (three terminals)
 
 ```powershell

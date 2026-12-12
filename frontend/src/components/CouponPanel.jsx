@@ -28,7 +28,16 @@ export default function CouponPanel({ coupons = [], best }) {
               <span className="chip border-gray-200 text-gray-600">{c.verificationStatus}</span>
             </div>
             <p className="muted mt-1">{c.description}</p>
-            {c.eligible ? <p className="mt-1 font-semibold text-save">Saves {inr(c.savingsPaise)} → pay {inr(c.finalPaise)}</p> : <p className="mt-1 text-xs text-gray-500">Not applicable: {c.reasons.join('; ')}</p>}
+            {!c.eligible ? (
+              <p className="mt-1 text-xs text-gray-500">Not applicable: {c.reasons.join('; ')}</p>
+            ) : c.cashbackPaise > 0 ? (
+              <p className="mt-1 font-semibold text-save">
+                {inr(c.cashbackPaise)} cashback credited later · you still pay {inr(c.finalPaise)}
+                {!c.stackable && <span className="block text-xs font-normal text-gray-500">Instead of another coupon (one offer per order)</span>}
+              </p>
+            ) : (
+              <p className="mt-1 font-semibold text-save">Saves {inr(c.savingsPaise)} → pay {inr(c.finalPaise)}</p>
+            )}
           </div>
           <button className="btn-ghost p-2" onClick={() => copy(c.code)} aria-label={`Copy code ${c.code}`}>
             {copied === c.code ? <Check className="h-4 w-4 text-save" /> : <Copy className="h-4 w-4" />}

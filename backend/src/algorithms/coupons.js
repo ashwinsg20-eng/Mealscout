@@ -66,6 +66,8 @@ export function optimizeCoupons(billInput, coupons, ctx) {
       const bill = computeBill({ ...billInput, coupon: c });
       entry.finalPaise = bill.finalPaise;
       entry.savingsPaise = baseline.finalPaise - bill.finalPaise;
+      entry.cashbackPaise = bill.cashbackPaise || 0; // credited later; not part of savingsPaise / finalPaise
+      entry.stackable = Boolean(c.stackable);
       entry.bill = bill;
     }
     evaluated.push(entry);
@@ -73,9 +75,17 @@ export function optimizeCoupons(billInput, coupons, ctx) {
   const eligible = evaluated.filter((e) => e.eligible && e.savingsPaise > 0);
   eligible.sort((a, b) => a.finalPaise - b.finalPaise || b.savingsPaise - a.savingsPaise || a.code.localeCompare(b.code));
   const best = eligible[0] || null;
+  // Cashback is shown separately from the payable amount. One offer per order, so a cashback offer is an
+  // alternative to `best`, combinable with it only when BOTH offers' terms say so (stackable).
+  const cash = evaluated.filter((e) => e.eligible && e.cashbackPaise > 0).sort((a, b) => b.cashbackPaise - a.cashbackPaise || a.code.localeCompare(b.code))[0];
+  const bestCashback = cash
+    ? { code: cash.code, description: cash.description, cashbackPaise: cash.cashbackPaise, conditional: cash.conditional, verificationStatus: cash.verificationStatus,
+        combinableWithBest: Boolean(best && cash.stackable && best.stackable) }
+    : null;
   return {
     baseline,
     best: best ? { code: best.code, description: best.description, savingsPaise: best.savingsPaise, finalPaise: best.finalPaise, conditional: best.conditional, verificationStatus: best.verificationStatus } : null,
+    bestCashback,
     finalBill: best ? best.bill : baseline,
     evaluated: evaluated.map(({ bill, ...rest }) => rest),
   };
