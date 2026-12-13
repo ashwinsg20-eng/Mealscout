@@ -49,6 +49,7 @@ before(async () => {
   Object.assign(process.env, {
     NODE_ENV: 'test', MONGODB_URI: mongod.getUri('mealscout-test'), JWT_ACCESS_SECRET: 'test-secret-'.repeat(4), DATA_ENCRYPTION_KEY: 'test-enc-key-'.repeat(4),
     AI_SERVICE_URL: 'http://127.0.0.1:9', FRONTEND_ORIGINS: 'http://localhost:5173', DATA_MODE: 'demo', ENABLE_JOBS: 'false',
+    GOOGLE_CLIENT_ID: 'test-client.apps.googleusercontent.com',
   });
   mongoose = (await import('mongoose')).default;
   const { connectDB } = await import('../src/config/db.js');
@@ -342,4 +343,88 @@ test('India dataset: location lists, coverage flag (no distant substitution), na
   assert.equal(csv.status, 200);
   assert.match(csv.data, /^dishId,canonicalName/);
   assert.match(csv.data, /D007,Veg Dum Biryani/);
+});
+
+test('Google sign-in: verified tokens only, auto-register, linking, pre-hijack reset, mismatch refused', { skip }, async () => {
+  const AID = 'test-client.apps.googleusercontent.com';
+  const authCtl = await import('../src/controllers/authController.js');
+  const { User } = await import('../src/models/user.js');
+  const realVerify = authCtl.googleVerifier.verify;
+  // fake tokens "tok:<json>" stand in for Google-signed ID tokens; anything else is rejected like a bad signature
+  authCtl.googleVerifier.verify = async (t) => {
+    if (!t.startsWith('tok:')) throw new Error('bad signature');
+    return JSON.parse(t.slice(4));
+  };
+  const tok = (o) => 'tok:' + JSON.stringify({ iss: 'https://accounts.google.com', aud: AID, email_verified: true, ...o });
+  const google = async (cl, credential) => cl.post('/auth/google', { credential });
+  try {
+    const cfg = await new Client().get('/auth/google/config');
+    assert.deepEqual(cfg.data, { enabled: true, clientId: AID });
+
+    // forged / wrong audience / wrong issuer / unverified email are all refused
+    const c = new Client();
+    await c.get('/auth/csrf');
+    assert.equal((await google(c, 'not-a-google-token-at-all-xxxxx')).status, 401);
+    assert.equal((await google(c, tok({ sub: 'g-1', email: 'new@gmail.com', aud: 'someone-else.apps.googleusercontent.com' }))).status, 401);
+    assert.equal((await google(c, tok({ sub: 'g-1', email: 'new@gmail.com', iss: 'https://evil.example' }))).status, 401);
+    assert.equal((await google(c, tok({ sub: 'g-1', email: 'new@gmail.com', email_verified: false }))).status, 401);
+    assert.equal(await User.countDocuments({ email: 'new@gmail.com' }), 0);
+
+    // new person -> account created, verified, signed in (session cookie works)
+    const first = await google(c, tok({ sub: 'g-1', email: 'New@Gmail.com', name: 'Neha G' }));
+    assert.equal(first.status, 200);
+    assert.equal(first.data.user.email, 'new@gmail.com');
+    assert.equal(first.data.user.provider, 'google');
+    assert.equal(first.data.user.emailVerified, true);
+    assert.equal((await c.get('/auth/profile')).data.user.email, 'new@gmail.com');
+    // returning -> same account, no duplicate
+    const c2 = new Client();
+    await c2.get('/auth/csrf');
+    assert.equal((await google(c2, tok({ sub: 'g-1', email: 'new@gmail.com' }))).data.user.id, first.data.user.id);
+    assert.equal(await User.countDocuments({ email: 'new@gmail.com' }), 1);
+    // a Google-only account has no password to guess
+    assert.equal((await c2.post('/auth/login', { email: 'new@gmail.com', password: 'Anything-123' })).status, 401);
+
+    // existing VERIFIED password account -> linked, password keeps working
+    const v = new Client();
+    await v.get('/auth/csrf');
+    await v.post('/auth/register', { name: 'Vik', email: 'vik@gmail.com', password: 'Butter-Naan-55', acceptTerms: true });
+    await User.updateOne({ email: 'vik@gmail.com' }, { $set: { emailVerified: true } });
+    const linked = await google(v, tok({ sub: 'g-2', email: 'vik@gmail.com' }));
+    assert.equal(linked.status, 200);
+    assert.equal(linked.data.user.provider, 'local');
+    const v2 = new Client();
+    await v2.get('/auth/csrf');
+    assert.equal((await v2.post('/auth/login', { email: 'vik@gmail.com', password: 'Butter-Naan-55' })).status, 200);
+
+    // UNVERIFIED account pre-registered by someone else -> Google owner gets it; squatter's password + session die
+    const squatter = new Client();
+    await squatter.get('/auth/csrf');
+    await squatter.post('/auth/register', { name: 'Squatter', email: 'victim@gmail.com', password: 'Squat-Pass-999', acceptTerms: true });
+    assert.equal((await squatter.post('/auth/login', { email: 'victim@gmail.com', password: 'Squat-Pass-999' })).status, 200);
+    const victim = new Client();
+    await victim.get('/auth/csrf');
+    const claimed = await google(victim, tok({ sub: 'g-3', email: 'victim@gmail.com' }));
+    assert.equal(claimed.status, 200);
+    assert.equal(claimed.data.user.emailVerified, true);
+    const s3 = new Client();
+    await s3.get('/auth/csrf');
+    assert.equal((await s3.post('/auth/login', { email: 'victim@gmail.com', password: 'Squat-Pass-999' })).status, 401);
+    assert.equal((await squatter.post('/auth/refresh')).status, 401); // old session revoked
+
+    // same email, different Google identity -> refused, not merged
+    const other = new Client();
+    await other.get('/auth/csrf');
+    const clash = await google(other, tok({ sub: 'g-OTHER', email: 'vik@gmail.com' }));
+    assert.equal(clash.status, 409);
+    assert.equal(clash.data.error.code, 'GOOGLE_ACCOUNT_MISMATCH');
+
+    // suspended account cannot sign in with Google
+    await User.updateOne({ email: 'new@gmail.com' }, { $set: { status: 'suspended' } });
+    assert.equal((await google(c2, tok({ sub: 'g-1', email: 'new@gmail.com' }))).status, 401);
+  } finally {
+    authCtl.googleVerifier.verify = realVerify;
+  }
+  // the real verifier rejects a malformed token without calling Google
+  await assert.rejects(authCtl.googleVerifier.verify('a.b.c'));
 });

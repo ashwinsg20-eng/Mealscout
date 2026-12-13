@@ -103,7 +103,7 @@ export const register = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().toLowerCase().email().max(254),
   password: z.string().min(8).max(200),
-  acceptTerms: z.literal(true, { errorMap: () => ({ message: 'You must accept the terms' }) }),
+  acceptTerms: z.literal(true, { message: 'You must accept the terms' }),
 });
 export const login = z.object({ email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(1).max(200), remember: z.boolean().optional().default(false) });
 export const emailOnly = z.object({ email: z.string().trim().toLowerCase().email().max(254) });
@@ -223,7 +223,7 @@ export const menuListingAdmin = z.object({
 }).partial();
 
 export const userStatusAdmin = z.object({ status: z.enum(['active', 'suspended']) });
-export const confirmQuery = z.object({ confirm: z.literal('yes', { errorMap: () => ({ message: 'add ?confirm=yes to confirm this destructive action' }) }) });
+export const confirmQuery = z.object({ confirm: z.literal('yes', { message: 'add ?confirm=yes to confirm this destructive action' }) });
 
 // ----- Smart Group Meal Planner -----
 const dietCounts = z

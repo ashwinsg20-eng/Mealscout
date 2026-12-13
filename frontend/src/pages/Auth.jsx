@@ -28,30 +28,60 @@ function PasswordInput({ id, value, onChange, autoComplete }) {
   );
 }
 
+const GSI_SRC = 'https://accounts.google.com/gsi/client';
+let gsiPromise = null; // load Google Identity Services once per page, however often the button mounts
+let gsiClientId = null; // initialize() once per client ID (GSI warns and misbehaves when called repeatedly)
+let gsiCallback = null; // the mounted button's handler; GSI keeps the callback given at initialize()
+function loadGsi() {
+  if (window.google?.accounts?.id) return Promise.resolve();
+  gsiPromise ??= new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = GSI_SRC;
+    s.async = true;
+    s.onload = resolve;
+    s.onerror = () => {
+      gsiPromise = null;
+      reject(new Error('Could not load Google Sign-In'));
+    };
+    document.head.appendChild(s);
+  });
+  return gsiPromise;
+}
+
 function GoogleButton({ onCredential }) {
   const ref = useRef();
+  const cb = useRef(onCredential);
+  cb.current = onCredential;
   const [cfg, setCfg] = useState(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    api.get('/auth/google/config').then((r) => setCfg(r.data)).catch(() => {});
+    // The server decides whether Google sign-in is on (it must verify the tokens); VITE_GOOGLE_CLIENT_ID is a fallback.
+    api.get('/auth/google/config').then((r) => setCfg({ ...r.data, clientId: r.data.clientId || import.meta.env.VITE_GOOGLE_CLIENT_ID })).catch(() => {});
   }, []);
   useEffect(() => {
-    if (!cfg?.enabled) return;
-    const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.onload = () => {
-      window.google?.accounts.id.initialize({ client_id: cfg.clientId, callback: (r) => onCredential(r.credential) });
-      window.google?.accounts.id.renderButton(ref.current, { theme: 'outline', size: 'large', width: 320, text: 'continue_with' });
+    if (!cfg?.enabled || !cfg.clientId) return undefined;
+    let live = true;
+    loadGsi()
+      .then(() => {
+        if (!live || !ref.current) return;
+        gsiCallback = (r) => cb.current(r.credential);
+        if (gsiClientId !== cfg.clientId) {
+          window.google.accounts.id.initialize({ client_id: cfg.clientId, callback: (r) => gsiCallback?.(r), ux_mode: 'popup' });
+          gsiClientId = cfg.clientId;
+        }
+        window.google.accounts.id.renderButton(ref.current, { theme: 'outline', size: 'large', width: 320, text: 'continue_with', shape: 'rectangular', logo_alignment: 'left' });
+      })
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
     };
-    document.body.appendChild(s);
-    return () => s.remove();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cfg]);
-  if (!cfg?.enabled) return null;
+  if (!cfg?.enabled || !cfg.clientId) return null;
   return (
     <>
       <div className="flex items-center gap-2 text-xs text-muted"><span className="h-px flex-1 bg-gray-200" />or<span className="h-px flex-1 bg-gray-200" /></div>
-      <div ref={ref} className="flex justify-center" />
+      <div ref={ref} className="flex min-h-[44px] justify-center" />
+      {failed && <p className="muted text-center text-xs">Google sign-in could not load (blocked or offline). Use email and password instead.</p>}
     </>
   );
 }
@@ -101,6 +131,14 @@ export default function Auth({ mode }) {
   const onRegister = wrap(async () => {
     if (f.password !== f.confirm) throw new Error('Passwords do not match');
     const { data } = await api.post('/auth/register', { name: f.name, email: f.email, password: f.password, acceptTerms: f.terms });
+    // The server answers the same way whether or not the email was new (no account enumeration), so try to sign
+    // straight in with what was just typed; if that fails (e.g. the email already had an account), show its reply.
+    try {
+      const d = await login(f.email, f.password, f.remember);
+      if (!d.twoFactorRequired) return nav(next, { replace: true }); // a 2FA account finishes on the sign-in page
+    } catch {
+      /* fall through to the server's message */
+    }
     setMsg({ tone: 'ok', text: data.message });
   });
   const onForgot = wrap(async () => {
@@ -117,7 +155,7 @@ export default function Auth({ mode }) {
     try {
       const d = await loginGoogle(credential);
       if (d.twoFactorRequired) setChallenge(d.challengeToken);
-      else nav(next);
+      else nav(next, { replace: true });
     } catch (e) {
       setMsg({ tone: 'error', text: errMsg(e) });
     }
@@ -125,7 +163,7 @@ export default function Auth({ mode }) {
   const s = strength(f.password);
   const meter = ['bg-red-500', 'bg-red-500', 'bg-amber-500', 'bg-lime-500', 'bg-save'][s];
 
-  const title = { login: challenge ? 'Two-factor authentication' : 'Welcome back', register: 'Create your account', forgot: 'Reset your password', reset: 'Choose a new password', verify: 'Email verification' }[mode];
+  const title = { login: challenge ? 'Two-factor authentication' : 'Welcome back', register: challenge ? 'Two-factor authentication' : 'Create your account', forgot: 'Reset your password', reset: 'Choose a new password', verify: 'Email verification' }[mode];
   return (
     <div className="container-page flex justify-center py-10">
       <div className="card w-full max-w-md space-y-5 p-6">
@@ -146,13 +184,13 @@ export default function Auth({ mode }) {
             <p className="muted text-center text-sm">New here? <Link to="/register" className="text-brand-700 underline">Create an account</Link> · <Link to="/" className="underline">Continue as guest</Link></p>
           </form>
         )}
-        {mode === 'login' && challenge && (
+        {(mode === 'login' || mode === 'register') && challenge && (
           <form onSubmit={onLogin} className="space-y-3">
             <Field label="6-digit code from your authenticator app" id="code"><input id="code" className="input text-center text-2xl tracking-widest" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={f.code} onChange={set('code')} required autoFocus /></Field>
             <button className="btn-primary w-full" disabled={busy}>Verify</button>
           </form>
         )}
-        {mode === 'register' && (
+        {mode === 'register' && !challenge && (
           <form onSubmit={onRegister} className="space-y-3">
             <Field label="Name" id="name"><input id="name" className="input" autoComplete="name" value={f.name} onChange={set('name')} required minLength={2} maxLength={80} /></Field>
             <Field label="Email" id="email"><input id="email" className="input" type="email" autoComplete="email" value={f.email} onChange={set('email')} required /></Field>

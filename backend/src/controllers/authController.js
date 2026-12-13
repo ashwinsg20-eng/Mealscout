@@ -282,6 +282,14 @@ export async function disable2fa(req, res) {
 
 // ---------- Google Sign-In (ID token; signature, issuer, audience, expiry verified by google-auth-library) ----------
 const googleClient = env.GOOGLE_CLIENT_ID ? new OAuth2Client(env.GOOGLE_CLIENT_ID) : null;
+const GOOGLE_ISSUERS = ['accounts.google.com', 'https://accounts.google.com'];
+// Token check behind an object so tests can substitute a verifier without network access to Google's keys.
+export const googleVerifier = {
+  async verify(idToken) {
+    const ticket = await googleClient.verifyIdToken({ idToken, audience: env.GOOGLE_CLIENT_ID });
+    return ticket.getPayload();
+  },
+};
 export function googleConfig(_req, res) {
   res.json({ enabled: Boolean(googleClient), clientId: env.GOOGLE_CLIENT_ID || null });
 }
@@ -289,22 +297,54 @@ export async function googleLogin(req, res) {
   if (!googleClient) throw new ApiError(501, 'Google sign-in is not configured on this server', 'NOT_CONFIGURED');
   let payload;
   try {
-    const ticket = await googleClient.verifyIdToken({ idToken: req.body.credential, audience: env.GOOGLE_CLIENT_ID });
-    payload = ticket.getPayload();
+    payload = await googleVerifier.verify(req.body.credential); // signature (Google keys), aud, iss, exp
   } catch {
     throw unauthorized('Google sign-in failed');
   }
-  if (!payload?.email || !payload.email_verified || !['accounts.google.com', 'https://accounts.google.com'].includes(payload.iss)) throw unauthorized('Google account email not verified');
-  let user = await User.findOne({ $or: [{ googleSub: payload.sub }, { email: payload.email.toLowerCase() }] }).select('+twoFactor.secretEnc');
+  // Defence in depth: re-check what the library already checks, plus a verified email.
+  if (!payload?.sub || payload.aud !== env.GOOGLE_CLIENT_ID || !GOOGLE_ISSUERS.includes(payload.iss)) throw unauthorized('Google sign-in failed');
+  if (!payload.email || payload.email_verified !== true) throw unauthorized('Google account email not verified');
+  const email = payload.email.toLowerCase();
+
+  // 1) An account already linked to this Google identity (even if its email has since changed).
+  let user = await User.findOne({ googleSub: payload.sub }).select('+twoFactor.secretEnc');
+  let created = false;
   if (!user) {
-    user = await User.create({ name: payload.name || payload.email.split('@')[0], email: payload.email.toLowerCase(), provider: 'google', googleSub: payload.sub, emailVerified: true });
-  } else if (!user.googleSub) {
-    user.googleSub = payload.sub;
-    user.emailVerified = true;
-    await user.save();
+    user = await User.findOne({ email }).select('+passwordHash +twoFactor.secretEnc');
+    if (!user) {
+      // 2) New person: register automatically.
+      try {
+        user = await User.create({ name: (payload.name || email.split('@')[0]).slice(0, 80), email, provider: 'google', googleSub: payload.sub, emailVerified: true });
+        created = true;
+      } catch (e) {
+        if (e?.code !== 11000) throw e;
+        throw new ApiError(409, 'Sign-in collided with another request. Please try again.', 'CONFLICT');
+      }
+    } else {
+      // 3) Existing account with the same email.
+      if (user.status !== 'active') throw unauthorized();
+      if (user.googleSub && user.googleSub !== payload.sub) {
+        await audit(req, 'auth.google_link_refused', { category: 'security', target: user._id.toString(), details: { reason: 'linked to another Google account' } });
+        throw new ApiError(409, 'This email is already linked to a different Google account. Sign in with your password instead.', 'GOOGLE_ACCOUNT_MISMATCH');
+      }
+      const set = { googleSub: payload.sub, emailVerified: true };
+      const wasVerified = Boolean(user.emailVerified);
+      let wiped = false;
+      if (!wasVerified) {
+        // Never proven to belong to this inbox: whoever registered it may have set the password or 2FA
+        // (account pre-hijacking). Google has now proven ownership, so drop those and end every old session.
+        wiped = Boolean(user.passwordHash || user.twoFactor?.enabled);
+        Object.assign(set, { passwordHash: null, 'twoFactor.enabled': false, 'twoFactor.secretEnc': null });
+        await Session.updateMany({ userId: user._id, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'unverified account claimed via Google' } });
+      }
+      await User.updateOne({ _id: user._id }, { $set: set });
+      user = await User.findById(user._id).select('+twoFactor.secretEnc');
+      await audit(req, 'auth.google_linked', { category: 'security', target: user._id.toString(), details: { previouslyVerified: wasVerified, credentialsReset: wiped } });
+    }
   }
   if (user.status !== 'active') throw unauthorized();
   if (user.twoFactor?.enabled) return res.json({ twoFactorRequired: true, challengeToken: signChallengeToken(user._id, true, env.JWT_ACCESS_SECRET) });
+  if (created) await audit(req, 'auth.register_google', { category: 'auth', target: user._id.toString() });
   await startSession(req, res, user, true);
   await audit(req, 'auth.login_google', { category: 'auth', target: user._id.toString() });
   res.json({ user: user.toSafeJSON() });
