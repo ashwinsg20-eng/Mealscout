@@ -54,12 +54,19 @@ if (e.NODE_ENV === 'production' && /change-me/.test(e.JWT_ACCESS_SECRET + e.DATA
   console.error('❌ Refusing to start in production with placeholder secrets.');
   process.exit(1);
 }
+if (e.SMTP_HOST && e.NODE_ENV === 'production' && !/^https:\/\/(?!localhost|127\.)/.test(e.APP_URL)) {
+  console.error('❌ APP_URL must be the public https address of the website: it is used in verification and password-reset links.');
+  process.exit(1);
+}
+if (e.SMTP_HOST && e.SMTP_USER && !e.SMTP_PASS) console.warn('⚠️  SMTP_USER is set but SMTP_PASS is empty: emails will fail.');
+if (!e.SMTP_HOST && e.NODE_ENV !== 'test') console.warn('⚠️  Email is not configured (SMTP_HOST is empty): new accounts are not verified and passwords cannot be reset by email.');
 if (e.NODE_ENV === 'production' && e.DATA_MODE === 'demo') {
   console.warn('⚠️  DATA_MODE=demo in production: prices and offers are simulated and labelled as such. Switch to real once verified data is imported.');
 }
 
 export const env = {
   ...e,
+  APP_URL: e.APP_URL.replace(/\/+$/, ''), // links are built as APP_URL + '/path'
   isProd: e.NODE_ENV === 'production',
   isTest: e.NODE_ENV === 'test',
   origins: e.FRONTEND_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean),

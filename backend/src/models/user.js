@@ -97,6 +97,7 @@ const authTokenSchema = new Schema(
     tokenHash: { type: String, required: true, unique: true },
     expiresAt: { type: Date, required: true },
     usedAt: { type: Date, default: null },
+    browserHash: { type: String, default: null }, // verify_email: the browser that asked for the link
   },
   { timestamps: true },
 );

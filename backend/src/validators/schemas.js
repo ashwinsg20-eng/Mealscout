@@ -105,6 +105,7 @@ export const register = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   password: z.string().min(8).max(200),
   acceptTerms: z.literal(true, { message: 'You must accept the terms' }),
+  remember: z.boolean().optional().default(true),
 });
 export const login = z.object({ email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(1).max(200), remember: z.boolean().optional().default(false) });
 export const emailOnly = z.object({ email: z.string().trim().toLowerCase().email().max(254) });

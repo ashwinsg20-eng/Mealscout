@@ -137,7 +137,7 @@ cd ~/mealscout && git pull && cd deploy/oracle && docker compose up -d --build
 
 ## Known limits on the server
 
-- **No email yet:** password reset and verification emails are not sent until an email provider is configured (`SMTP_*` in `.env`; needs your approval, and the planned nodemailer upgrade first).
+- **Email:** set `SMTP_*` and `EMAIL_FROM` in `.env` before letting real people register (a Gmail app password is free; steps in `backend/.env.example`). Without it, email addresses are not verified and forgotten passwords cannot be reset.
 - **One API instance:** rate limits and caches live in memory (see DEPLOYMENT.md §4).
 - **Idle reclaim:** Oracle may reclaim Always Free VMs that stay idle for a long time. Normal use and the daily backup job help; keep backups on the laptop as well.
 - **Prices and limits are simulated demo data,** labelled as such in the app, as locally.

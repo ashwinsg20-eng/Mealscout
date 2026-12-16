@@ -271,9 +271,15 @@ const Bm = { name: 'E2E Bob', email: `e2e-b-${stamp}@example.test`, password: 'A
 
 test('auth: register, duplicate email does not create or overwrite, login, session, profile, logout', async () => {
   await alice('GET', '/auth/csrf');
-  assert.equal((await alice('POST', '/auth/register', { ...A, acceptTerms: true })).status, 202);
-  const dup = await guest('POST', '/auth/register', { ...A, password: 'Different-Pass-123!', acceptTerms: true });
-  assert.equal(dup.status, 202, 'same generic reply (no account enumeration)');
+  if ((await guest('GET', '/auth/config')).data.emailEnabled) {
+    // Email is on: sign-up would send real messages, so create the two throwaway accounts directly, already verified.
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'e2e', 'create-test-users.mjs')], { env: { ...process.env, TEST_USERS: JSON.stringify([A, Bm]) } });
+  } else {
+    assert.equal((await alice('POST', '/auth/register', { ...A, acceptTerms: true })).status, 201);
+    const dup = await guest('POST', '/auth/register', { ...A, password: 'Different-Pass-123!', acceptTerms: true });
+    assert.equal(dup.status, 409, 'a duplicate is refused with a clear message');
+    await client()('POST', '/auth/register', { ...Bm, acceptTerms: true });
+  }
   const wrong = await client()('POST', '/auth/login', { email: A.email, password: 'Different-Pass-123!' });
   assert.equal(wrong.status, 401, 'duplicate registration did not change the password');
   const weak = await guest('POST', '/auth/register', { name: 'Weak', email: `weak-${stamp}@example.test`, password: 'password', acceptTerms: true });
@@ -287,7 +293,6 @@ test('auth: register, duplicate email does not create or overwrite, login, sessi
   const refreshed = await alice('POST', '/auth/refresh');
   assert.equal(refreshed.status, 200, 'session persists via refresh token');
   await bob('GET', '/auth/csrf');
-  await bob('POST', '/auth/register', { ...Bm, acceptTerms: true });
   assert.equal((await bob('POST', '/auth/login', { email: Bm.email, password: Bm.password })).status, 200);
 });
 

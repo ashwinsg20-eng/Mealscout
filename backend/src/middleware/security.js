@@ -51,6 +51,8 @@ const browse = (n) => (env.isProd ? n : n * 5);
 // server is down. Mounted under /api, so req.path is '/health'.
 export const globalLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: browse(600), standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => req.method === 'GET' && req.path === '/health', handler });
 export const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });
+// Every returning visitor renews the session on page load, and a whole campus can share one IP address
+export const refreshLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false, handler });
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,

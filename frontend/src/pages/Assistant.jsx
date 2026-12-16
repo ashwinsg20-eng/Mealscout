@@ -19,6 +19,24 @@ const STARTERS = [
   'Suggest a healthy dinner.',
   'Help me save money on my next food order.',
 ];
+// The chat open in this tab, so that leaving Scout and coming back continues it.
+const openChatId = {
+  get() {
+    try {
+      return sessionStorage.getItem('ms_scout_chat');
+    } catch {
+      return null;
+    }
+  },
+  set(id) {
+    try {
+      if (id) sessionStorage.setItem('ms_scout_chat', id);
+      else sessionStorage.removeItem('ms_scout_chat');
+    } catch {
+      /* ignore */
+    }
+  },
+};
 const readCookie = (name) => document.cookie.split('; ').find((c) => c.startsWith(name + '='))?.split('=')[1];
 
 /** POST /assistant/chat and parse the Server-Sent Events stream. */
@@ -68,7 +86,7 @@ async function streamChat(body, { signal, onEvent }) {
 
 export default function Assistant() {
   const { location, setPickerOpen } = useLocationCtx();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [status, setStatus] = useState(null); // null = checking
   const [convos, setConvos] = useState([]);
   const [activeId, setActiveId] = useState(null);
@@ -114,19 +132,36 @@ export default function Assistant() {
       await freshSession();
       const { data } = await api.get('/assistant/conversations');
       setConvos(data.conversations);
+      return data.conversations;
     } catch {
-      /* the list is optional */
+      return null; // the list is optional
     }
   }, [freshSession]);
 
   useEffect(() => {
     checkStatus();
   }, [checkStatus]);
+  // Coming back to Scout reopens the chat that was open in this tab, if it belongs to the person signed in now.
+  const asked = useRef(Boolean(sp.get('q')));
   useEffect(() => {
-    loadList();
+    if (authLoading) return undefined;
+    let live = true;
+    const last = asked.current ? null : openChatId.get();
     setActiveId(null);
     setMsgs([]);
-  }, [loadList, user?._id, user?.id]);
+    setLoadingChat(Boolean(last));
+    loadList().then((list) => {
+      if (!live) return;
+      setLoadingChat(false);
+      if (!last || !list) return;
+      if (list.some((c) => c.id === last)) openChat(last);
+      else openChatId.set(null);
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user?.id]);
 
   // A question passed in the link (Home's examples) is typed into the box, ready to send.
   useEffect(() => {
@@ -177,6 +212,7 @@ export default function Assistant() {
     setDrawer(false);
     if (busy || id === activeId) return;
     setActiveId(id);
+    openChatId.set(id);
     setLoadingChat(true);
     try {
       const { data } = await api.get(`/assistant/conversations/${id}`);
@@ -191,6 +227,7 @@ export default function Assistant() {
   const newChat = () => {
     if (busy) abortRef.current?.abort();
     setActiveId(null);
+    openChatId.set(null);
     setMsgs([]);
     setText('');
     setDrawer(false);
@@ -223,7 +260,7 @@ export default function Assistant() {
 
   const send = async (raw, { retry = false } = {}) => {
     const message = (raw ?? text).trim().slice(0, MAX_LEN);
-    if (!message || busy || !status?.available) return;
+    if (!message || busy || loadingChat || !status?.available) return;
     if (!retry) setText('');
     setAway(false);
     const pendingId = `p${Date.now()}`;
@@ -252,6 +289,7 @@ export default function Assistant() {
               finished = true;
               patch(() => ({ ...data.message, pending: false, ask: undefined }));
               setActiveId(data.conversationId);
+              openChatId.set(data.conversationId);
               setConvos((c) => [{ id: data.conversationId, title: data.title, updatedAt: new Date().toISOString() }, ...c.filter((x) => x.id !== data.conversationId)]);
             } else if (ev === 'error') {
               finished = true;

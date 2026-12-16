@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { ah } from '../utils/http.js';
 import { validate } from '../middleware/validate.js';
 import { optionalAuth, requireAuth, requireRole } from '../middleware/auth.js';
-import { authLimiter, loginLimiter, aiLimiter, assistantLimiter, assistantDailyLimiter, compareLimiter, videoLimiter, ocrLimiter } from '../middleware/security.js';
+import { authLimiter, refreshLimiter, loginLimiter, aiLimiter, assistantLimiter, assistantDailyLimiter, compareLimiter, videoLimiter, ocrLimiter } from '../middleware/security.js';
 import * as S from '../validators/schemas.js';
 import * as auth from '../controllers/authController.js';
 import * as food from '../controllers/foodController.js';
@@ -49,11 +49,12 @@ r.get('/ready', ah(ready));
 
 // ----- auth -----
 r.get('/auth/csrf', auth.csrf);
+r.get('/auth/config', auth.config);
 r.post('/auth/register', authLimiter, validate({ body: S.register }), ah(auth.register));
 r.post('/auth/login', loginLimiter, validate({ body: S.login }), ah(auth.login));
 r.post('/auth/2fa/login', loginLimiter, validate({ body: S.twoFactorLogin }), ah(auth.login2fa));
 r.post('/auth/logout', ah(auth.logout));
-r.post('/auth/refresh', authLimiter, ah(auth.refresh));
+r.post('/auth/refresh', refreshLimiter, ah(auth.refresh));
 r.post('/auth/verify-email', authLimiter, validate({ body: S.tokenOnly }), ah(auth.verifyEmail));
 r.post('/auth/resend-verification', authLimiter, validate({ body: S.emailOnly.partial() }), ah(auth.resendVerification));
 r.post('/auth/forgot-password', authLimiter, validate({ body: S.emailOnly }), ah(auth.forgotPassword));

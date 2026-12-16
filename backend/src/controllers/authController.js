@@ -11,7 +11,7 @@ import {
   ACCESS_TTL_SEC, REFRESH_TTL_REMEMBER_MS, REFRESH_TTL_SESSION_MS,
 } from '../security/tokens.js';
 import { issueCsrf } from '../middleware/security.js';
-import { sendMail } from '../services/mailer.js';
+import { mailer, sendMail, mailReady, oncePerMinute } from '../services/mailer.js';
 import { ApiError, badRequest, unauthorized, notFound } from '../utils/http.js';
 
 // CommonJS packages: use default import + destructuring (works reliably under Node ESM)
@@ -20,7 +20,15 @@ const { OAuth2Client } = googleAuth;
 authenticator.options = { window: 1 };
 const MAX_FAILED = 8;
 const LOCK_MS = 15 * 60 * 1000;
-const GENERIC_LOGIN = 'Invalid email or password';
+// The same words for every failure, so they never reveal whether an account exists or how it was created
+const GENERIC_LOGIN = 'Wrong email or password. If you joined with Google, choose Continue with Google, or use Forgot password to set a password.';
+const VERIFY_TTL_MS = 24 * 3600 * 1000;
+const REFRESH_GRACE_MS = 30 * 1000;
+const mailFailed = (e, what) => {
+  console.error(`Could not send the ${what} email:`, e.code || e.message);
+  return new ApiError(503, `We could not send the ${what} email just now, so nothing has reached your inbox. Please try again in a few minutes.`, 'EMAIL_NOT_SENT');
+};
+const emailOff = (msg) => new ApiError(503, msg, 'EMAIL_OFF');
 
 const cookieBase = () => ({ httpOnly: true, secure: env.isProd, sameSite: 'lax' });
 
@@ -52,10 +60,15 @@ function clearAuthCookies(res) {
   res.clearCookie('ms_rt', { ...cookieBase(), path: '/api/auth' });
 }
 
-async function createToken(userId, purpose, ttlMs) {
+/** The user as the browser sees it. `hasPassword` lets the profile offer "set" or "change" password. */
+async function publicUser(user) {
+  return { ...user.toSafeJSON(), hasPassword: Boolean(await User.exists({ _id: user._id, passwordHash: { $type: 'string' } })) };
+}
+
+async function createToken(userId, purpose, ttlMs, extra = {}) {
   const token = randomToken(32);
   await AuthToken.deleteMany({ userId, purpose, usedAt: null });
-  await AuthToken.create({ userId, purpose, tokenHash: sha256(token), expiresAt: new Date(Date.now() + ttlMs) });
+  await AuthToken.create({ userId, purpose, tokenHash: sha256(token), expiresAt: new Date(Date.now() + ttlMs), ...extra });
   return token;
 }
 
@@ -68,13 +81,29 @@ async function consumeToken(token, purpose) {
   return t;
 }
 
-async function sendVerification(user) {
-  const token = await createToken(user._id, 'verify_email', 24 * 3600 * 1000);
+// Marks the browser that asked for the link. Opening the link there signs the person in; anywhere else (another phone,
+// or a link somebody forwarded to trick them into a foreign account) it only verifies the address.
+const VERIFY_COOKIE = 'ms_vb';
+
+async function sendVerification(user, browser) {
+  const token = await createToken(user._id, 'verify_email', VERIFY_TTL_MS, { browserHash: browser ? sha256(browser) : null });
   await sendMail({
     to: user.email,
     subject: 'Verify your MealScout email',
-    text: `Hi ${user.name},\n\nVerify your email: ${env.APP_URL}/verify-email?token=${token}\n\nThis link expires in 24 hours. If you didn't sign up, ignore this email.`,
+    greeting: `Hi ${user.name},`,
+    lines: ['Confirm this email address to start using your MealScout account.'],
+    action: { label: 'Verify my email', url: `${env.APP_URL}/verify-email?token=${token}` },
+    footer: 'The link works for 24 hours. If you did not sign up for MealScout, ignore this email and the account stays locked.',
   });
+}
+
+async function askedForLink(req, userId) {
+  const browser = req.cookies?.[VERIFY_COOKIE];
+  return Boolean(browser && (await AuthToken.exists({ userId, purpose: 'verify_email', usedAt: null, browserHash: sha256(browser) })));
+}
+
+function setVerifyCookie(res, browser) {
+  res.cookie(VERIFY_COOKIE, browser, { ...cookieBase(), path: '/api/auth', maxAge: VERIFY_TTL_MS });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -83,21 +112,67 @@ export function csrf(req, res) {
   res.json({ csrfToken: token });
 }
 
+/** What the sign-in pages may offer on this server. */
+export function config(_req, res) {
+  res.json({ emailEnabled: mailer.enabled });
+}
+
 export async function register(req, res) {
-  const { name, email, password } = req.body;
+  const { name, email, password, remember } = req.body;
   const problems = passwordProblems(password, { email, name });
   if (problems.length) throw badRequest('Password is too weak', problems.map((p) => ({ path: 'body.password', message: p })));
-  const generic = { message: 'If this email can be registered, a verification link has been sent. You can sign in now.' };
-  const existing = await User.findOne({ email });
-  if (existing) {
-    await dummyVerify(password); // similar timing
-    await sendMail({ to: email, subject: 'MealScout sign-up attempt', text: 'Someone tried to register with your email. If it was you, sign in or reset your password.' });
-    return res.status(202).json(generic);
+  if (mailer.enabled && /(^|[@.])(test|invalid|example|localhost|example\.(com|org|net))$/i.test(email)) throw badRequest('This email address cannot receive messages. Use a real one.');
+  const passwordHash = await hashPassword(password); // always done, so every answer takes about the same time
+  let user = await User.findOne({ email });
+  let created = false;
+  if (!user) {
+    try {
+      user = await User.create({ name, email, passwordHash, provider: 'local' });
+      created = true;
+      await audit(req, 'auth.register', { category: 'auth', target: user._id.toString() });
+    } catch (e) {
+      if (e?.code !== 11000) throw e; // the same form was sent twice at once
+      user = await User.findOne({ email });
+    }
   }
-  const user = await User.create({ name, email, passwordHash: await hashPassword(password), provider: 'local' });
-  await sendVerification(user);
-  await audit(req, 'auth.register', { category: 'auth', target: user._id.toString() });
-  res.status(202).json(generic);
+
+  // No email service: addresses cannot be verified, so the account works straight away and no email is mentioned.
+  if (!mailer.enabled) {
+    if (!created) throw new ApiError(409, 'An account with this email already exists. Sign in instead. If you made it with Google, choose Continue with Google.', 'EMAIL_TAKEN');
+    await startSession(req, res, user, remember);
+    return res.status(201).json({ status: 'signed_in', user: await publicUser(user) });
+  }
+
+  // Email service on: the answer is the same for new and existing addresses (no account enumeration) and always true,
+  // because either way a message goes to that inbox.
+  const neverUsed = !user.emailVerified && !user.lastLoginAt;
+  const again = !created && neverUsed;
+  if (again) user.name = name;
+  const browser = randomToken(24);
+  try {
+    const sent = await oncePerMinute(`${user.emailVerified ? 'owner' : 'signup'}:${email}`, () =>
+      user.emailVerified
+        ? sendMail({
+            to: email,
+            subject: 'You already have a MealScout account',
+            greeting: `Hi ${user.name},`,
+            lines: ['Somebody, probably you, tried to sign up with this address. It already has an account, so nothing was changed.', `Forgot the password, or joined with Google and never set one? Choose a password here: ${env.APP_URL}/forgot-password`],
+            action: { label: 'Sign in', url: `${env.APP_URL}/login` },
+            footer: 'If this was not you, you can ignore this email.',
+          })
+        : sendVerification(user, browser),
+    );
+    if (sent) setVerifyCookie(res, browser);
+    // Nobody has proven this address or used the account, so a repeated sign-up may replace its name and password. But
+    // only together with a new link (which cancels the old one), or from the browser that asked for the current link:
+    // otherwise a stranger could slip their own password in just before the owner opens the link.
+    if (again && (sent || (await askedForLink(req, user._id)))) {
+      await User.updateOne({ _id: user._id, emailVerified: false }, { $set: { name, passwordHash, failedLogins: 0, lockedUntil: null } });
+    }
+  } catch (e) {
+    throw mailFailed(e, 'verification');
+  }
+  res.status(202).json({ status: 'verify_email', message: `We sent an email to ${email}. Open the link in it to finish, then you can sign in.` });
 }
 
 export async function login(req, res) {
@@ -116,12 +191,14 @@ export async function login(req, res) {
     throw unauthorized(GENERIC_LOGIN);
   }
   if (user.status !== 'active') throw unauthorized(GENERIC_LOGIN);
+  // The password was right, so this tells nothing to a stranger
+  if (mailer.enabled && !user.emailVerified) throw new ApiError(403, 'Your email is not verified yet. Open the link we sent you, or ask for a new one.', 'EMAIL_NOT_VERIFIED');
   if (user.twoFactor?.enabled) {
     return res.json({ twoFactorRequired: true, challengeToken: signChallengeToken(user._id, remember, env.JWT_ACCESS_SECRET) });
   }
   await startSession(req, res, user, remember);
   await audit(req, 'auth.login', { category: 'auth', target: user._id.toString() });
-  res.json({ user: user.toSafeJSON() });
+  res.json({ user: await publicUser(user) });
 }
 
 export async function login2fa(req, res) {
@@ -140,7 +217,7 @@ export async function login2fa(req, res) {
   }
   await startSession(req, res, user, payload.remember);
   await audit(req, 'auth.login', { category: 'auth', target: user._id.toString(), details: { twoFactor: true } });
-  res.json({ user: user.toSafeJSON() });
+  res.json({ user: await publicUser(user) });
 }
 
 /** Refresh-token rotation with reuse detection. */
@@ -148,32 +225,35 @@ export async function refresh(req, res) {
   const token = req.cookies?.ms_rt;
   if (!token) throw unauthorized('No session');
   const h = sha256(token);
-  const session = await Session.findOne({ tokenHash: h });
+  const expired = () => {
+    clearAuthCookies(res);
+    return unauthorized('Session expired');
+  };
+  let session = await Session.findOne({ tokenHash: h });
   if (!session) {
     const reused = await Session.findOne({ previousHashes: h });
-    if (reused) {
+    if (!reused) throw expired();
+    // Two tabs, or a page reloaded while its answer was on the way, can send the token that was replaced a moment ago.
+    // Anything older than that is a stolen token: end the whole session.
+    const justReplaced = reused.previousHashes.slice(-5).includes(h) && Date.now() - reused.lastUsedAt.getTime() < REFRESH_GRACE_MS;
+    if (!justReplaced) {
       await Session.updateMany({ familyId: reused.familyId, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'refresh token reuse detected' } });
       await audit(req, 'auth.refresh_reuse_detected', { category: 'security', target: reused.userId.toString() });
+      throw expired();
     }
-    clearAuthCookies(res);
-    throw unauthorized('Session expired');
+    session = reused;
   }
-  if (session.revokedAt || session.expiresAt < new Date()) {
-    clearAuthCookies(res);
-    throw unauthorized('Session expired');
-  }
+  if (session.revokedAt || session.expiresAt < new Date()) throw expired();
   const user = await User.findById(session.userId);
-  if (!user || user.status !== 'active') {
-    clearAuthCookies(res);
-    throw unauthorized('Session expired');
-  }
+  if (!user || user.status !== 'active') throw expired();
   const next = randomToken();
-  session.previousHashes = [...session.previousHashes.slice(-20), h];
+  const usual = session.tokenHash === h;
+  session.previousHashes = [...session.previousHashes.slice(-20), session.tokenHash];
   session.tokenHash = sha256(next);
-  session.lastUsedAt = new Date();
+  if (usual) session.lastUsedAt = new Date(); // the grace period counts from the normal renewal and cannot be extended
   await session.save();
   setAuthCookies(res, user, next, session.remember ? session.expiresAt.getTime() - Date.now() : undefined);
-  res.json({ user: user.toSafeJSON() });
+  res.json({ user: await publicUser(user) });
 }
 
 export async function logout(req, res) {
@@ -184,7 +264,7 @@ export async function logout(req, res) {
 }
 
 export async function profile(req, res) {
-  res.json({ user: req.user.toSafeJSON() });
+  res.json({ user: await publicUser(req.user) });
 }
 
 export async function sessions(req, res) {
@@ -200,26 +280,64 @@ export async function revokeSession(req, res) {
 }
 
 export async function verifyEmail(req, res) {
+  const found = await AuthToken.findOne({ tokenHash: sha256(req.body.token), purpose: 'verify_email' });
+  const owner = found && (await User.findById(found.userId));
+  if (!owner) throw new ApiError(400, 'This verification link is not valid. It may be old, or a newer one was sent. Ask for a new link below.', 'LINK_INVALID');
+  if (found.usedAt && owner.emailVerified) return res.json({ status: 'already_verified', message: 'This email is already verified. You can sign in.' });
+  if (found.expiresAt <= new Date()) throw new ApiError(400, 'This verification link has expired. Ask for a new one below.', 'LINK_EXPIRED');
   const t = await consumeToken(req.body.token, 'verify_email');
-  if (!t) throw badRequest('This verification link is invalid or has expired');
-  await User.updateOne({ _id: t.userId }, { $set: { emailVerified: true } });
-  res.json({ message: 'Email verified' });
+  if (!t) throw new ApiError(400, 'This verification link was already used. Ask for a new one below.', 'LINK_INVALID');
+  const firstTime = !owner.emailVerified;
+  await User.updateOne({ _id: owner._id }, { $set: { emailVerified: true } });
+  await audit(req, 'auth.email_verified', { category: 'auth', target: owner._id.toString() });
+  owner.emailVerified = true;
+  const browser = req.cookies?.[VERIFY_COOKIE];
+  res.clearCookie(VERIFY_COOKIE, { ...cookieBase(), path: '/api/auth' });
+  if (firstTime && browser && t.browserHash === sha256(browser) && owner.status === 'active' && !owner.twoFactor?.enabled) {
+    await startSession(req, res, owner, true);
+    return res.json({ status: 'signed_in', message: 'Email verified. You are signed in.', user: await publicUser(owner) });
+  }
+  res.json({ status: 'verified', message: 'Email verified. You can sign in now.' });
 }
 
 export async function resendVerification(req, res) {
+  if (!mailer.enabled) throw emailOff('This website cannot send emails yet, so addresses are not verified. You can sign in without it.');
+  if (!(await mailReady())) throw mailFailed(new Error('mail server not reachable'), 'verification');
   const user = req.user || (req.body?.email ? await User.findOne({ email: req.body.email }) : null);
-  if (user && !user.emailVerified) await sendVerification(user);
-  res.status(202).json({ message: 'If the account exists and is unverified, a new link has been sent.' });
+  if (user && !user.emailVerified && user.status === 'active') {
+    const browser = randomToken(24);
+    try {
+      if (await oncePerMinute(`signup:${user.email}`, () => sendVerification(user, browser))) setVerifyCookie(res, browser);
+    } catch (e) {
+      throw mailFailed(e, 'verification');
+    }
+  }
+  res.status(202).json({ message: 'If this address is waiting to be verified, a link is on its way. It can take a minute, and may land in spam.' });
 }
 
 export async function forgotPassword(req, res) {
+  if (!mailer.enabled) throw emailOff('This website cannot send emails yet, so passwords cannot be reset here. If your email is a Google account, choose Continue with Google, then set a password in your profile.');
+  if (!(await mailReady())) throw mailFailed(new Error('mail server not reachable'), 'reset');
   const user = await User.findOne({ email: req.body.email });
   if (user && user.status === 'active') {
-    const token = await createToken(user._id, 'reset_password', 30 * 60 * 1000);
-    await sendMail({ to: user.email, subject: 'Reset your MealScout password', text: `Reset your password (valid for 30 minutes, single use):\n${env.APP_URL}/reset-password?token=${token}\n\nIf you didn't request this, ignore this email.` });
+    try {
+      await oncePerMinute(`reset:${user.email}`, async () => {
+        const token = await createToken(user._id, 'reset_password', 30 * 60 * 1000);
+        await sendMail({
+          to: user.email,
+          subject: 'Reset your MealScout password',
+          greeting: `Hi ${user.name},`,
+          lines: ['Use this link to choose a new password.'],
+          action: { label: 'Choose a new password', url: `${env.APP_URL}/reset-password?token=${token}` },
+          footer: 'The link works once, for 30 minutes. If you did not ask for it, ignore this email and your password stays the same.',
+        });
+      });
+    } catch (e) {
+      throw mailFailed(e, 'reset');
+    }
     await audit(req, 'auth.reset_requested', { category: 'security', target: user._id.toString() });
   }
-  res.status(202).json({ message: 'If an account exists for that email, a reset link has been sent.' });
+  res.status(202).json({ message: 'If an account exists for that email, a reset link is on its way. It can take a minute, and may land in spam.' });
 }
 
 export async function resetPassword(req, res) {
@@ -235,7 +353,7 @@ export async function resetPassword(req, res) {
   await Session.updateMany({ userId: user._id, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'password reset' } });
   await audit(req, 'auth.password_reset', { category: 'security', target: user._id.toString() });
   clearAuthCookies(res);
-  res.json({ message: 'Password updated. Please sign in again.' });
+  res.json({ message: 'Password updated. Sign in with your new password.' });
 }
 
 export async function changePassword(req, res) {
@@ -309,6 +427,7 @@ export async function googleLogin(req, res) {
   // 1) An account already linked to this Google identity (even if its email has since changed).
   let user = await User.findOne({ googleSub: payload.sub }).select('+twoFactor.secretEnc');
   let created = false;
+  let passwordCleared = false;
   if (!user) {
     user = await User.findOne({ email }).select('+passwordHash +twoFactor.secretEnc');
     if (!user) {
@@ -334,6 +453,7 @@ export async function googleLogin(req, res) {
         // Never proven to belong to this inbox: whoever registered it may have set the password or 2FA
         // (account pre-hijacking). Google has now proven ownership, so drop those and end every old session.
         wiped = Boolean(user.passwordHash || user.twoFactor?.enabled);
+        passwordCleared = Boolean(user.passwordHash);
         Object.assign(set, { passwordHash: null, 'twoFactor.enabled': false, 'twoFactor.secretEnc': null });
         await Session.updateMany({ userId: user._id, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'unverified account claimed via Google' } });
       }
@@ -347,5 +467,5 @@ export async function googleLogin(req, res) {
   if (created) await audit(req, 'auth.register_google', { category: 'auth', target: user._id.toString() });
   await startSession(req, res, user, true);
   await audit(req, 'auth.login_google', { category: 'auth', target: user._id.toString() });
-  res.json({ user: user.toSafeJSON() });
+  res.json({ user: await publicUser(user), passwordCleared });
 }

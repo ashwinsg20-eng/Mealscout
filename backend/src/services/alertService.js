@@ -2,7 +2,7 @@
 import { Alert, Notification } from '../models/activity.js';
 import { MenuListing, PriceObservation } from '../models/catalog.js';
 import { User } from '../models/user.js';
-import { sendMail } from './mailer.js';
+import { mailer, sendMail } from './mailer.js';
 import { formatINR } from '../algorithms/money.js';
 import { env } from '../config/env.js';
 
@@ -29,7 +29,10 @@ export async function evaluateAlerts({ since = lastRunAt } = {}) {
       await Notification.updateOne({ dedupeKey }, { $setOnInsert: { userId: a.userId, type: 'price_alert', title, body, link: `/history/${obs._id}`, dedupeKey } }, { upsert: true });
       if (a.channel === 'email') {
         const u = await User.findById(a.userId).lean();
-        if (u?.emailVerified && u.preferences?.notifications?.email !== false) await sendMail({ to: u.email, subject: `MealScout: ${title}`, text: `${body}\n\nOpen: ${env.APP_URL}/dashboard` });
+        if (mailer.enabled && u?.emailVerified && u.preferences?.notifications?.email !== false) {
+          // the in-app notification above is already saved, so a mail problem must not stop the other alerts
+          await sendMail({ to: u.email, subject: `MealScout: ${title}`, lines: [body], action: { label: 'Open MealScout', url: `${env.APP_URL}/dashboard` } }).catch((e) => console.error('Alert email not sent:', e.code || e.message));
+        }
       }
       a.lastNotifiedPricePaise = obs.price;
       a.lastTriggeredAt = new Date();

@@ -21,6 +21,10 @@ export default function Dashboard() {
   }, [loc.hash]);
   // phones: the tab row scrolls sideways, so bring the chosen tab into view
   const row = useRef(null);
+  const [emailOn, setEmailOn] = useState(false); // asking for verification makes sense only if this server can send email
+  useEffect(() => {
+    if (!user.emailVerified) api.get('/auth/config').then((r) => setEmailOn(r.data.emailEnabled)).catch(() => {});
+  }, [user.emailVerified]);
   useEffect(() => {
     const el = row.current?.querySelector('[aria-selected="true"]');
     if (el) row.current.scrollLeft = el.offsetLeft - (row.current.clientWidth - el.offsetWidth) / 2;
@@ -29,7 +33,7 @@ export default function Dashboard() {
     <div className="container-wide space-y-8 pb-20 pt-6 sm:pt-10">
       <div>
         <h1 className="text-[2.9rem] leading-none text-ms-ink sm:text-7xl">Hello, {user.name.split(' ')[0]}</h1>
-        {!user.emailVerified && <div className="mt-2"><Notice tone="warn">Your email isn’t verified yet. <ResendLink /></Notice></div>}
+        {!user.emailVerified && emailOn && <div className="mt-2"><Notice tone="warn">Your email isn’t verified yet. <ResendLink /></Notice></div>}
       </div>
       <div ref={row} className="relative -mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Dashboard">
         {TABS.map((t) => (
@@ -49,8 +53,8 @@ export default function Dashboard() {
 }
 
 function ResendLink() {
-  const [sent, setSent] = useState(false);
-  return sent ? <span>Link sent, check your inbox.</span> : <button className="underline" onClick={() => api.post('/auth/resend-verification', {}).then(() => setSent(true))}>Resend verification email</button>;
+  const [note, setNote] = useState(null);
+  return note ? <span>{note}</span> : <button className="underline" onClick={() => api.post('/auth/resend-verification', {}).then((r) => setNote(r.data.message)).catch((e) => setNote(errMsg(e)))}>Send the verification email</button>;
 }
 
 function Overview() {

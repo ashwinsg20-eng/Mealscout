@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, X, Heart, ArrowRight } from 'lucide-react';
+import { COOK_FILTERS_KEY } from '../../utils/sections.js';
 import { api, errMsg } from '../../services/api.js';
 import { useDebounced } from '../../hooks/useApi.js';
 import { useSavedRecipes } from '../../hooks/useSavedRecipes.js';
@@ -30,7 +31,7 @@ const CHIPS = [
 const LANGS = [['any', 'Any'], ['en', 'English'], ['hi', 'Hindi'], ['mr', 'Marathi']];
 const PAGE = 12;
 const AUTO_PAGES = 2;
-const SS = 'ms_cook_filters_v1';
+const SS = COOK_FILTERS_KEY;
 const loadFilters = () => {
   try {
     return { q: '', diet: null, tag: null, category: null, lang: 'any', ...JSON.parse(sessionStorage.getItem(SS) || '{}') };

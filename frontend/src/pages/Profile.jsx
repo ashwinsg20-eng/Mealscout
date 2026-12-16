@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Monitor, Download, Trash2 } from 'lucide-react';
 import { api, errMsg } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -110,6 +110,7 @@ function device(ua = '') {
 
 function Security() {
   const { user, reload } = useAuth();
+  const cleared = useLocation().state?.passwordCleared;
   const sessions = useApi(() => api.get('/auth/sessions').then((r) => r.data.sessions), []);
   const [setup, setSetup] = useState(null);
   const [code, setCode] = useState('');
@@ -126,6 +127,7 @@ function Security() {
   return (
     <Block id="security" title="Security">
       <div className="space-y-9 rounded-[32px] bg-ms-paper p-5 text-[15px] text-ms-ink sm:p-8">
+        {cleared && !user.hasPassword && <Notice tone="warn">Your Google account is now connected. The password you chose earlier was removed, because that sign-up was never confirmed by email. Set a new one below if you also want to sign in with your email.</Notice>}
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
         <div>
           <h3 className="text-lg font-semibold">Two-factor authentication is {user.twoFactorEnabled ? 'on' : 'off'}</h3>
@@ -149,14 +151,13 @@ function Security() {
             </div>
           )}
         </div>
-        {user.provider !== 'google' && (
-          <form className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]" onSubmit={(e) => (e.preventDefault(), run(() => api.post('/auth/change-password', pw), 'Password changed; other sessions signed out.'))}>
-            <h3 className="text-lg font-semibold sm:col-span-3">Change password</h3>
-            <input className="input" type="password" autoComplete="current-password" placeholder="Current password" value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} aria-label="Current password" />
+          <form className={`grid gap-3 ${user.hasPassword ? 'sm:grid-cols-[1fr_1fr_auto]' : 'sm:grid-cols-[1fr_auto]'}`} onSubmit={(e) => (e.preventDefault(), run(async () => (await api.post('/auth/change-password', pw), setPw({ currentPassword: '', newPassword: '' }), reload(), sessions.reload()), user.hasPassword ? 'Password changed. Other devices were signed out.' : 'Password set. You can now sign in with your email too.'))}>
+            <h3 className="text-lg font-semibold sm:col-span-full">{user.hasPassword ? 'Change password' : 'Set a password'}</h3>
+            {!user.hasPassword && <p className="-mt-2 max-w-lg text-ms-slate sm:col-span-full">You sign in with Google. With a password you can also sign in with your email. 8 or more characters, with letters and numbers.</p>}
+            {user.hasPassword && <input className="input" type="password" autoComplete="current-password" placeholder="Current password" value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} aria-label="Current password" />}
             <input className="input" type="password" autoComplete="new-password" placeholder="New password" value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} aria-label="New password" />
-            <button className="btn-outline">Update password</button>
+            <button className="btn-outline">{user.hasPassword ? 'Update password' : 'Set password'}</button>
           </form>
-        )}
         <div>
           <h3 className="mb-2 text-lg font-semibold">Where you’re signed in</h3>
           {sessions.loading ? <Spinner /> : (
@@ -208,7 +209,7 @@ function Privacy() {
           <h3 className="text-lg font-semibold text-red-700 dark:text-red-300">Delete account</h3>
           <p className="mt-1 max-w-xl text-ms-slate">Permanently deletes your account, saved locations, favourites, alerts, history and Meal Lens data.</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {user.provider !== 'google' && <input className="input w-48" type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} aria-label="Password to confirm deletion" />}
+            {user.hasPassword && <input className="input w-48" type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} aria-label="Password to confirm deletion" />}
             <input className="input w-48" placeholder='Type "DELETE"' value={confirm} onChange={(e) => setConfirm(e.target.value)} aria-label="Type DELETE to confirm" />
             <button className="btn-danger" disabled={confirm !== 'DELETE'} onClick={del}><Trash2 className="h-4 w-4" /> Delete permanently</button>
           </div>

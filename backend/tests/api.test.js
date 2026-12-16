@@ -16,6 +16,7 @@ class Client {
     const headers = { 'content-type': 'application/json' };
     const cookie = Object.entries(this.cookies).map(([k, v]) => `${k}=${v}`).join('; ');
     if (cookie) headers.cookie = cookie;
+    if (Client.ip) headers['x-forwarded-for'] = Client.ip; // rate limits are per address
     if (csrf && this.cookies.ms_csrf) headers['x-csrf-token'] = this.cookies.ms_csrf;
     const res = await fetch(base + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
     for (const sc of res.headers.getSetCookie?.() || []) {
@@ -158,16 +159,24 @@ test('URL resolver: allowlisted domains only, never fetches (SSRF-safe)', { skip
   assert.equal(ok.data.platformId, 'swiggy');
 });
 
-test('auth: register (generic), login, CSRF required, profile, refresh rotation + reuse detection, logout', { skip }, async () => {
+test('auth: register without an email service, login, CSRF required, profile, refresh rotation + reuse detection, logout', { skip }, async () => {
   const c = new Client();
   await c.get('/auth/csrf');
   const weak = await c.post('/auth/register', { name: 'Asha', email: 'asha@example.com', password: 'password123', acceptTerms: true });
   assert.equal(weak.status, 400);
   const reg = await c.post('/auth/register', { name: 'Asha', email: 'asha@example.com', password: 'Tandoori-Night-42', acceptTerms: true });
-  assert.equal(reg.status, 202);
-  const dup = await c.post('/auth/register', { name: 'Asha', email: 'asha@example.com', password: 'Tandoori-Night-42', acceptTerms: true });
-  assert.equal(dup.status, 202);
-  assert.equal(dup.data.message, reg.data.message); // no enumeration
+  assert.equal(reg.status, 201);
+  assert.equal(reg.data.status, 'signed_in'); // no email service: the account works at once
+  assert.ok(!/email|link/i.test(reg.data.message || ''), 'never claims that an email was sent');
+  assert.equal((await c.get('/auth/profile')).data.user.emailVerified, false);
+  const dup = await new Client().post('/auth/register', { name: 'Asha', email: 'asha@example.com', password: 'Other-Night-4242', acceptTerms: true });
+  assert.equal(dup.status, 409);
+  assert.equal(dup.data.error.code, 'EMAIL_TAKEN');
+  for (const [p, body] of [['forgot-password', { email: 'asha@example.com' }], ['resend-verification', { email: 'asha@example.com' }]]) {
+    const r = await new Client().post(`/auth/${p}`, body);
+    assert.equal(r.status, 503, `${p} says that no email can be sent`);
+    assert.equal(r.data.error.code, 'EMAIL_OFF');
+  }
   const bad = await c.post('/auth/login', { email: 'asha@example.com', password: 'wrong-pass-1' });
   assert.equal(bad.status, 401);
   const nouser = await c.post('/auth/login', { email: 'nobody@example.com', password: 'wrong-pass-1' });
@@ -187,10 +196,122 @@ test('auth: register (generic), login, CSRF required, profile, refresh rotation 
   const oldRt = c.cookies.ms_rt;
   assert.equal((await c.post('/auth/refresh')).status, 200);
   assert.notEqual(c.cookies.ms_rt, oldRt);
+  // a second tab that sent the token replaced a moment ago is renewed, not signed out
+  const { Session } = await import('../src/models/user.js');
+  const tab2 = new Client();
+  tab2.cookies = { ms_rt: oldRt, ms_csrf: c.cookies.ms_csrf };
+  assert.equal((await tab2.post('/auth/refresh')).status, 200);
+  assert.equal((await c.post('/auth/refresh')).status, 200);
+  // the same token later is a stolen one
+  await Session.updateMany({}, { $set: { lastUsedAt: new Date(Date.now() - 60_000) } });
   const attacker = new Client();
   attacker.cookies = { ms_rt: oldRt, ms_csrf: c.cookies.ms_csrf };
   assert.equal((await attacker.post('/auth/refresh')).status, 401); // reuse detected -> family revoked
   assert.equal((await c.post('/auth/refresh')).status, 401); // legit session also revoked
+});
+
+test('auth with an email service: verification, resend, expiry, duplicates, reset, honest failures', { skip }, async () => {
+  const { mailer, resetMailCooldown } = await import('../src/services/mailer.js');
+  const { User, AuthToken } = await import('../src/models/user.js');
+  const inbox = [];
+  let down = false;
+  const fail = () => Promise.reject(Object.assign(new Error('down'), { code: 'ECONNECTION' }));
+  mailer.transport = { sendMail: async (m) => (down ? fail() : (inbox.push(m), { accepted: [m.to], rejected: [] })), verify: () => (down ? fail() : Promise.resolve(true)) };
+  Client.ip = '203.0.113.7';
+  const token = (m) => m.text.match(/token=([\w-]+)/)[1];
+  const reg = (cl, o = {}) => cl.post('/auth/register', { name: 'Ria', email: 'ria@inbox.in', password: 'Mango-Lassi-31', acceptTerms: true, ...o });
+  try {
+    // undeliverable address
+    assert.equal((await reg(new Client(), { email: 'x@example.test' })).status, 400);
+    // sending fails: say so, and let the person try again
+    down = true;
+    const failed = await reg(new Client());
+    assert.equal(failed.status, 503);
+    assert.equal(failed.data.error.code, 'EMAIL_NOT_SENT');
+    down = false;
+    // sign up: not signed in, a real message went out, no password stored in clear
+    const c = new Client();
+    const r = await reg(c);
+    assert.equal(r.status, 202);
+    assert.equal(r.data.status, 'verify_email');
+    assert.equal(inbox.length, 1);
+    assert.equal(inbox[0].to, 'ria@inbox.in');
+    assert.ok(inbox[0].html.includes(token(inbox[0])));
+    assert.equal((await c.get('/auth/profile')).status, 401);
+    const db = await User.findOne({ email: 'ria@inbox.in' }).select('+passwordHash');
+    assert.match(db.passwordHash, /^\$2[aby]\$12\$/);
+    // unverified: right password is told what to do, wrong password learns nothing
+    const unv = await c.post('/auth/login', { email: 'ria@inbox.in', password: 'Mango-Lassi-31' });
+    assert.equal(unv.status, 403);
+    assert.equal(unv.data.error.code, 'EMAIL_NOT_VERIFIED');
+    assert.equal((await c.post('/auth/login', { email: 'ria@inbox.in', password: 'Wrong-Pass-11' })).status, 401);
+    // resend: at most one a minute, and the newest link replaces the old one
+    const first = token(inbox[0]);
+    await c.post('/auth/resend-verification', { email: 'ria@inbox.in' });
+    assert.equal(inbox.length, 1);
+    resetMailCooldown();
+    assert.equal((await c.post('/auth/resend-verification', { email: 'ria@inbox.in' })).status, 202);
+    assert.equal(inbox.length, 2);
+    assert.equal((await c.post('/auth/verify-email', { token: first })).data.error.code, 'LINK_INVALID');
+    // expired link
+    const second = token(inbox[1]);
+    await AuthToken.updateOne({ purpose: 'verify_email', userId: db._id }, { $set: { expiresAt: new Date(Date.now() - 1000) } });
+    assert.equal((await c.post('/auth/verify-email', { token: second })).data.error.code, 'LINK_EXPIRED');
+    assert.equal((await User.findById(db._id)).emailVerified, false);
+    // same browser: verified and signed in; opening the link twice is not an error
+    resetMailCooldown();
+    await c.post('/auth/resend-verification', { email: 'ria@inbox.in' });
+    const third = token(inbox[2]);
+    const ok = await c.post('/auth/verify-email', { token: third });
+    assert.equal(ok.data.status, 'signed_in');
+    assert.equal((await c.get('/auth/profile')).data.user.emailVerified, true);
+    assert.equal((await new Client().post('/auth/verify-email', { token: third })).data.status, 'already_verified');
+    // sign out and in again
+    assert.equal((await c.post('/auth/logout')).status, 200);
+    assert.equal((await c.get('/auth/profile')).status, 401);
+    assert.equal((await c.post('/auth/login', { email: 'ria@inbox.in', password: 'Mango-Lassi-31' })).status, 200);
+    // another browser: the link verifies but does not sign in
+    await reg(new Client(), { email: 'dev@inbox.in' });
+    const other = new Client();
+    assert.equal((await other.post('/auth/verify-email', { token: token(inbox.at(-1)) })).data.status, 'verified');
+    assert.equal((await other.get('/auth/profile')).status, 401);
+    // a stranger who signs up with the same unverified address cannot put their password behind the owner's link;
+    // the browser that asked for the link may still correct its own password
+    const owner = new Client();
+    const own = { email: 'mia@inbox.in' };
+    await reg(owner, own);
+    const sentBefore = inbox.length;
+    assert.equal((await reg(new Client(), { ...own, password: 'Stranger-Pass-77' })).status, 202);
+    assert.equal(inbox.length, sentBefore);
+    await reg(owner, { ...own, password: 'Corrected-Pass-88' });
+    await new Client().post('/auth/verify-email', { token: token(inbox.at(-1)) });
+    Client.ip = '203.0.113.8';
+    const canSignIn = async (password) => (await new Client().post('/auth/login', { ...own, password })).status;
+    assert.equal(await canSignIn('Stranger-Pass-77'), 401);
+    assert.equal(await canSignIn('Corrected-Pass-88'), 200);
+    // duplicate: same answer as a new address, nothing changes, the owner gets an explanation
+    resetMailCooldown();
+    const dup = await reg(new Client(), { password: 'Hijack-Pass-77' });
+    assert.equal(dup.status, r.status);
+    assert.equal(dup.data.message, r.data.message);
+    assert.match(inbox.at(-1).subject, /already have/);
+    assert.equal((await new Client().post('/auth/login', { email: 'ria@inbox.in', password: 'Hijack-Pass-77' })).status, 401);
+    // reset: unknown and known addresses get the same answer; the link works once and ends old sessions
+    const n = inbox.length;
+    const unknown = await new Client().post('/auth/forgot-password', { email: 'nobody@inbox.in' });
+    assert.equal(inbox.length, n);
+    const known = await new Client().post('/auth/forgot-password', { email: 'ria@inbox.in' });
+    assert.deepEqual([known.status, known.data.message], [unknown.status, unknown.data.message]);
+    const rt = token(inbox.at(-1));
+    assert.equal((await new Client().post('/auth/reset-password', { token: rt, password: 'New-Kulfi-2027' })).status, 200);
+    assert.equal((await new Client().post('/auth/reset-password', { token: rt, password: 'Again-Kulfi-2027' })).status, 400);
+    assert.equal((await c.post('/auth/refresh')).status, 401);
+    assert.equal((await new Client().post('/auth/login', { email: 'ria@inbox.in', password: 'Mango-Lassi-31' })).status, 401);
+    assert.equal((await new Client().post('/auth/login', { email: 'ria@inbox.in', password: 'New-Kulfi-2027' })).status, 200);
+  } finally {
+    Client.ip = null;
+    mailer.transport = null;
+  }
 });
 
 test('authorization: guests blocked, cross-user access blocked, admin RBAC, NoSQL injection', { skip }, async () => {
@@ -454,6 +575,8 @@ test('Google sign-in: verified tokens only, auto-register, linking, pre-hijack r
     const claimed = await google(victim, tok({ sub: 'g-3', email: 'victim@gmail.com' }));
     assert.equal(claimed.status, 200);
     assert.equal(claimed.data.user.emailVerified, true);
+    assert.equal(claimed.data.passwordCleared, true); // the page tells the person
+    assert.equal(claimed.data.user.hasPassword, false);
     const s3 = new Client();
     await s3.get('/auth/csrf');
     assert.equal((await s3.post('/auth/login', { email: 'victim@gmail.com', password: 'Squat-Pass-999' })).status, 401);

@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { MapPin, ShoppingBasket, Bell, Moon, Sun, House, Compass, ChefHat, Sparkles, Heart, User, UserRound, ChevronDown, LayoutDashboard, PieChart, Shield, LogOut, Menu, X, ScanLine, Users, Puzzle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLocationCtx } from '../context/LocationContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { useDialog, useScrollReveal } from '../hooks/useMotion.js';
+import { prefersReducedMotion, useDialog, useScrollReveal } from '../hooks/useMotion.js';
+import { useScrollMemory } from '../hooks/useScrollMemory.js';
+import { COOK, DISCOVER, HOME, SCOUT, clearCookFilters, isSection, sectionMove } from '../utils/sections.js';
 import { api, isServerDown } from '../services/api.js';
 import LocationPicker from '../components/LocationPicker.jsx';
 import { AnimatedLogoMark } from '../components/home/HeroVisuals.jsx';
 
-export function Logo({ className = '', animated = false, light = false }) {
+export function Logo({ className = '', animated = false, light = false, onClick }) {
   return (
-    <Link to="/" className={`flex min-h-[44px] shrink-0 items-center gap-2 ${className}`} aria-label="MealScout home">
+    <Link to={HOME} onClick={onClick} className={`flex min-h-[44px] shrink-0 items-center gap-2 ${className}`} aria-label="MealScout home">
       {animated ? <AnimatedLogoMark className="ms-logo-once h-8 w-8" /> : <img src="/icons/icon.svg" alt="" width="32" height="32" className="h-8 w-8" />}
       <span className={`font-display text-[22px] leading-none tracking-tight ${light ? 'text-ivory' : 'text-ms-ink'}`}>MealScout</span>
     </Link>
@@ -19,10 +21,10 @@ export function Logo({ className = '', animated = false, light = false }) {
 }
 
 const NAV = [
-  ['/', 'Home', House, (p) => p === '/'],
-  ['/deals?tab=discover', 'Discover', Compass, (p, tab) => (p === '/deals' && tab !== 'cook') || ['/search', '/restaurant', '/compare', '/history'].some((r) => p.startsWith(r))],
-  ['/deals?tab=cook', 'Cook Yourself', ChefHat, (p, tab) => (p === '/deals' && tab === 'cook') || p.startsWith('/recipes')],
-  ['/assistant', 'Scout AI', Sparkles, (p) => p.startsWith('/assistant')],
+  [HOME, 'Home', House, (p) => p === '/'],
+  [DISCOVER, 'Discover', Compass, (p, tab) => (p === '/deals' && tab !== 'cook') || ['/search', '/restaurant', '/compare', '/history'].some((r) => p.startsWith(r))],
+  [COOK, 'Cook Yourself', ChefHat, (p, tab) => (p === '/deals' && tab === 'cook') || p.startsWith('/recipes')],
+  [SCOUT, 'Scout AI', Sparkles, (p) => p.startsWith('/assistant')],
 ];
 const MORE = [
   ['/cart', 'Bill scanner', 'Check a bill for a cheaper basket', ScanLine],
@@ -31,8 +33,7 @@ const MORE = [
   ['/extension', 'Browser extension', 'Compare from a food page', Puzzle],
 ];
 
-// Server-state banner. DATA_MODE=demo exists only in local development and tests (the server refuses it in
-// production); a developer running it still sees that the data is simulated, so nothing fake passes as real.
+// Server-state banner. With DATA_MODE=demo every page says that the data is simulated, so nothing fake passes as real.
 function StatusBanner({ mode }) {
   if (mode === 'demo')
     return <aside aria-label="Data notice" className="bg-forest px-4 py-1.5 text-center text-xs font-medium text-ivory">Sample data: restaurant prices and offers shown here are simulated, not real</aside>;
@@ -48,11 +49,27 @@ export default function MainLayout() {
   const [menu, setMenu] = useState(null); // 'more' | 'account' (desktop menus) | 'sheet' (phone menu)
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const nav = useNavigate();
-  const navType = useNavigationType();
-  const { pathname, search, hash } = useLocation();
+  const { pathname, search, hash, state } = useLocation();
   const tab = new URLSearchParams(search).get('tab');
+  // A section link carries a new "fresh" number: the page is built again, without earlier searches and filters.
+  const fresh = useRef('');
+  if (state?.fresh) fresh.current = state.fresh;
+  const pageKey = `${pathname}#${fresh.current}`;
+  useScrollMemory(`${pageKey}#${tab}`);
+  /** Click handler for the logo and every main-navigation link (opening in a new tab still works as usual). */
+  const toSection = (to) => (e) => {
+    if (!isSection(to) || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    setMenu(null);
+    setPickerOpen(false);
+    const move = sectionMove(to, pathname + search);
+    if (to === COOK) clearCookFilters();
+    if (move.scroll) window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+    if (move.go) nav(to, { replace: Boolean(move.replace), state: move.fresh ? { fresh: Date.now() } : null });
+  };
   useScrollReveal();
   const [dataMode, setDataMode] = useState(null);
+  const [signOutFailed, setSignOutFailed] = useState(false);
   // Health check with recovery: only a real network failure (no HTTP response) counts as offline;
   // while offline it re-checks every 5 s and on focus / reconnect, so a backend restart or a brief
   // outage clears the banner by itself instead of sticking until a full page reload.
@@ -111,12 +128,10 @@ export default function MainLayout() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  // A new page starts at its top (Back/Forward keep the browser's own position) and closes any open menu.
+  // Any move to another page closes an open menu (where the page opens is decided in useScrollMemory).
   useEffect(() => {
     setMenu(null);
-    if (!hash && navType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, tab]);
+  }, [pathname, tab, hash]);
   const headerRef = useRef(null);
   useEffect(() => {
     if (menu !== 'more' && menu !== 'account') return undefined;
@@ -149,7 +164,7 @@ export default function MainLayout() {
     setInstallEvt(null);
   };
   const isOn = (match) => match(pathname, tab);
-  const tabs = [...NAV.map(([to, label, Icon, m]) => [to, label === 'Cook Yourself' ? 'Cook' : label === 'Scout AI' ? 'Scout' : label, Icon, m]), [user ? '/profile' : '/login', user ? 'You' : 'Sign in', UserRound, (p) => ['/profile', '/login', '/register', '/dashboard', '/forgot-password'].some((r) => p.startsWith(r))]];
+  const tabs = [...NAV.map(([to, label, Icon, m]) => [to, label === 'Cook Yourself' ? 'Cook' : label === 'Scout AI' ? 'Scout' : label, Icon, m]), [user ? '/profile' : '/login', user ? 'You' : 'Sign in', UserRound, (p) => ['/profile', '/login', '/register', '/dashboard', '/forgot-password', '/reset-password', '/verify-email'].some((r) => p.startsWith(r))]];
   const activeTab = tabs.findIndex(([, , , m]) => isOn(m));
   const chat = pathname.startsWith('/assistant'); // the chat fills the screen: no footer under it
 
@@ -170,7 +185,17 @@ export default function MainLayout() {
       /* ignore */
     }
   };
-  const signOut = async () => (await logout(), setMenu(null), nav('/'));
+  const signOut = async () => {
+    setMenu(null);
+    try {
+      await logout();
+      nav('/');
+    } catch {
+      // still signed in: the server did not answer (its banner shows why)
+      setSignOutFailed(true);
+      setTimeout(() => setSignOutFailed(false), 6000);
+    }
+  };
   const iconBtn = 'ms-tap relative h-11 w-11 shrink-0 items-center justify-center rounded-full text-ms-ink hover:bg-black/5 dark:hover:bg-white/10';
   const account = [
     ['/dashboard', 'Dashboard', LayoutDashboard],
@@ -188,12 +213,13 @@ export default function MainLayout() {
         Skip to content
       </a>
       <StatusBanner mode={dataMode} />
+      {signOutFailed && <p role="alert" className="bg-red-100 px-4 py-2 text-center text-sm font-medium text-red-900">You are still signed in: the server did not answer. Please try again.</p>}
       <header ref={headerRef} className={`sticky top-[env(safe-area-inset-top)] z-40 bg-ms-ivory transition-shadow duration-300 ${scrolled ? 'shadow-[0_1px_0_var(--ms-border),0_14px_30px_-26px_rgba(40,34,20,.6)]' : ''}`}>
         <div className="container-wide flex h-16 items-center gap-1 sm:gap-2 lg:h-20">
-          <Logo animated />
+          <Logo animated onClick={toSection(HOME)} />
           <nav className="mx-auto hidden items-center lg:flex xl:gap-2" aria-label="Main">
             {NAV.map(([to, label, , m]) => (
-              <Link key={label} to={to} aria-current={isOn(m) ? 'page' : undefined} className={`ms-navlink px-3 py-3 text-[15px] font-medium ${isOn(m) ? 'text-ms-ink' : 'text-ms-slate hover:text-ms-ink'}`}>{label}</Link>
+              <Link key={label} to={to} onClick={toSection(to)} aria-current={isOn(m) ? 'page' : undefined} className={`ms-navlink px-3 py-3 text-[15px] font-medium ${isOn(m) ? 'text-ms-ink' : 'text-ms-slate hover:text-ms-ink'}`}>{label}</Link>
             ))}
             <div className="relative">
               <button type="button" onClick={() => setMenu((x) => (x === 'more' ? null : 'more'))} aria-expanded={menu === 'more'} className="flex items-center gap-1 px-3 py-3 text-[15px] font-medium text-ms-slate hover:text-ms-ink">
@@ -259,13 +285,13 @@ export default function MainLayout() {
           <div className="ms-a-fade absolute inset-0 bg-[#0E1813]/50" onClick={() => setMenu(null)} aria-hidden />
           <div ref={sheetRef} role="dialog" aria-modal="true" aria-label="Menu" className="ms-a-drawer absolute inset-y-0 right-0 flex w-full max-w-[400px] flex-col overflow-y-auto bg-ms-ivory px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
             <div className="flex h-16 shrink-0 items-center justify-between">
-              <span className="font-display text-xl text-ms-ink">Menu</span>
+              <Logo onClick={toSection(HOME)} />
               <button type="button" className={`${iconBtn} -mr-2 flex`} onClick={() => setMenu(null)} aria-label="Close menu"><X className="h-6 w-6" aria-hidden /></button>
             </div>
             <nav aria-label="Menu">
               <ul className="mt-1">
                 {NAV.map(([to, label, , m]) => (
-                  <li key={label}><Link to={to} onClick={() => setMenu(null)} aria-current={isOn(m) ? 'page' : undefined} className={`block py-2 font-display text-[34px] leading-tight ${isOn(m) ? 'text-ms-accent' : 'text-ms-ink'}`}>{label}</Link></li>
+                  <li key={label}><Link to={to} onClick={toSection(to)} aria-current={isOn(m) ? 'page' : undefined} className={`block py-2 font-display text-[34px] leading-tight ${isOn(m) ? 'text-ms-accent' : 'text-ms-ink'}`}>{label}</Link></li>
                 ))}
               </ul>
               <ul className="mt-5 grid grid-cols-2 gap-x-4 border-t border-ms-border pt-4">
@@ -290,8 +316,8 @@ export default function MainLayout() {
       )}
 
       <main id="main" className={chat ? 'min-h-0 flex-1' : 'flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0'}>
-        {/* Keyed on the path so each route change gets a short fade-in (opacity only) */}
-        <div key={pathname} className={`ms-page-in ${chat ? 'h-full' : ''}`}>
+        {/* Keyed on the page so each route change gets a short fade-in (opacity only) and no state from the last one */}
+        <div key={pageKey} className={`ms-page-in ${chat ? 'h-full' : ''}`}>
           <Outlet context={{ dataMode }} />
         </div>
       </main>
@@ -304,14 +330,14 @@ export default function MainLayout() {
               <p className="mt-5 text-[13px] leading-relaxed">MealScout is an independent comparison tool and is not affiliated with Swiggy, Zomato, EatClub, EatSure or Toing.</p>
             </div>
             {[
-              ['Eat', [['/deals?tab=discover', 'Discover'], ['/deals?tab=cook', 'Cook Yourself'], ['/assistant', 'Scout AI'], ['/group-planner', 'Group planner']]],
+              ['Eat', [[DISCOVER, 'Discover'], [COOK, 'Cook Yourself'], [SCOUT, 'Scout AI'], ['/group-planner', 'Group planner']]],
               ['Save', [['/cart', 'Bill scanner'], ['/cart/items', 'Smart cart'], ['/meal-lens', 'Meal Lens'], ['/extension', 'Browser extension']]],
               ['About', [['/about', 'How it works'], ['/faq', 'FAQ'], ['/contact', 'Contact & feedback'], ['/credits', 'Photo credits'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use'], ['/disclaimer', 'Accuracy disclaimer']]],
             ].map(([h, links]) => (
               <nav key={h} aria-label={h}>
                 <p className="font-display text-lg text-ivory">{h}</p>
                 <ul className="mt-2">
-                  {links.map(([to, label]) => <li key={to}><Link to={to} className="inline-flex min-h-[36px] items-center hover:text-ivory hover:underline hover:underline-offset-4">{label}</Link></li>)}
+                  {links.map(([to, label]) => <li key={to}><Link to={to} onClick={toSection(to)} className="inline-flex min-h-[36px] items-center hover:text-ivory hover:underline hover:underline-offset-4">{label}</Link></li>)}
                   {h === 'Save' && installEvt && <li><button type="button" onClick={install} className="min-h-[44px] hover:text-ivory hover:underline">Install the app</button></li>}
                 </ul>
               </nav>
@@ -328,7 +354,7 @@ export default function MainLayout() {
             <span className="mx-auto block h-full w-9 rounded-b-full bg-brand" />
           </span>
           {tabs.map(([to, label, Icon], i) => (
-            <Link key={label} to={to} aria-current={i === activeTab ? 'page' : undefined} className={`ms-tap flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs font-medium ${i === activeTab ? 'text-ms-ink' : 'text-ms-slate'}`}>
+            <Link key={label} to={to} onClick={toSection(to)} aria-current={i === activeTab ? 'page' : undefined} className={`ms-tap flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs font-medium ${i === activeTab ? 'text-ms-ink' : 'text-ms-slate'}`}>
               <Icon className="h-[22px] w-[22px]" strokeWidth={i === activeTab ? 2.4 : 1.8} aria-hidden />
               {label}
             </Link>
