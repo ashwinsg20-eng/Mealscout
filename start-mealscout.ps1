@@ -80,7 +80,7 @@ if ($Stop) {
 }
 
 # ---- prerequisites (no reinstall unless something is missing) ----
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js is not on PATH. Install Node 20+ and reopen the terminal.' }
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js is not on PATH. Install Node 20.19+ and reopen the terminal.' }
 $py = Join-Path $ai '.venv\Scripts\python.exe'
 if (-not (Test-Path $py)) { throw "Python venv missing: $py. Create it once: cd ai-service; python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt" }
 foreach ($d in $backend, $frontend) {

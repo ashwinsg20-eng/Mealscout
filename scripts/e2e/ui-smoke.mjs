@@ -184,7 +184,8 @@ if (readout !== '₹150') problems.push(`slider readout is "${readout}", expecte
 await evaluate(`[...document.querySelectorAll('button')].find((b) => /Find meals for me/.test(b.innerText)).click(); true`);
 await sleep(2500);
 const url = await evaluate('location.pathname + location.search');
-if (url !== '/deals?budget=150') problems.push(`Find meals navigated to ${url}`);
+if (!/^\/deals\?/.test(url) || !/[?&]budget=150(&|$)/.test(url)) problems.push(`Find meals navigated to ${url}`);
+if (!(await evaluate(`document.querySelectorAll('a[href^="/compare/"]').length`))) problems.push('no meals are shown for the ₹150 budget');
 const priced = await evaluate(`[...document.body.innerText.matchAll(/₹\\s?([\\d,]+(?:\\.\\d+)?)/g)].length`);
 if (!priced) problems.push('no priced meals on the results page');
 record('budget finder: count, slider, "Find meals for me" → results', problems);

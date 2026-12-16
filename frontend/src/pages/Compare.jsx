@@ -241,7 +241,7 @@ function WorthItNote({ weights }) {
       <p className="muted mt-2">
         Worth It (0–100) = {pct(w.price)} price + {pct(w.rating)} rating + {pct(w.delivery)} delivery time, each scored relative to the other options in this comparison
         (cheapest final bill, best rating and fastest ETA score highest). A missing rating or ETA counts as 0 for that part. It uses the same engine as “Best overall” and
-        changes with your personalised weights. Ratings and ETAs here are simulated demo data, so treat the score as illustrative.
+        changes with your personalised weights. Ratings and delivery times are estimates, so treat the score as a guide.
       </p>
     </details>
   );

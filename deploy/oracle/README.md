@@ -141,3 +141,4 @@ cd ~/mealscout && git pull && cd deploy/oracle && docker compose up -d --build
 - **One API instance:** rate limits and caches live in memory (see DEPLOYMENT.md §4).
 - **Idle reclaim:** Oracle may reclaim Always Free VMs that stay idle for a long time. Normal use and the daily backup job help; keep backups on the laptop as well.
 - **Prices and limits are simulated demo data,** labelled as such in the app, as locally.
+- **AI assistant on Google's free tier:** put `GEMINI_API_KEY` in `deploy/oracle/.env` on the VM (`nano .env`, then `docker compose up -d backend`). It runs on the server and at Google, so your own PC can be off. Never link billing to the key's Google project: without billing, requests stop when the daily free quota is used up (it resets at midnight Pacific time) and nothing is charged. Google does not allow the free tier for apps offered to users in the EEA, Switzerland or the UK, or to people under 18.

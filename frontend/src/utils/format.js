@@ -29,6 +29,6 @@ export const DIET_DOT = { veg: 'border-green-600 after:bg-green-600', vegan: 'bo
 
 export const BADGE_LABEL = { cheapest: 'Cheapest', fastest: 'Fastest', highest_rated: 'Highest rated', best_overall: 'Best overall' };
 
-export const DATA_TYPE_LABEL = { simulated: 'Simulated demo data', curated: 'Curated observation', licensed: 'Licensed data', user_provided: 'User-provided', live: 'Live' };
+export const DATA_TYPE_LABEL = { simulated: 'Simulated (development data)', curated: 'Curated observation', licensed: 'Licensed data', user_provided: 'User-provided', live: 'Live' };
 
 export const CATEGORY_EMOJI = { biryani: '🍛', pizza: '🍕', burgers: '🍔', chinese: '🥡', 'north indian': '🍲', 'south indian': '🥞', rolls: '🌯', sandwiches: '🥪', momos: '🥟', desserts: '🍰', beverages: '🥤', thali: '🍱', snacks: '🥙', 'fast food': '🍟', 'healthy food': '🥗', breakfast: '🍳' };

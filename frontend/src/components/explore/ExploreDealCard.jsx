@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Heart, Clock, ArrowLeftRight } from 'lucide-react';
+import { Heart, Clock, ArrowLeftRight, TicketPercent } from 'lucide-react';
 import FoodArt from '../home/FoodArt.jsx';
 import { DietDot, Stars } from '../ui.jsx';
 import { api, ensureCsrf } from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { inr, PLATFORMS } from '../../utils/format.js';
+import { inr, PLATFORMS, timeAgo } from '../../utils/format.js';
 
 const BG = { biryani: '#FFF1E0', pizza: '#FFF4D6', burgers: '#FFEFD9', chinese: '#FDECEC', 'north indian': '#FFF0E6', 'south indian': '#FFF8DC', rolls: '#F6EEDF', desserts: '#FDEDF4', beverages: '#E8F4FD', thali: '#F1F7E8', momos: '#F4F4F5', sandwiches: '#FEF6E4', snacks: '#FFF3E3' };
 
-/** Explore deal card (Discover / Best Deals). Separate from the homepage DealCard on purpose. */
+/** Discover deal card. Separate from the homepage DealCard on purpose. */
 export default function ExploreDealCard({ d, showSpread }) {
   const { user } = useAuth() || {};
   const nav = useNavigate();
@@ -56,6 +56,12 @@ export default function ExploreDealCard({ d, showSpread }) {
           <span className="flex items-center gap-1"><Clock className="h-3 w-3" aria-hidden /> ~{d.etaMinutes} min</span>
           <span className="scale-90 origin-right"><Stars value={d.rating} /></span>
         </div>
+        {d.coupon && (
+          <p className="flex items-center gap-1 truncate text-[10.5px] font-semibold text-[#2D6A4F] dark:text-[#D9F99D]" title={d.conditional ? 'Conditions apply' : undefined}>
+            <TicketPercent className="h-3 w-3 shrink-0" aria-hidden /> {d.coupon}{d.savingsPaise ? ` saves ${inr(d.savingsPaise)}` : ''}{d.conditional ? '*' : ''}
+          </p>
+        )}
+        {d.collectedAt && <p className="text-[10px] text-ms-slate">Price updated {timeAgo(d.collectedAt)}</p>}
         <Link to={`/compare/${d.dishId}?restaurantId=${d.restaurantId}`} className="ms-tap mt-1 flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#183F32] text-xs font-bold text-white dark:bg-[#D9F99D] dark:text-[#183F32]">
           <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden /> Compare Prices
         </Link>

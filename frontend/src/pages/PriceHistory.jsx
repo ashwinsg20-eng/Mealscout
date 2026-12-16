@@ -43,7 +43,7 @@ export default function PriceHistory() {
           <ul className="space-y-1 text-sm">{data.changes.slice(-10).reverse().map((c, i) => <li key={i}>{dateIN(c.at)}: {inr(c.fromPaise)} → <strong className={c.toPaise < c.fromPaise ? 'text-save' : 'text-red-600'}>{inr(c.toPaise)}</strong></li>)}</ul>
         </div>
       )}
-      <Notice>{data.note} {l.dataType === 'simulated' && 'This history is simulated demo data.'}</Notice>
+      <Notice>{data.note} {l.dataType === 'simulated' && 'This history is simulated development data.'}</Notice>
     </div>
   );
 }

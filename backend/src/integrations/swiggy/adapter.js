@@ -11,7 +11,7 @@ export class SwiggyAdapter extends PlatformAdapter {
       platformId: 'swiggy',
       name: 'Swiggy',
       partnerConfigured: false, // flip only after Builders Club approval + implementation
-      notes: 'Partner access via Swiggy Builders Club (MCP) requires approval; using demo/curated data.',
+      notes: 'Partner access via Swiggy Builders Club (MCP) requires approval; using curated / licensed data.',
     });
   }
   async health() {

@@ -75,7 +75,7 @@ function Verdict({ r, bill }) {
           </div>
         </div>
         <VisitButton alt={alt} />
-        <p className="mt-2 text-[11px] text-white/70">*Simulated demo price from MealScout’s dataset, including fees, taxes and the best eligible coupon. Prices on the platform may differ.</p>
+        <p className="mt-2 text-[11px] text-white/70">*Price from MealScout’s data, including fees, taxes and the best eligible coupon. Prices on the platform may differ.</p>
       </section>
     );
   }
@@ -86,7 +86,7 @@ function Verdict({ r, bill }) {
         <h2 id="bs-verdict" className="mt-1 text-xl font-black text-[#183F32] dark:text-[#D9F99D]">Your current order appears to be the best available deal in our dataset.</h2>
         {alt && (
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            The closest alternative, {alt.restaurantName} on {alt.platformName}, comes to {inr(alt.finalPaise)} (simulated), vs your {inr(bill.finalPaise)}.
+            The closest alternative, {alt.restaurantName} on {alt.platformName}, comes to {inr(alt.finalPaise)}, vs your {inr(bill.finalPaise)}.
           </p>
         )}
       </section>

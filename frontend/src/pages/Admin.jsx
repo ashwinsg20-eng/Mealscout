@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Upload, Trash2, Plus, Zap } from 'lucide-react';
+import { Upload, Trash2, Plus } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { api, errMsg } from '../services/api.js';
 import { useApi } from '../hooks/useApi.js';
@@ -284,7 +284,7 @@ function Coupons() {
         <input className="input" type="number" min="0" placeholder="Min order ₹" value={f.minOrder} onChange={set('minOrder')} aria-label="Minimum order" />
         <input className="input" type="number" min="0" placeholder="Max discount ₹" value={f.maxDiscount} onChange={set('maxDiscount')} aria-label="Maximum discount" />
         <input className="input" type="date" required value={f.expiresAt} onChange={set('expiresAt')} aria-label="Expires" />
-        <select className="input" value={f.verificationStatus} onChange={set('verificationStatus')} aria-label="Verification"><option>unverified</option><option>verified</option><option>simulated</option></select>
+        <select className="input" value={f.verificationStatus} onChange={set('verificationStatus')} aria-label="Verification"><option>unverified</option><option>verified</option></select>
         <input className="input sm:col-span-2" placeholder="Description / conditions" value={f.description} onChange={set('description')} aria-label="Description" />
         <label className="flex items-center gap-2"><input type="checkbox" checked={f.firstOrderOnly} onChange={set('firstOrderOnly')} /> First order only</label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={f.membershipRequired} onChange={set('membershipRequired')} /> Membership</label>
@@ -329,15 +329,6 @@ function Menu() {
       setMsg({ tone: 'error', text: errMsg(e) });
     }
   };
-  const simulate = async (l) => {
-    try {
-      const { data: r } = await api.post('/admin/observations/simulate', { listingId: l._id, changePct: -15 });
-      setMsg({ tone: 'ok', text: `New simulated observation: ${inr(r.newPricePaise)} · alerts triggered: ${r.alerts.triggered}` });
-      reload();
-    } catch (e) {
-      setMsg({ tone: 'error', text: errMsg(e) });
-    }
-  };
   return (
     <div className="space-y-3">
       <div className="flex items-end gap-2">
@@ -348,7 +339,7 @@ function Menu() {
       {loading ? <Spinner /> : error ? <ErrorState message={error} /> : (
         <div className="card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-xs uppercase text-muted dark:bg-gray-950"><tr><th className="p-2">Platform</th><th>Dish (as listed)</th><th>Price</th><th>Packaging</th><th>Available</th><th>Updated</th><th></th></tr></thead>
+            <thead className="bg-gray-50 text-xs uppercase text-muted dark:bg-gray-950"><tr><th className="p-2">Platform</th><th>Dish (as listed)</th><th>Price</th><th>Packaging</th><th>Available</th><th>Updated</th></tr></thead>
             <tbody>
               {data.listings.map((l) => (
                 <tr key={l._id} className="border-t border-gray-100 dark:border-gray-800">
@@ -358,7 +349,6 @@ function Menu() {
                   <td>{l.packagingPaise == null ? <span className="text-amber-700">unknown</span> : inr(l.packagingPaise)}</td>
                   <td><input type="checkbox" checked={l.available} onChange={(e) => update(l, { available: e.target.checked })} aria-label="Available" /></td>
                   <td className="muted text-xs">{timeAgo(l.collectedAt)}</td>
-                  <td><button className="btn-ghost text-xs" title="Demo: record a simulated -15% observation to test alerts" onClick={() => simulate(l)}><Zap className="h-3.5 w-3.5" /> Simulate drop</button></td>
                 </tr>
               ))}
             </tbody>

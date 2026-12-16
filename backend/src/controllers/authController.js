@@ -63,7 +63,7 @@ async function consumeToken(token, purpose) {
   const t = await AuthToken.findOneAndUpdate(
     { tokenHash: sha256(token), purpose, usedAt: null, expiresAt: { $gt: new Date() } },
     { $set: { usedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   );
   return t;
 }

@@ -111,7 +111,7 @@ export async function coverageInfo(origin, radiusKm, nearbyCount) {
     nearestCoveredCity: nearest?.city || null,
     nearestCoveredState: nearest?.state || null,
     nearestDistanceKm: distanceKm,
-    message: `MealScout's demo dataset has no outlets within ${radiusKm} km of ${origin.label || 'this location'}. Results from other cities are not shown as nearby.`,
+    message: `MealScout has no restaurant data within ${radiusKm} km of ${origin.label || 'this location'} yet. Results from other cities are not shown as nearby.`,
   };
 }
 

@@ -72,14 +72,14 @@ export default function Static({ page }) {
             <li><strong>Ranking</strong>: score = 50% price + 25% rating + 25% delivery time (you can change the weights), with an explanation for the recommendation.</li>
           </ol>
           <H>Data sources</H>
-          <p>No delivery platform currently offers an open price feed for comparison apps. MealScout uses clearly labelled demo data, admin-curated and licensed observations, and authorised partner integrations where approved. See the <Link to="/disclaimer" className="underline">disclaimer</Link>.</p>
+          <p>No delivery platform currently offers an open price feed for comparison apps. MealScout uses admin-curated and licensed observations and authorised partner integrations where approved, and shows each price’s source and collection time. See the <Link to="/disclaimer" className="underline">disclaimer</Link>.</p>
         </Page>
       );
     case 'faq':
       return (
         <Page title="FAQ">
           {[
-            ['Are these live prices?', 'In demo mode, no: all prices are simulated and labelled. In real mode, each price shows its source and collection time; live data appears only from authorised integrations.'],
+            ['Are these live prices?', 'Each price shows its source and when it was collected. Live data appears only from authorised integrations; other prices can differ from the app at checkout.'],
             ['Why is a bill marked “estimated”?', 'At least one charge (e.g. packaging or delivery) is unknown for that listing. We never treat unknown as ₹0, and estimated bills are never labelled “cheapest”.'],
             ['Can MealScout apply coupons or order for me?', 'No. MealScout shows the best code and its conditions; you copy it and order on the official platform.'],
             ['Why are two outlets of the same brand listed separately?', 'Different kitchens can have different prices and quality. Same outlet across platforms = exact match; another outlet = equivalent.'],
@@ -98,6 +98,8 @@ export default function Static({ page }) {
           <ul className="list-disc pl-6"><li>Account: name, email, password hash (bcrypt), optional Google ID</li><li>Locations you choose to save; GPS only on request</li><li>Preferences, favorites, alerts, search history (can be turned off and cleared)</li><li>Expenses you enter or import into Meal Lens</li><li>Security logs (IP, user agent) for abuse prevention</li></ul>
           <H>What we never collect</H>
           <p>Delivery-app passwords, OTPs, payment card numbers or private tokens. We don’t track location in the background and don’t sell personal data.</p>
+          <H>AI assistant</H>
+          <p>Messages you send to Scout, and the area name of your delivery location, are sent to Google Gemini to write the reply. MealScout uses Gemini’s free service, so Google may use these chats to improve its products and human reviewers may read them. We don’t send your name, email or account details; please don’t type personal or sensitive information. The assistant is for people aged 18 or over and is not offered in the European Economic Area, Switzerland or the United Kingdom. Saved chats are deleted after 90 days without activity, or whenever you delete them.</p>
           <H>Your controls</H>
           <p>Export your data, clear history, disable personalisation, delete saved addresses, or delete your account at any time from your Profile.</p>
           <H>Retention</H>
@@ -114,8 +116,7 @@ export default function Static({ page }) {
     case 'disclaimer':
       return (
         <Page title="Accuracy & affiliation disclaimer">
-          <Notice tone="warn">In <strong>demo mode</strong> all restaurants, prices, fees, coupons, ratings and price histories are <strong>simulated</strong> and exist only to demonstrate the system. Coupon codes starting with “DEMO-” are not real.</Notice>
-          <p>In real mode, each price shows whether it is live, licensed, curated or user-provided, with its collection time. Delivery time and serviceability are estimates unless confirmed by a platform. Coupons are conditional and not guaranteed. MealScout is an independent project and is not affiliated with, endorsed by or sponsored by any delivery platform.</p>
+          <p>Each price shows whether it is live, licensed, curated or user-provided, with its collection time. Delivery time and serviceability are estimates unless confirmed by a platform. Coupons are conditional and not guaranteed. MealScout is an independent project and is not affiliated with, endorsed by or sponsored by any delivery platform.</p>
         </Page>
       );
     case 'contact':

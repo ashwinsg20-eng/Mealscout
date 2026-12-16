@@ -22,7 +22,7 @@ flowchart LR
 | Tier | Technology | Responsibility |
 |---|---|---|
 | Frontend | React 18, React Router 6, Tailwind CSS 3, Vite 5, Recharts, service worker | Pages, location picker, comparison UI, Budget Finder, Group Planner, Bill Scanner, Cook Yourself, Smart Cart, PWA install and offline shell |
-| Backend API | Node.js 20+, Express 4, Mongoose 8, Zod validation | Auth (bcrypt, JWT + rotating refresh, CSRF), location, the **bill engine** (item + delivery + platform fee + packaging + tax + small-order fee − best eligible coupon), ranking, deals, group planner, recipe costs, bill parsing, admin, rate limits |
+| Backend API | Node.js 20.19+, Express 4, Mongoose 9, Zod validation | Auth (bcrypt, JWT + rotating refresh, CSRF), location, the **bill engine** (item + delivery + platform fee + packaging + tax + small-order fee − best eligible coupon), ranking, deals, group planner, recipe costs, bill parsing, admin, rate limits |
 | AI service | FastAPI, RapidFuzz, scikit-learn TF-IDF (optional MiniLM), RapidOCR on onnxruntime | Typo-tolerant and multilingual dish matching (hybrid fuzzy + semantic), natural-language query parsing, explanations, **local OCR** of bill screenshots |
 | Database | MongoDB 7 (local; the launcher uses `mongodb-memory-server` with on-disk data) | Dishes, restaurants, menu listings, coupons, geography, users, favourites, history, alerts, group sessions |
 

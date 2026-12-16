@@ -2,6 +2,7 @@
 // Assistant. Recipes come from src/data/recipes.js, mapped onto the live dish catalogue so every
 // unique dataset dish gets exactly one card.
 import { RECIPES, INGREDIENTS, KITCHEN_CHIPS, ENERGY_DEFAULT_PAISE_PER_HOUR } from '../data/recipes.js';
+import { recipeSteps } from '../data/recipeSteps.js';
 import { buildRecipeIndex, filterRecipes, costRecipe, cookVsOrderMaths, servingsPerOrderUnit, matchKitchen, resolveIngredientWords, KITCHEN_WEIGHTS, QUICK_MAX_MIN } from '../algorithms/recipes.js';
 import { getCatalog } from './catalogService.js';
 import { compareDish, disclaimer } from './comparisonService.js';
@@ -83,6 +84,7 @@ export async function getRecipe(key, { lang = 'any' } = {}) {
       aliases: r.aliases,
       regional: r.regional,
       note: r.note || null,
+      method: recipeSteps(r.key),
       ingredients: r.ings.map(([id, perServing]) => ({ ...ingredientView(id), perServing })),
       dataset: r.dishIds.map((d) => ({ dishId: d.dishId, name: d.name, portionSize: d.portionSize, isCombo: d.isCombo })),
     },
@@ -166,7 +168,7 @@ export async function cookVsOrder(key, body, { origin, radiusKm, user }) {
   const comparable = Boolean(online) && home.complete;
   const maths = online ? cookVsOrderMaths(online.finalPaise, home.totalPaise) : null;
   const notes = [];
-  if (!variants.length) notes.push(r.home ? 'This is a home recipe: no restaurant in the demo dataset sells it, so there is no online price to compare.' : 'Only a combo of this dish is listed online, so a like-for-like comparison is not possible.');
+  if (!variants.length) notes.push(r.home ? 'This is a home recipe: no restaurant on MealScout lists it, so there is no online price to compare.' : 'Only a combo of this dish is listed online, so a like-for-like comparison is not possible.');
   else if (!online) notes.push('No platform near this location lists this dish right now, so no online price is shown.');
   if (online && online.servingsCovered > input.servings) notes.push(`Online portions are sold whole: ${online.quantity} × ${online.dishName} covers about ${online.servingsCovered} servings for your ${input.servings}.`);
   if (!home.complete) notes.push(`Add a price for ${home.missingPrices.join(', ')} to complete the homemade cost; savings are not calculated until then.`);
@@ -184,7 +186,7 @@ export async function cookVsOrder(key, body, { origin, radiusKm, user }) {
     cheaper: comparable ? maths.cheaper : null,
     checked,
     notes,
-    labels: { home: 'Estimated ingredient cost (reference prices, not live)', online: env.DATA_MODE === 'demo' ? 'Simulated delivery price (demo data)' : 'Platform price' },
+    labels: { home: 'Estimated ingredient cost (reference prices, not live)', online: env.DATA_MODE === 'demo' ? 'Simulated delivery price (development data)' : 'Platform price' },
     disclaimer: disclaimer(),
   };
 }

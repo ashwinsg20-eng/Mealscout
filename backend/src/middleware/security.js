@@ -60,6 +60,10 @@ export const loginLimiter = rateLimit({
   handler,
 });
 export const aiLimiter = rateLimit({ windowMs: 60 * 1000, limit: browse(30), standardHeaders: 'draft-7', legacyHeaders: false, handler });
+// The assistant shares one free Google quota between all users: a tighter per-IP limit, plus a per-owner daily cap in the
+// controller and, because a guest can get a new identity by clearing cookies, a per-IP daily cap.
+export const assistantLimiter = rateLimit({ windowMs: 60 * 1000, limit: browse(12), standardHeaders: 'draft-7', legacyHeaders: false, handler });
+export const assistantDailyLimiter = rateLimit({ windowMs: 24 * 3600 * 1000, limit: browse(env.ASSISTANT_DAILY_MESSAGES * 3), standardHeaders: 'draft-7', legacyHeaders: false, handler: (_req, res) => res.status(429).json({ error: { code: 'AI_DAILY_LIMIT', message: 'This network has reached its AI message limit for today. Please try again tomorrow.' } }) });
 export const compareLimiter = rateLimit({ windowMs: 60 * 1000, limit: browse(120), standardHeaders: 'draft-7', legacyHeaders: false, handler });
 // YouTube lookups cost API quota (a search = 100 of 10,000 daily units): keep them per-user-intent.
 export const videoLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, handler });

@@ -1,8 +1,7 @@
 // Home (Smart Discovery) visuals. All motion is CSS keyframes in index.css ("ms-a-*"):
 // transform/opacity only, disabled under prefers-reduced-motion, paused when the hero is
 // off-screen or the tab is hidden (see Home.jsx).
-import { Link } from 'react-router-dom';
-import { Info, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import FoodArt from './FoodArt.jsx';
 
 /* ---------- Animated MealScout mark (same geometry and colours as /icons/icon.svg) ---------- */
@@ -17,20 +16,6 @@ export function AnimatedLogoMark({ className = 'h-16 w-16' }) {
         <path d="M196 268h72" stroke="#16A34A" strokeWidth="26" strokeLinecap="round" />
       </g>
     </svg>
-  );
-}
-
-/* ---------- Compact demo disclaimer (links to the full disclaimer) ---------- */
-export function DemoPill() {
-  return (
-    <Link
-      to="/disclaimer"
-      className="ms-tap inline-flex min-h-[28px] items-center gap-1.5 rounded-full bg-white/55 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6B3410] ring-1 ring-white/70 backdrop-blur-sm dark:bg-white/10 dark:text-[#FDBA74] dark:ring-white/10"
-      aria-label="Demo mode: restaurants, prices, fees, coupons and ratings are simulated, not live platform data. Read the full disclaimer."
-    >
-      <Info className="h-3 w-3" aria-hidden />
-      Demo mode · Simulated data
-    </Link>
   );
 }
 

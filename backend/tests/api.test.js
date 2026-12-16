@@ -290,6 +290,53 @@ test('bill scanner API: upload checks, confirmation required, compare, history a
   assert.equal((await a.get('/bills/history')).data.scans.length, 0);
 });
 
+test('account deletion: export covers everything, then bills, group details and feedback are no longer tied to the person', { skip }, async () => {
+  const { BillScan } = await import('../src/models/billScan.js');
+  const { GroupSession } = await import('../src/models/group.js');
+  const { Feedback } = await import('../src/models/activity.js');
+  const { User } = await import('../src/models/user.js');
+  const mk = async (email) => {
+    const cl = new Client();
+    await cl.get('/auth/csrf');
+    await cl.post('/auth/register', { name: 'Leaver', email, password: 'Masala-Dosa-77', acceptTerms: true });
+    assert.equal((await cl.post('/auth/login', { email, password: 'Masala-Dosa-77' })).status, 200);
+    return { cl, id: (await User.findOne({ email }))._id };
+  };
+  const a = await mk('leaver@example.com');
+  const b = await mk('stayer@example.com');
+  const member = (memberId, userId, name, role) => ({ memberId, userId, name, role, allergies: 'peanut' });
+  const group = (sessionId, ownerId, members) => GroupSession.create({ sessionId, ownerId, size: 4, budgetPaise: 100000, inviteTokenHash: `${sessionId}-t`, joinCodeHash: `${sessionId}-c`, location: { locality: 'Vashi' }, members, split: { method: 'equal', allocations: members.map((m) => ({ memberId: m.memberId, name: m.name, amountPaise: 100 })) } });
+  await group('g-alone', a.id, [member('a1', a.id, 'Leaver', 'owner')]);
+  await group('g-owned-0123456789', a.id, [member('a2', a.id, 'Leaver', 'owner'), member('b2', b.id, 'Stayer', 'member')]);
+  await group('g-joined', b.id, [member('b3', b.id, 'Stayer', 'owner'), member('a3', a.id, 'Leaver', 'member')]);
+  await BillScan.create([{ userId: a.id, source: 'manual' }, { userId: b.id, source: 'manual' }]);
+  await Feedback.create({ userId: a.id, message: 'nice' });
+
+  const ex = (await a.cl.get('/users/export')).data;
+  assert.equal(ex.billScans.length, 1);
+  assert.equal(ex.groups.length, 3);
+  assert.equal(ex.feedback.length, 1);
+  assert.ok(!JSON.stringify(ex).includes('Stayer')); // never other people's details
+
+  const gone = await a.cl.del('/users/account', { password: 'Masala-Dosa-77' });
+  assert.equal(gone.status, 200, JSON.stringify(gone.data));
+  assert.equal(await User.countDocuments({ _id: a.id }), 0);
+  assert.equal(await BillScan.countDocuments({ userId: a.id }), 0);
+  assert.equal(await BillScan.countDocuments({ userId: b.id }), 1);
+  assert.equal(await Feedback.countDocuments({ userId: a.id }), 0);
+  assert.equal(await GroupSession.countDocuments({ sessionId: 'g-alone' }), 0);
+  const left = await GroupSession.find({ sessionId: /^g-/ }).lean();
+  assert.equal(left.length, 2);
+  assert.ok(!JSON.stringify(left).includes('Leaver'));
+  const owned = left.find((s) => s.sessionId === 'g-owned-0123456789');
+  assert.equal(owned.status, 'closed');
+  assert.equal(owned.location?.locality, undefined);
+  assert.equal(owned.members.find((m) => m.memberId === 'a2').allergies, '');
+  assert.equal(owned.members.find((m) => m.memberId === 'b2').allergies, 'peanut');
+  assert.equal((await b.cl.get('/groups/g-owned-0123456789')).status, 200); // the others still see their plan
+  assert.equal(left.find((s) => s.sessionId === 'g-joined').members.length, 1);
+});
+
 test('India dataset: location lists, coverage flag (no distant substitution), native-script search, Jain filter, admin dataset tools', { skip }, async () => {
   const C = await import('../src/models/catalog.js');
   await C.GeoState.create({ stateId: 'MH', name: 'Maharashtra', kind: 'state', cities: 1, localities: 1, districts: 1 });
@@ -427,4 +474,265 @@ test('Google sign-in: verified tokens only, auto-register, linking, pre-hijack r
   }
   // the real verifier rejects a malformed token without calling Google
   await assert.rejects(authCtl.googleVerifier.verify('a.b.c'));
+});
+
+// ---------------------------------------------------------------------------------------------------- AI assistant
+// Gemini's network call is replaced by a script that yields the same JSON chunks, so these tests check MealScout's
+// side: the tool loop, grounding, SSE, persistence, ownership, quota handling and errors. They use no API quota.
+function fakeGemini(script) {
+  const calls = [];
+  const run = async function* run({ model, body }) {
+    calls.push(JSON.parse(JSON.stringify({ model, body })));
+    const step = script.shift();
+    if (!step) throw new Error('fake script exhausted');
+    if (step.throw) throw step.throw;
+    const chunk = (parts, finishReason) => ({ candidates: [{ content: { role: 'model', parts }, ...(finishReason ? { finishReason } : {}) }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5 } });
+    for (const part of (step.text || '').match(/[\s\S]{1,12}/g) || []) yield chunk([{ text: part }]);
+    for (const [i, t] of (step.tools || []).entries()) yield chunk([{ functionCall: { id: `c${calls.length}_${i}`, name: t.name, args: t.args }, ...(i === 0 ? { thoughtSignature: 'sig' } : {}) }]);
+    yield chunk([{ text: '' }], step.finish || 'STOP');
+  };
+  return { calls, run };
+}
+
+const sse = (raw) =>
+  raw
+    .split('\n\n')
+    .filter((b) => b.startsWith('event: '))
+    .map((b) => {
+      const [ev, data] = b.split('\n');
+      return { event: ev.slice(7), data: JSON.parse(data.slice(6)) };
+    });
+const shown = (events) => events.reduce((t, e) => (e.event === 'delta' ? t + e.data.text : e.event === 'reset' ? e.data.text : t), '');
+
+test('AI assistant: unavailable without a key, no canned fallback', { skip }, async () => {
+  const { env } = await import('../src/config/env.js');
+  const { setAssistantTransport } = await import('../src/services/assistant/engine.js');
+  setAssistantTransport(undefined);
+  env.GEMINI_API_KEY = ''; // never let a developer's real key reach the test suite
+  const c = new Client();
+  const s = await c.get('/assistant/status');
+  assert.equal(s.status, 200);
+  assert.equal(s.data.available, false);
+  const r = await c.post('/assistant/chat', { message: 'hi' });
+  assert.equal(r.status, 503);
+  assert.equal(r.data.error.code, 'AI_UNAVAILABLE');
+});
+
+test('AI assistant: chat streams, calls MealScout tools, saves history, isolates owners', { skip }, async () => {
+  const { setAssistantTransport } = await import('../src/services/assistant/engine.js');
+  const { GeminiError } = await import('../src/services/assistant/gemini.js');
+  const fake = fakeGemini([
+    { tools: [{ name: 'search_food', args: { query: 'chicken biryani', sort: 'price' } }, { name: 'find_offers', args: {} }] },
+    { text: 'The cheapest is on **Toing**. These are sample prices.' },
+    { text: 'Namaste! Aur kuch?' },
+    { tools: [{ name: 'search_food', args: { max_price_rupees: 'cheap' } }] }, // invalid input -> error result
+    { text: 'Sorry, that search failed.' },
+    { throw: new GeminiError('down', { status: 503, kind: 'overloaded' }) },
+    { throw: new GeminiError('down', { status: 503, kind: 'overloaded' }) },
+  ]);
+  setAssistantTransport(fake.run);
+  try {
+    const c = new Client();
+    assert.equal((await c.get('/assistant/status')).data.available, true);
+    assert.equal((await c.post('/assistant/chat', { message: 'x'.repeat(2001) })).status, 400);
+    assert.equal((await c.post('/assistant/chat', { message: 'hi', conversationId: 'not-an-id' })).status, 400);
+    assert.equal((await c.post('/assistant/chat', { message: 'hi', extra: 1 })).status, 400);
+
+    // turn 1: two tools in one round, answered with data from the database
+    const r1 = await c.post('/assistant/chat', { message: 'cheapest chicken biryani?', location: { locality: 'Nerul', label: 'Nerul, Navi Mumbai' } }, { raw: true });
+    const ev1 = sse(r1.data);
+    assert.ok(ev1.some((e) => e.event === 'status' && /Searching/.test(e.data.text)));
+    const cards = ev1.find((e) => e.event === 'cards').data.cards;
+    assert.ok(cards.length >= 1 && cards.every((x) => x.kind === 'food' && x.finalPaise > 0));
+    const done1 = ev1.find((e) => e.event === 'done').data;
+    assert.equal(shown(ev1), done1.message.text);
+    assert.equal(done1.title, 'cheapest chicken biryani?');
+    const id = done1.conversationId;
+    const first = fake.calls[0].body;
+    assert.equal(fake.calls[0].model, 'gemini-3.5-flash-lite');
+    assert.match(first.systemInstruction.parts[0].text, /Never state a restaurant name, price/);
+    assert.match(first.contents[0].parts[0].text, /Delivery location: Nerul, Navi Mumbai[\s\S]*simulated/);
+    assert.equal(first.tools[0].functionDeclarations.length, 6);
+    const [toolCall, toolResult] = fake.calls[1].body.contents.slice(-2);
+    assert.equal(toolCall.parts[0].thoughtSignature, 'sig', 'signatures go back unchanged');
+    assert.deepEqual(toolResult.parts.map((p) => p.functionResponse.name), ['search_food', 'find_offers']);
+    assert.equal(toolResult.parts[0].functionResponse.id, toolCall.parts[0].functionCall.id);
+    assert.match(JSON.stringify(toolResult), /Test Biryani/);
+    assert.match(JSON.stringify(toolResult), /simulated sample data/);
+
+    // turn 2 continues the conversation
+    const r2 = await c.post('/assistant/chat', { message: 'thanks', conversationId: id }, { raw: true });
+    assert.equal(sse(r2.data).find((e) => e.event === 'done').data.conversationId, id);
+    assert.equal(fake.calls[2].body.contents.length, 5);
+
+    // turn 3: invalid tool input reaches the model as an error result; turn 1 is now sent without its tool data
+    const r3 = await c.post('/assistant/chat', { message: 'something cheap', conversationId: id }, { raw: true });
+    assert.ok(sse(r3.data).some((e) => e.event === 'done'));
+    assert.match(JSON.stringify(fake.calls[4].body.contents.at(-1)), /invalid_input/);
+    assert.equal(JSON.stringify(fake.calls[3].body.contents).includes('functionResponse'), false);
+    assert.match(JSON.stringify(fake.calls[3].body.contents), /cheapest is on \*\*Toing/);
+
+    // turn 4: both models down -> retryable error event, nothing saved
+    const r4 = await c.post('/assistant/chat', { message: 'more?', conversationId: id }, { raw: true });
+    const err = sse(r4.data).find((e) => e.event === 'error').data;
+    assert.equal(err.code, 'AI_BUSY');
+    assert.equal(err.retryable, true);
+
+    const convo = await c.get(`/assistant/conversations/${id}`);
+    assert.equal(convo.data.conversation.messages.length, 6);
+    assert.ok(convo.data.conversation.messages[1].cards.length >= 1);
+    assert.equal(convo.data.conversation.messages.some((m) => /more\?/.test(m.text)), false);
+    assert.equal(JSON.stringify(convo.data).includes('functionCall'), false, 'the browser never receives the model transcript');
+
+    // another browser cannot see, continue or delete it
+    const other = new Client();
+    assert.equal((await other.get('/assistant/conversations')).data.conversations.length, 0);
+    assert.equal((await other.get(`/assistant/conversations/${id}`)).status, 404);
+    assert.equal((await other.del(`/assistant/conversations/${id}`)).status, 404);
+    fake.calls.length = 0;
+    assert.equal((await other.post('/assistant/chat', { message: 'hi', conversationId: id })).status, 404);
+    assert.equal(fake.calls.length, 0, 'the model is never called for a foreign conversation');
+
+    assert.equal((await c.del(`/assistant/conversations/${id}`)).status, 200);
+    assert.equal((await c.get(`/assistant/conversations/${id}`)).status, 404);
+  } finally {
+    setAssistantTransport(undefined);
+  }
+});
+
+test('AI assistant: invented prices and coupon codes are never shown', { skip }, async () => {
+  const { setAssistantTransport } = await import('../src/services/assistant/engine.js');
+  const bad = { text: 'Biryani usually costs around ₹149 near you, and the code SAVE70 works well on most orders today.' };
+  const ask = async () => sse((await new Client().post('/assistant/chat', { message: 'biryani price?' }, { raw: true })).data);
+  try {
+    const fixed = fakeGemini([bad, { text: 'I need your location to look up real prices.' }]);
+    setAssistantTransport(fixed.run);
+    const ok = await ask();
+    assert.equal(shown(ok), 'I need your location to look up real prices.');
+    assert.equal(ok.some((e) => e.event === 'delta' && /149|SAVE70/.test(e.data.text)), false);
+    assert.match(JSON.stringify(fixed.calls[1].body.contents.at(-1)), /₹149, SAVE70/);
+
+    setAssistantTransport(fakeGemini([bad, bad]).run);
+    const refused = await ask();
+    assert.equal(refused.find((e) => e.event === 'error').data.code, 'AI_UNVERIFIED');
+    assert.equal(refused.some((e) => e.event === 'done'), false);
+
+    // a stream that breaks off is restarted on the other model, without leaving half a sentence behind
+    const { GeminiError } = await import('../src/services/assistant/gemini.js');
+    let n = 0;
+    setAssistantTransport(async function* cut() {
+      n += 1;
+      if (n === 1) {
+        yield { candidates: [{ content: { parts: [{ text: 'This is the beginning of a sentence that never gets to' }] } }] };
+        throw new GeminiError('down', { status: 503, kind: 'overloaded' });
+      }
+      yield { candidates: [{ content: { parts: [{ text: 'A complete answer.' }] }, finishReason: 'STOP' }] };
+    });
+    assert.equal(shown(await ask()), 'A complete answer.');
+  } finally {
+    setAssistantTransport(undefined);
+  }
+});
+
+test('AI assistant: free-quota handling (second model, daily limit, app cap)', { skip }, async () => {
+  const { env } = await import('../src/config/env.js');
+  const { setAssistantTransport, nextQuotaReset, quotaDay } = await import('../src/services/assistant/engine.js');
+  const { classifyError } = await import('../src/services/assistant/gemini.js');
+  const { AssistantUsage } = await import('../src/models/assistant.js');
+  const body = (id) => ({ error: { code: 429, message: 'quota', status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: id }] }, { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '0.01s' }] } });
+  const daily = () => classifyError(429, body('GenerateRequestsPerDayPerProjectPerModel-FreeTier'));
+  const minute = () => classifyError(429, body('GenerateRequestsPerMinutePerProjectPerModel-FreeTier'));
+  assert.equal(daily().kind, 'daily');
+  assert.equal(minute().kind, 'rate');
+  assert.equal(minute().retryAfterMs, 10);
+  assert.equal(classifyError(400, { error: { message: 'API key not valid' } }).kind, 'auth');
+  // midnight Pacific: 08:00 UTC in winter, 07:00 UTC in summer
+  assert.equal(nextQuotaReset(new Date('2026-12-16T10:00:00Z')).toISOString(), '2026-12-17T08:00:00.000Z');
+  assert.equal(nextQuotaReset(new Date('2026-07-16T10:00:00Z')).toISOString(), '2026-07-17T07:00:00.000Z');
+  assert.equal(quotaDay(new Date('2026-12-16T07:59:00Z')), '2026-12-15');
+
+  const ask = async () => sse((await new Client().post('/assistant/chat', { message: 'hi' }, { raw: true })).data);
+  const cap = env.ASSISTANT_DAILY_REQUESTS;
+  try {
+    // a per-minute limit that clears at once is waited out; a daily limit moves to the second free model and stays there
+    const fake = fakeGemini([{ throw: minute() }, { text: 'Hello one' }, { throw: daily() }, { text: 'Hello two' }, { text: 'Hello three' }, { throw: daily() }]);
+    setAssistantTransport(fake.run);
+    assert.equal(shown(await ask()), 'Hello one');
+    assert.equal(shown(await ask()), 'Hello two');
+    assert.equal(shown(await ask()), 'Hello three');
+    const out = (await ask()).find((e) => e.event === 'error').data;
+    assert.equal(out.code, 'AI_QUOTA');
+    assert.equal(out.retryable, false);
+    assert.match(out.message, /IST/);
+    const [a, b] = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+    assert.deepEqual(fake.calls.map((x) => x.model), [a, a, a, b, b, b]);
+    await ask();
+    assert.equal(fake.calls.length, 6, 'no request is sent once both quotas are known to be used up');
+
+    // our own app-wide cap stops before Google's limit
+    const capped = fakeGemini([]);
+    setAssistantTransport(capped.run);
+    env.ASSISTANT_DAILY_REQUESTS = 1;
+    assert.equal((await ask()).find((e) => e.event === 'error').data.code, 'AI_QUOTA');
+    assert.equal(capped.calls.length, 0);
+  } finally {
+    env.ASSISTANT_DAILY_REQUESTS = cap;
+    setAssistantTransport(undefined);
+    await AssistantUsage.deleteMany({});
+  }
+});
+
+test('AI assistant grounding: supported, derived and invented amounts', { skip }, async () => {
+  const { Facts, unsupported, claimsAllergenFree } = await import('../src/services/assistant/grounding.js');
+  const f = new Facts();
+  f.addTool({ results: [{ final_price_rupees: 177.45, rating: 4.7, delivery_minutes_estimate: 27, best_coupon: { code: 'DEMO-TG15', saves_rupees: 15 } }, { final_price_rupees: 208.95 }] });
+  f.addUser('2 logon ke liye 500 ke andar');
+  assert.deepEqual(unsupported('₹177.45 vs ₹209: save ₹31.50. Budget ₹500, yaani ₹250 each. Code DEMO-TG15 saves ₹15.', f), []);
+  assert.deepEqual(unsupported('Only ₹27!', f), ['₹27']); // 27 is minutes, not a price
+  assert.deepEqual(unsupported('लगभग 120 रुपये', f), ['₹120']);
+  assert.deepEqual(unsupported('Rs 150-200 mein mil jayega', f), ['₹150', '₹200']);
+  assert.deepEqual(unsupported('Use coupon FLAT50', f), ['FLAT50']);
+  for (const s of ['These veg snacks are peanut-free.', 'veg snacks jo peanuts-free hain', 'It has no nuts, enjoy!', 'यह मूंगफली मुक्त है।']) assert.equal(claimsAllergenFree(s), true, s);
+  for (const s of ["I can't confirm these are peanut-free.", 'Please ask the restaurant if it is nut-free.', 'Got it: vegetarian, no peanuts.', 'You can make poha without peanuts.', 'peanuts-free hai ya nahi, restaurant se puch lein']) assert.equal(claimsAllergenFree(s), false, s);
+  assert.deepEqual(unsupported('This is nut-free.', f), []);
+  f.addUser('I have a peanut allergy');
+  assert.equal(unsupported('This is nut-free.', f).length, 1);
+  const { replyLanguage } = await import('../src/services/assistant/prompt.js');
+  assert.match(replyLanguage('Where is chicken biryani cheapest?'), /^English/);
+  assert.match(replyLanguage('order the cheapest masala dosa for me'), /^English/);
+  assert.match(replyLanguage('sabse sasta biryani kahan hai'), /^Hinglish/);
+  assert.match(replyLanguage('पोहा कैसे बनाऊँ'), /Devanagari/);
+});
+
+test('AI assistant tools: every tool answers from MealScout data; links are platform-only', { skip }, async () => {
+  const { runTool, safeOrderUrl } = await import('../src/services/assistant/tools.js');
+  const ctx = { location: { locality: 'Nerul' }, user: null };
+  const j = async (name, input, c = ctx) => {
+    const r = await runTool(name, input, c);
+    return { ...r, data: JSON.parse(r.content) };
+  };
+  const cmp = await j('compare_dish_prices', { dish: 'chicken dum biryani' });
+  assert.ok(!cmp.isError, cmp.content);
+  assert.match(cmp.content, /Toing/);
+  const offers = await j('find_offers', { platform: 'swiggy' });
+  assert.match(offers.content, /DEMO-FLAT30/);
+  const recipe = await j('get_recipe', { recipe: 'poha', servings: 2 });
+  assert.ok(!recipe.isError, recipe.content);
+  assert.ok(recipe.content.includes('Rinse the poha'));
+  assert.equal(recipe.data.prep_minutes, 5);
+  assert.equal(recipe.cards[0].kind, 'recipe');
+  const byIngredients = await j('find_recipes', { ingredients: ['potato', 'onion'] });
+  assert.ok(!byIngredients.isError && byIngredients.cards.length >= 1);
+  const cvo = await j('cook_vs_order', { recipe: 'chicken dum biryani', servings: 1 });
+  assert.ok(!cvo.isError, cvo.content);
+  const noLoc = await j('search_food', { query: 'biryani' }, { location: null, user: null });
+  assert.equal(noLoc.data.error, 'no_location'); // a normal result telling the model to ask for the location
+  const named = await j('search_food', { query: 'biryani', area: 'Nerul' }, { location: null, user: null });
+  assert.ok(named.data.results.length >= 1, 'an area typed in the chat works without a saved location');
+  assert.equal((await j('search_food', { query: 'biryani', area: 'Zzyzxville' }, { location: null, user: null })).data.error, 'area_not_found');
+  assert.equal((await j('nope', {})).isError, true);
+  assert.equal(safeOrderUrl('https://www.swiggy.com/restaurants/x', 'swiggy'), 'https://www.swiggy.com/restaurants/x');
+  assert.equal(safeOrderUrl('https://evil.example/swiggy.com', 'swiggy'), null);
+  assert.equal(safeOrderUrl('http://www.swiggy.com/x', 'swiggy'), null);
+  assert.equal(safeOrderUrl('javascript:alert(1)', 'zomato'), null);
 });

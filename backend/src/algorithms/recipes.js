@@ -156,7 +156,8 @@ export function filterRecipes(list, { q = '', diet, tag, category }, ingredients
     const rel = recipeRelevance(r, q, ingredients);
     if (rel > 0) out.push({ r, rel });
   }
-  out.sort((a, b) => b.rel - a.rel || Number(a.r.home || false) - Number(b.r.home || false) || a.r.name.localeCompare(b.r.name));
+  // Equal relevance: full recipes (ingredients, cost, method) before video-only cards, then name order.
+  out.sort((a, b) => b.rel - a.rel || Number(b.r.hasRecipe || false) - Number(a.r.hasRecipe || false) || Number(a.r.home || false) - Number(b.r.home || false) || a.r.name.localeCompare(b.r.name));
   return out.map((x) => x.r);
 }
 

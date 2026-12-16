@@ -174,7 +174,7 @@ export function planSummaryText({ groupName, size, plan, members, amounts, invit
   ];
   if (amounts?.length) lines.push('', 'Contributions:', ...members.map((m, i) => `• ${m.name}: ${inr(amounts[i])}`));
   if (inviteUrl) lines.push('', `Join the group: ${inviteUrl}`);
-  lines.push('', 'Prices are simulated MealScout demo data, not live platform prices.');
+  lines.push('', 'Prices are MealScout estimates; check the app before ordering.');
   return lines.join('\n');
 }
 

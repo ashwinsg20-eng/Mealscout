@@ -17,7 +17,7 @@ import { Restaurant, MenuListing } from '../models/catalog.js';
 import { notFound, badRequest } from '../utils/http.js';
 
 export const DISCLAIMER_DEMO =
-  'DEMO MODE: restaurants, prices, fees, coupons and ratings are SIMULATED for demonstration and are not live platform data. Delivery time and serviceability are estimates.';
+  'DEVELOPMENT DATA: restaurants, prices, fees, coupons and ratings are SIMULATED and are not live platform data. Delivery time and serviceability are estimates.';
 export const DISCLAIMER_REAL =
   'Prices come from curated/licensed/user-provided observations with the timestamps shown; they may differ from the live app at checkout. MealScout is not affiliated with any platform.';
 
@@ -420,15 +420,20 @@ export async function restaurantMenu(restaurantId, origin, user) {
 // gap between the cheapest and dearest platform for the SAME dish at the SAME restaurant
 // (only when at least two platforms price it, otherwise the deal has no savings figure).
 export const DEAL_SORTS = ['price', 'fastest', 'rating', 'value', 'savings'];
-export async function nearbyDeals({ origin, radiusKm = 6, budgetPaise, category, diet, mood, platforms, freeDelivery, fast, highRated, mealForTwo, limit = 24, sort, user }) {
+export async function nearbyDeals({ origin, radiusKm = 6, q, budgetPaise, category, diet, mood, platforms, freeDelivery, fast, highRated, mealForTwo, limit = 24, sort, user }) {
   const nearby = await nearbyRestaurants(origin, radiusKm);
   const catalog = await getCatalog();
   const byId = new Map(catalog.map((d) => [d.dishId, d]));
   // budgetPaise is compared against the FINAL payable amount below (item + delivery + packaging +
   // platform fee + taxes + small-order fee − best eligible coupon), never the base item price.
-  const dishIds = catalog
+  let dishIds = catalog
     .filter((d) => dishMatchesFilters(d, { category, diet }) && dishMatchesMood(d, mood))
     .map((d) => d.dishId);
+  // Free-text search (typo-tolerant, aliases and native scripts) narrows the dishes before any listing is priced.
+  if (q && dishIds.length) {
+    const hits = await searchDishes(q, catalog, { topK: 80, ids: dishIds });
+    dishIds = hits.filter((h) => h.score >= 0.62).map((h) => h.id);
+  }
   const { listings, status } = await fanOut({ dishIds, restaurants: nearby }, { platforms });
   const qty = mealForTwo ? 2 : 1;
   const userCtx = userContext(user);
@@ -464,7 +469,7 @@ export async function nearbyDeals({ origin, radiusKm = 6, budgetPaise, category,
       const maxFinalPaise = platformsPriced >= 2 ? Math.max(...prices) : null;
       const savingsVsDearestPaise = maxFinalPaise != null ? Math.max(0, maxFinalPaise - o.finalPaise) : null;
       const valueScore = o.rating != null && o.finalPaise > 0 ? Math.round((o.rating / (o.finalPaise / 10000)) * 1000) / 1000 : null;
-      return { ...brief(o), dishId: o.dishId, dishName: d?.canonicalName, category: d?.category, foodType: d?.foodType, restaurantId: o.restaurantId, locality: o.locality, distanceKm: o.distanceKm, quantity: qty, tags, dataType: o.dataType, collectedAt: o.collectedAt, conditional: Boolean(o.bestCoupon?.conditional), platformsPriced, maxFinalPaise, savingsVsDearestPaise, valueScore };
+      return { ...brief(o), dishId: o.dishId, dishName: d?.canonicalName, category: d?.category, foodType: d?.foodType, restaurantId: o.restaurantId, locality: o.locality, distanceKm: o.distanceKm, quantity: qty, tags, dataType: o.dataType, collectedAt: o.collectedAt, orderUrl: o.orderUrl || null, conditional: Boolean(o.bestCoupon?.conditional), platformsPriced, maxFinalPaise, savingsVsDearestPaise, valueScore };
     })
     .sort(dealSorter(sort, highRated))
     .slice(0, limit);

@@ -3,6 +3,9 @@ import mongoose from 'mongoose';
 import { User, Session, SavedLocation, AuthToken } from '../models/user.js';
 import { Favorite, SearchHistory, Alert, Notification, Expense, Budget, Feedback } from '../models/activity.js';
 import { MenuListing } from '../models/catalog.js';
+import { AssistantConversation, AssistantUsage } from '../models/assistant.js';
+import { BillScan } from '../models/billScan.js';
+import { exportMemberships, forgetUser } from '../services/groupService.js';
 import { audit } from '../models/admin.js';
 import { verifyPassword } from '../security/password.js';
 import { toSafeCsv } from '../services/importService.js';
@@ -19,7 +22,7 @@ export async function updatePreferences(req, res) {
   const set = {};
   for (const [k, v] of Object.entries(req.body)) set[`preferences.${k}`] = v;
   if (!Object.keys(set).length) return res.json({ preferences: req.user.preferences });
-  const u = await User.findByIdAndUpdate(uid(req), { $set: set }, { new: true });
+  const u = await User.findByIdAndUpdate(uid(req), { $set: set }, { returnDocument: 'after' });
   res.json({ preferences: u.preferences });
 }
 
@@ -38,7 +41,7 @@ export async function listFavorites(req, res) {
   res.json({ favorites: await Favorite.find({ userId: uid(req) }).sort({ createdAt: -1 }).lean() });
 }
 export async function addFavorite(req, res) {
-  const f = await Favorite.findOneAndUpdate({ userId: uid(req), type: req.body.type, refId: req.body.refId }, { $set: { label: req.body.label, meta: req.body.meta || {} } }, { upsert: true, new: true });
+  const f = await Favorite.findOneAndUpdate({ userId: uid(req), type: req.body.type, refId: req.body.refId }, { $set: { label: req.body.label, meta: req.body.meta || {} } }, { upsert: true, returnDocument: 'after' });
   res.status(201).json({ favorite: f });
 }
 export async function deleteFavorite(req, res) {
@@ -78,10 +81,10 @@ export async function createAlert(req, res) {
   if ((await Alert.countDocuments({ userId: uid(req) })) >= 50) throw badRequest('Alert limit reached (50)');
   if (req.body.channel === 'email' && !req.user.emailVerified) throw badRequest('Verify your email to receive email alerts');
   const a = await Alert.create({ ...req.body, label: req.body.label || l.externalName, userId: uid(req) });
-  res.status(201).json({ alert: a, note: 'Alerts compare the item price from new observations. Demo data changes only when an admin imports or simulates observations.' });
+  res.status(201).json({ alert: a, note: 'Alerts compare the item price from new observations; prices change when new data is imported.' });
 }
 export async function updateAlert(req, res) {
-  const a = await Alert.findOneAndUpdate({ _id: req.params.id, userId: uid(req) }, { $set: req.body }, { new: true });
+  const a = await Alert.findOneAndUpdate({ _id: req.params.id, userId: uid(req) }, { $set: req.body }, { returnDocument: 'after' });
   if (!a) throw notFound('Alert not found');
   res.json({ alert: a });
 }
@@ -97,12 +100,12 @@ export async function listNotifications(req, res) {
   res.json({ notifications: items, unread: items.filter((n) => !n.readAt).length });
 }
 export async function readNotification(req, res) {
-  const n = await Notification.findOneAndUpdate({ _id: req.params.id, userId: uid(req) }, { $set: { readAt: new Date() } }, { new: true });
+  const n = await Notification.findOneAndUpdate({ _id: req.params.id, userId: uid(req) }, { $set: { readAt: new Date() } }, { returnDocument: 'after' });
   if (!n) throw notFound('Notification not found');
   res.json({ notification: n });
 }
 export async function notificationPrefs(req, res) {
-  const u = await User.findByIdAndUpdate(uid(req), { $set: { 'preferences.notifications': { inApp: Boolean(req.body.inApp), email: Boolean(req.body.email) } } }, { new: true });
+  const u = await User.findByIdAndUpdate(uid(req), { $set: { 'preferences.notifications': { inApp: Boolean(req.body.inApp), email: Boolean(req.body.email) } } }, { returnDocument: 'after' });
   res.json({ notifications: u.preferences.notifications });
 }
 
@@ -115,7 +118,7 @@ export async function createExpense(req, res) {
   res.status(201).json({ expense: await Expense.create({ ...req.body, userId: uid(req) }) });
 }
 export async function updateExpense(req, res) {
-  const e = await Expense.findOneAndUpdate({ _id: req.params.id, userId: uid(req) }, { $set: req.body }, { new: true });
+  const e = await Expense.findOneAndUpdate({ _id: req.params.id, userId: uid(req) }, { $set: req.body }, { returnDocument: 'after' });
   if (!e) throw notFound('Expense not found');
   res.json({ expense: e });
 }
@@ -166,7 +169,7 @@ export async function getBudget(req, res) {
   res.json({ budget: (await Budget.findOne({ userId: uid(req) }).lean()) || { monthlyLimitPaise: null, warnAtPct: 80 } });
 }
 export async function putBudget(req, res) {
-  res.json({ budget: await Budget.findOneAndUpdate({ userId: uid(req) }, { $set: req.body }, { upsert: true, new: true }) });
+  res.json({ budget: await Budget.findOneAndUpdate({ userId: uid(req) }, { $set: req.body }, { upsert: true, returnDocument: 'after' }) });
 }
 
 /** Import personal expenses from CSV: Date,Platform,Restaurant,Items,Item_Total,Fees,Tax,Discount,Total */
@@ -209,14 +212,16 @@ export async function feedback(req, res) {
 // ---------- privacy: export & delete ----------
 export async function exportData(req, res) {
   const id = uid(req);
-  const [user, locations, favorites, history, alerts, notifications, expenses, budget, sessions] = await Promise.all([
+  const [user, locations, favorites, history, alerts, notifications, expenses, budget, sessions, assistantChats, billScans, groups, feedback] = await Promise.all([
     User.findById(id).lean(), SavedLocation.find({ userId: id }).lean(), Favorite.find({ userId: id }).lean(), SearchHistory.find({ userId: id }).lean(), Alert.find({ userId: id }).lean(),
     Notification.find({ userId: id }).lean(), Expense.find({ userId: id }).lean(), Budget.findOne({ userId: id }).lean(), Session.find({ userId: id }, { tokenHash: 0, previousHashes: 0 }).lean(),
+    AssistantConversation.find({ ownerKey: `u:${id}` }, { title: 1, display: 1, createdAt: 1, updatedAt: 1 }).lean(),
+    BillScan.find({ userId: id }).lean(), exportMemberships(id), Feedback.find({ userId: id }).lean(),
   ]);
   delete user.passwordHash;
   delete user.twoFactor;
   res.setHeader('Content-Disposition', 'attachment; filename="mealscout-my-data.json"');
-  res.json({ exportedAt: new Date(), user, locations, favorites, history, alerts, notifications, expenses, budget, sessions });
+  res.json({ exportedAt: new Date(), user, locations, favorites, history, alerts, notifications, expenses, budget, sessions, assistantChats, billScans, groups, feedback });
 }
 
 export async function deleteAccount(req, res) {
@@ -227,6 +232,8 @@ export async function deleteAccount(req, res) {
   await Promise.all([
     SavedLocation.deleteMany({ userId: id }), Favorite.deleteMany({ userId: id }), SearchHistory.deleteMany({ userId: id }), Alert.deleteMany({ userId: id }),
     Notification.deleteMany({ userId: id }), Expense.deleteMany({ userId: id }), Budget.deleteMany({ userId: id }), Session.deleteMany({ userId: id }), AuthToken.deleteMany({ userId: id }),
+    AssistantConversation.deleteMany({ ownerKey: `u:${id}` }), AssistantUsage.deleteMany({ ownerKey: `u:${id}` }),
+    BillScan.deleteMany({ userId: id }), forgetUser(id), Feedback.updateMany({ userId: id }, { $set: { userId: null } }),
   ]);
   await User.deleteOne({ _id: id });
   await audit(req, 'user.account_deleted', { category: 'security', target: String(id) });

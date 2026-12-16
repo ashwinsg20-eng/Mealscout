@@ -218,7 +218,7 @@ export async function compareBill({ bill, origin, user }) {
     health,
     cook,
     notes,
-    labels: { uploaded: 'Your uploaded bill (real)', alternatives: env.DATA_MODE === 'demo' ? 'Alternative prices are simulated demo data' : 'Alternative prices from MealScout’s dataset' },
+    labels: { uploaded: 'Your uploaded bill (real)', alternatives: env.DATA_MODE === 'demo' ? 'Alternative prices are simulated development data' : 'Alternative prices from MealScout’s dataset' },
     location: { label: origin.label || origin.locality || null },
     dataMode: env.DATA_MODE,
     disclaimer: disclaimer(),

@@ -97,7 +97,7 @@ await step('migrate', [], async (c) => {
     c.droppedIndex = 'locality_1_city_1';
   }
   // demo localities created before nameLower existed: fill it so prefix search finds them
-  if (!DRY) c.nameLowerFilled = (await M.Locality.updateMany({ nameLower: { $exists: false } }, [{ $set: { nameLower: { $toLower: '$locality' } } }])).modifiedCount;
+  if (!DRY) c.nameLowerFilled = (await M.Locality.updateMany({ nameLower: { $exists: false } }, [{ $set: { nameLower: { $toLower: '$locality' } } }], { updatePipeline: true })).modifiedCount;
   if (!DRY) { await M.Locality.syncIndexes(); for (const m of [M.Restaurant, M.Dish, M.MenuListing, M.PlatformListing, M.Coupon, M.GeoState, M.GeoCity, M.GeoDistrict]) await m.createIndexes(); }
 });
 

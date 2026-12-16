@@ -122,7 +122,7 @@ export default function LocationPicker() {
               <option value="">Choose a state / union territory…</option>
               {states.map((s) => (
                 <option key={s.stateId} value={s.stateId}>
-                  {s.name}{s.kind === 'ut' ? ' (UT)' : ''}{s.restaurants ? ` · ${s.restaurants} demo outlets` : ' · no demo outlets yet'}
+                  {s.name}{s.kind === 'ut' ? ' (UT)' : ''}{s.restaurants ? ` · ${s.restaurants} restaurants` : ' · no restaurants yet'}
                 </option>
               ))}
             </select>
@@ -168,7 +168,7 @@ export default function LocationPicker() {
         )}
         {covered.length > 0 && (
           <div>
-            <p className="label">Cities with demo coverage</p>
+            <p className="label">Cities with restaurant data</p>
             <div className="flex flex-wrap gap-2">
               {covered.map((c) => (
                 <button key={c.cityId} className="chip border-gray-300 hover:border-brand hover:text-brand-700" onClick={() => pick(cityLoc(c))}>
@@ -176,7 +176,7 @@ export default function LocationPicker() {
                 </button>
               ))}
             </div>
-            <p className="muted mt-2 text-xs">Places & PIN codes: GeoNames (CC BY 4.0). Outlets, prices and offers are simulated demo data.</p>
+            <p className="muted mt-2 text-xs">Places & PIN codes: GeoNames (CC BY 4.0).</p>
           </div>
         )}
       </div>

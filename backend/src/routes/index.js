@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { ah } from '../utils/http.js';
 import { validate } from '../middleware/validate.js';
 import { optionalAuth, requireAuth, requireRole } from '../middleware/auth.js';
-import { authLimiter, loginLimiter, aiLimiter, compareLimiter, videoLimiter, ocrLimiter } from '../middleware/security.js';
+import { authLimiter, loginLimiter, aiLimiter, assistantLimiter, assistantDailyLimiter, compareLimiter, videoLimiter, ocrLimiter } from '../middleware/security.js';
 import * as S from '../validators/schemas.js';
 import * as auth from '../controllers/authController.js';
 import * as food from '../controllers/foodController.js';
@@ -13,6 +13,7 @@ import * as admin from '../controllers/adminController.js';
 import * as dataset from '../controllers/datasetAdminController.js';
 import * as recipe from '../controllers/recipeController.js';
 import * as ai from '../controllers/aiController.js';
+import * as assistant from '../controllers/assistantController.js';
 import * as group from '../controllers/groupController.js';
 import * as bill from '../controllers/billController.js';
 import { health, ready } from '../controllers/healthController.js';
@@ -123,8 +124,15 @@ r.post('/groups/:id/close', requireAuth, validate({ params: S.groupIdParam }), a
 r.post('/ai/search', aiLimiter, validate({ body: S.aiSearchBody }), ah(ai.aiSearch));
 r.post('/ai/match', aiLimiter, validate({ body: S.aiMatchBody }), ah(ai.aiMatch));
 r.post('/ai/explain', aiLimiter, validate({ body: z.object({ dishId: z.string().max(40), restaurantId: z.string().max(40).optional(), quantity: z.number().int().min(1).max(20).optional(), location: S.locationBody }) }), ah(ai.aiExplain));
-r.post('/ai/chat', aiLimiter, validate({ body: S.chatBody }), ah(ai.aiChat));
 r.post('/ai/alternatives', aiLimiter, validate({ body: z.object({ dishId: z.string().max(40), location: S.locationBody }) }), ah(ai.aiAlternatives));
+
+// ----- AI assistant (Google Gemini, server-side key; conversations scoped to their owner) -----
+r.get('/assistant/status', ah(assistant.status));
+r.get('/assistant/conversations', ah(assistant.listConversations));
+r.delete('/assistant/conversations', ah(assistant.clearConversations));
+r.get('/assistant/conversations/:id', validate({ params: S.assistantIdParam }), ah(assistant.getConversation));
+r.delete('/assistant/conversations/:id', validate({ params: S.assistantIdParam }), ah(assistant.deleteConversation));
+r.post('/assistant/chat', assistantLimiter, assistantDailyLimiter, validate({ body: S.assistantChatBody }), ah(assistant.chat));
 
 // ----- users (registered) -----
 r.get('/users/preferences', requireAuth, ah(user.getPreferences));

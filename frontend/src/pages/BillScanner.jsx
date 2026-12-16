@@ -306,7 +306,7 @@ function Privacy() {
         <li>Recent Scans are saved only if you tap “Save scan”, contain only the structured summary, and can be deleted any time.</li>
         <li>Uploads are size-checked (10 MB), type-checked and rate-limited.</li>
       </ul>
-      <p className="mt-2 text-[11px] text-slate-500">Alternative prices come from MealScout’s simulated demo dataset; your uploaded bill is real. Savings are estimates, not guarantees.</p>
+      <p className="mt-2 text-[11px] text-slate-500">Alternative prices come from MealScout’s data; your uploaded bill is real. Savings are estimates, not guarantees.</p>
     </details>
   );
 }

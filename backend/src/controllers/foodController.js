@@ -19,7 +19,7 @@ async function recordSearch(req, entry) {
 }
 
 // ---------- Location ----------
-const GEO_SOURCE = 'Localities & PIN codes: GeoNames (CC BY 4.0) + MealScout demo gazetteer. Coordinates are approximate.';
+const GEO_SOURCE = 'Localities & PIN codes: GeoNames (CC BY 4.0) + MealScout gazetteer. Coordinates are approximate.';
 export async function statesCtl(req, res) {
   res.set('Cache-Control', 'public, max-age=300');
   res.json({ states: await listStates(), source: GEO_SOURCE });
@@ -223,7 +223,7 @@ export async function optimizeCouponsCtl(req, res) {
 export async function dealsCtl(req, res) {
   const q = req.query;
   const origin = await resolveLocation(q);
-  res.json(await nearbyDeals({ origin, radiusKm: q.radiusKm, budgetPaise: q.budget ? q.budget * 100 : undefined, category: q.category, diet: q.diet, mood: q.mood, platforms: q.platforms, freeDelivery: q.freeDelivery, fast: q.fast, highRated: q.highRated, mealForTwo: q.mealForTwo, limit: q.limit, sort: q.sort, user: req.user }));
+  res.json(await nearbyDeals({ origin, radiusKm: q.radiusKm, q: q.q, budgetPaise: q.budget ? q.budget * 100 : undefined, category: q.category, diet: q.diet, mood: q.mood, platforms: q.platforms, freeDelivery: q.freeDelivery, fast: q.fast, highRated: q.highRated, mealForTwo: q.mealForTwo, limit: q.limit, sort: q.sort, user: req.user }));
 }
 export async function recommendationsCtl(req, res) {
   const origin = await resolveLocation(req.body?.location || {});

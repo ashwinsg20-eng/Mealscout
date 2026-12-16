@@ -29,7 +29,7 @@ export async function analytics(_req, res) {
     integrations: adapterStats(),
     ai: await aiHealth(true),
     feedback,
-    scope: 'Counts reflect only the data stored in this MealScout instance (demo dataset covers Mumbai/Navi Mumbai localities). No national-level claims.',
+    scope: 'Counts reflect only the data stored in this MealScout instance. No national-level claims.',
     dataMode: env.DATA_MODE,
   });
 }
@@ -87,7 +87,7 @@ export async function listRestaurantsAdmin(req, res) {
 }
 export async function upsertRestaurant(req, res) {
   const { lat, lng, ...rest } = req.body;
-  const r = await Restaurant.findOneAndUpdate({ restaurantId: rest.restaurantId }, { $set: { ...rest, location: { type: 'Point', coordinates: [lng, lat] } } }, { upsert: true, new: true });
+  const r = await Restaurant.findOneAndUpdate({ restaurantId: rest.restaurantId }, { $set: { ...rest, location: { type: 'Point', coordinates: [lng, lat] } } }, { upsert: true, returnDocument: 'after' });
   await audit(req, 'admin.restaurant_upsert', { category: 'data', target: rest.restaurantId });
   clearAdapterCaches();
   res.json({ restaurant: r });
@@ -114,7 +114,7 @@ export async function listMenuAdmin(req, res) {
 export async function updateMenuListing(req, res) {
   const before = await MenuListing.findById(req.params.id).lean();
   if (!before) throw notFound('Listing not found');
-  const m = await MenuListing.findByIdAndUpdate(req.params.id, { $set: { ...req.body, collectedAt: new Date() } }, { new: true });
+  const m = await MenuListing.findByIdAndUpdate(req.params.id, { $set: { ...req.body, collectedAt: new Date() } }, { returnDocument: 'after' });
   if (req.body.pricePaise && req.body.pricePaise !== before.pricePaise) {
     await PriceObservation.create({ menuListingId: m._id, recordId: m.recordId, platformId: m.platformId, restaurantId: m.restaurantId, dishId: m.dishId, basePricePaise: m.pricePaise, packagingPaise: m.packagingPaise, dataType: m.dataType, source: `admin edit by ${req.user.email}`, observedAt: new Date(), conditions: 'admin manual entry' });
     evaluateAlerts().catch(() => {});
@@ -141,7 +141,7 @@ export async function createCoupon(req, res) {
   res.status(201).json({ coupon: c });
 }
 export async function updateCoupon(req, res) {
-  const c = await Coupon.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true, runValidators: true });
+  const c = await Coupon.findByIdAndUpdate(req.params.id, { $set: req.body }, { returnDocument: 'after', runValidators: true });
   if (!c) throw notFound('Coupon not found');
   await audit(req, 'admin.coupon_update', { category: 'data', target: `${c.platformId}:${c.code}` });
   clearAdapterCaches();
@@ -163,7 +163,7 @@ export async function listUsers(req, res) {
 }
 export async function setUserStatus(req, res) {
   if (String(req.params.id) === String(req.user._id)) throw badRequest('You cannot change your own status');
-  const u = await User.findByIdAndUpdate(req.params.id, { $set: { status: req.body.status } }, { new: true });
+  const u = await User.findByIdAndUpdate(req.params.id, { $set: { status: req.body.status } }, { returnDocument: 'after' });
   if (!u) throw notFound('User not found');
   await audit(req, 'admin.user_status', { category: 'admin', target: String(u._id), details: { status: req.body.status } });
   res.json({ user: u.toSafeJSON() });

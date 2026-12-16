@@ -13,7 +13,7 @@ export default function CoverageNotice({ coverage }) {
         <p className="font-semibold">Coverage unavailable here</p>
         <p className="muted">
           {coverage.message}
-          {coverage.nearestCoveredCity && ` The nearest area with demo outlets is ${coverage.nearestCoveredCity}${coverage.nearestCoveredState ? `, ${coverage.nearestCoveredState}` : ''} (about ${coverage.nearestDistanceKm} km away).`}
+          {coverage.nearestCoveredCity && ` The nearest area MealScout covers is ${coverage.nearestCoveredCity}${coverage.nearestCoveredState ? `, ${coverage.nearestCoveredState}` : ''} (about ${coverage.nearestDistanceKm} km away).`}
         </p>
       </div>
       <button type="button" className="btn-outline shrink-0" onClick={() => setPickerOpen(true)}>Change location</button>

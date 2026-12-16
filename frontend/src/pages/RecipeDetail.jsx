@@ -118,7 +118,7 @@ function RecipeDetail({ recipeKey: key }) {
               <span className="inline-flex items-center gap-1 rounded bg-white px-1 py-0.5"><DietDot type={r.diet} /><span className="text-[10px] font-bold text-[#19251E]">{DIET[r.diet]}</span></span>
               {r.vegan && <span className="font-bold text-[#D9F99D]">Vegan</span>}
               {r.jain && <span className="font-bold text-[#D9F99D]">Jain</span>}
-              <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden /> {r.time} min</span>
+              <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden /> {r.method ? `Prep ${r.method.prepMinutes} min · Cook ${r.method.cookMinutes} min` : `${r.time} min`}</span>
               <span>{r.difficulty}</span>
             </p>
             {r.allergens?.length > 0 && <p className="mt-1 text-[11px] text-[#FFD0AA]">Contains: {r.allergens.join(', ')}</p>}
@@ -205,6 +205,21 @@ function RecipeDetail({ recipeKey: key }) {
                 <a href={`https://wa.me/?text=${encodeURIComponent(listText)}`} target="_blank" rel="noopener noreferrer" className="ms-tap flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] text-xs font-bold text-[#0B3D1F]"><MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp</a>
               </div>
               <p className="mt-2 text-[11px] text-ms-slate">Your checklist, prices and servings are saved on this device.</p>
+            </section>
+          )}
+
+          {r.method?.steps?.length > 0 && (
+            <section aria-labelledby="method-h" className="rounded-[22px] border border-ms-border bg-ms-card p-4 sm:p-5">
+              <h2 id="method-h" className="text-[17px] font-extrabold tracking-tight text-ms-ink sm:text-xl">Method</h2>
+              <p className="text-xs text-ms-slate">Prep {r.method.prepMinutes} min · Cook {r.method.cookMinutes} min · quantities are in the ingredient list above</p>
+              <ol className="mt-3 space-y-2.5">
+                {r.method.steps.map((step, i) => (
+                  <li key={i} className="flex gap-3 text-sm leading-relaxed text-ms-ink">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#183F32] text-[11px] font-bold text-white dark:bg-[#D9F99D] dark:text-[#183F32]" aria-hidden>{i + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
             </section>
           )}
 

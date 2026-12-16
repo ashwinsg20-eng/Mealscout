@@ -2,7 +2,7 @@
 
 This guide explains how to rebuild, seed, update, prune, remove and expand the India dataset. All commands run from the
 repository root, with the Python virtual environment at `ai-service/.venv` (Python 3.14, standard library only for
-these scripts) and Node 20+.
+these scripts) and Node 20.19+.
 
 > Before every import: **back up the database.** Imports never delete or overwrite user data, but a backup makes any
 > step reversible.

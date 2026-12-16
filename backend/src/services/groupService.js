@@ -168,6 +168,8 @@ function joinCode() {
   return [...b].map((x) => CODE_ALPHABET[x % 32]).join('');
 }
 
+const FORMER = 'Former member';
+
 function memberOf(s, user) {
   return s.members.find((m) => m.userId && String(m.userId) === String(user._id)) || null;
 }
@@ -215,7 +217,7 @@ export function serialise(s, me, extra = {}) {
     }),
     suggestions: s.suggestions
       .filter((x) => !x.removed)
-      .map((x) => ({ suggestionId: x.suggestionId, dishId: x.dishId, name: x.name, by: s.members.find((m) => m.memberId === x.byMemberId)?.name || 'Former member', mine: x.byMemberId === me.memberId, votes: x.voterIds.length, votedByMe: x.voterIds.includes(me.memberId) }))
+      .map((x) => ({ suggestionId: x.suggestionId, dishId: x.dishId, name: x.name, by: s.members.find((m) => m.memberId === x.byMemberId)?.name || FORMER, mine: x.byMemberId === me.memberId, votes: x.voterIds.length, votedByMe: x.voterIds.includes(me.memberId) }))
       .sort((a, b) => b.votes - a.votes),
     votingRules: { maxVotesPerMember: GROUP_LIMITS.maxVotesPerMember, myVotes: s.suggestions.filter((x) => !x.removed && x.voterIds.includes(me.memberId)).length },
     finalPlan: s.finalPlan,
@@ -339,6 +341,41 @@ export async function leaveSession(sessionId, user) {
   for (const sg of s.suggestions) sg.voterIds = sg.voterIds.filter((v) => v !== me.memberId);
   await s.save();
   return { left: true };
+}
+
+/** The person's own details in each group they belong to (for "export my data"). */
+export async function exportMemberships(userId) {
+  const ss = await GroupSession.find({ 'members.userId': userId }).lean();
+  return ss.map((s) => ({ name: s.name, status: s.status, createdAt: s.createdAt, me: s.members.find((m) => String(m.userId) === String(userId)) }));
+}
+
+/**
+ * Account deletion: removes the person's details from every group. Groups they created are deleted, or closed and
+ * anonymised when others are in them, so the other members keep their plan and split.
+ */
+export async function forgetUser(userId) {
+  const isMe = (m) => m.userId && String(m.userId) === String(userId);
+  for (const s of await GroupSession.find({ $or: [{ ownerId: userId }, { 'members.userId': userId }] })) {
+    const me = s.members.find(isMe);
+    if (String(s.ownerId) === String(userId)) {
+      if (!s.members.some((m) => !isMe(m))) {
+        await s.deleteOne();
+        continue;
+      }
+      if (me) Object.assign(me, { userId: null, name: FORMER, diet: 'none', preferredFood: '', cuisine: '', spice: 'any', avoid: '', allergies: '', maxContributionPaise: null });
+      s.location = undefined; // the creator's delivery area
+      if (s.status !== 'closed') Object.assign(s, { status: 'closed', closedAt: new Date() });
+    } else {
+      s.members = s.members.filter((m) => !isMe(m));
+      for (const sg of s.suggestions) sg.voterIds = sg.voterIds.filter((v) => v !== me.memberId);
+    }
+    const mine = me && s.split?.allocations?.find((a) => a.memberId === me.memberId);
+    if (mine) {
+      mine.name = FORMER;
+      s.markModified('split');
+    }
+    await s.save();
+  }
 }
 
 export async function addSuggestion(sessionId, { dishId }, user) {

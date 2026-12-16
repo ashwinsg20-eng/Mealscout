@@ -276,7 +276,7 @@ export async function knownVideos(recipes, lang) {
 
 async function saveCache(recipe, lang, doc, ttl) {
   const now = new Date();
-  await RecipeVideo.findOneAndUpdate({ dishKey: recipe.key, lang }, { $set: { ...doc, dishKey: recipe.key, lang, verifiedAt: now, expiresAt: new Date(now.getTime() + ttl) } }, { upsert: true, new: true, runValidators: true });
+  await RecipeVideo.findOneAndUpdate({ dishKey: recipe.key, lang }, { $set: { ...doc, dishKey: recipe.key, lang, verifiedAt: now, expiresAt: new Date(now.getTime() + ttl) } }, { upsert: true, returnDocument: 'after', runValidators: true });
 }
 
 async function searchAndRank(recipe, lang) {

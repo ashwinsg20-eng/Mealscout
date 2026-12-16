@@ -55,7 +55,7 @@ export default function RecentScans({ scans, loading, signedIn, onRemove, onClea
                     {s.best && (<><dt className="text-slate-500">Best alternative</dt><dd>{inr(s.best.finalPaise)} · {platformName(s.best.platformId)} ({s.best.matchType})</dd></>)}
                     {s.healthScore != null && (<><dt className="text-slate-500">Health score</dt><dd>{s.healthScore} · {s.healthLabel}</dd></>)}
                   </dl>
-                  <p className="mt-2 text-[11px] text-slate-500">Alternative prices were simulated demo data at the time of the scan.</p>
+                  <p className="mt-2 text-[11px] text-slate-500">Alternative prices reflect MealScout’s data at the time of the scan.</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <button type="button" className="ms-bs-ghost flex h-9 items-center gap-1.5 px-3" onClick={() => onReopen(s)}><RotateCcw className="h-3.5 w-3.5" aria-hidden /> Re-check prices</button>
                     <button type="button" className="ms-bs-ghost flex h-9 items-center gap-1.5 px-3 text-red-600 dark:text-red-400" onClick={() => onRemove(s._id)}><Trash2 className="h-3.5 w-3.5" aria-hidden /> Delete</button>

@@ -481,7 +481,7 @@ function StepFood({ st, set, onGenerate, loading, hasLocation, onPickLocation })
           <Wand2 className="h-5 w-5" aria-hidden /> {loading ? 'Negotiating…' : 'Generate meal plan'}
         </button>
       </section>
-      <p className="flex items-start gap-1.5 text-[11px] text-[#64748B] dark:text-gray-400"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> Demo mode: prices, fees, coupons and ratings are simulated, not live platform data.</p>
+      <p className="flex items-start gap-1.5 text-[11px] text-[#64748B] dark:text-gray-400"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> Prices, fees and offers are estimates from MealScout’s data; check the app before ordering.</p>
     </>
   );
 }

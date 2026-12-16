@@ -85,6 +85,7 @@ export const couponOptimizeBody = z.object({
 
 export const dealsQuery = z.object({
   ...location,
+  q: z.string().trim().max(80).optional(),
   radiusKm: z.coerce.number().min(0.5).max(15).optional().default(6),
   budget: z.coerce.number().int().min(20).max(5000).optional(),
   category: z.string().trim().max(40).optional(),
@@ -166,7 +167,14 @@ export const budgetBody = z.object({ monthlyLimitPaise: z.number().int().min(0).
 export const historyQuery = z.object({ listingId: objectId, days: z.enum(['7', '30', '90', 'all']).optional().default('90') });
 export const idParam = z.object({ id: objectId });
 
-export const chatBody = z.object({ message: z.string().trim().min(1).max(500), location: locationBody });
+export const assistantChatBody = z
+  .object({
+    message: z.string().trim().min(1, 'Type a message').max(2000, 'Messages can be up to 2000 characters'),
+    conversationId: objectId.optional(),
+    location: z.object({ ...location, label: z.string().trim().max(120).optional() }).optional(),
+  })
+  .strict();
+export const assistantIdParam = z.object({ id: objectId });
 export const aiSearchBody = z.object({ query: z.string().trim().min(1).max(120), topK: z.number().int().min(1).max(50).optional().default(10) });
 export const aiMatchBody = z.object({ dishId: z.string().max(40), candidates: z.array(z.object({ id: z.string().max(60), name: z.string().max(160), foodType: z.string().max(10).optional(), portionSize: z.string().max(30).optional() })).max(100) });
 export const resolveUrlBody = z.object({ url: z.string().trim().min(8).max(2000), location: locationBody });

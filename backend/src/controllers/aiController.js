@@ -1,6 +1,5 @@
 import { getCatalog, getDish } from '../services/catalogService.js';
 import { searchDishes, matchCandidates, aiHealth } from '../services/aiClient.js';
-import { chat as assistantChat } from '../services/assistantService.js';
 import { findAlternatives, userContext, compareDish } from '../services/comparisonService.js';
 import { resolveLocation, nearbyRestaurants } from '../services/locationService.js';
 import { notFound } from '../utils/http.js';
@@ -24,10 +23,6 @@ export async function aiExplain(req, res) {
   const origin = await resolveLocation(req.body.location || {});
   const c = await compareDish({ dishId: String(req.body.dishId || ''), restaurantId: req.body.restaurantId, origin, quantity: Number(req.body.quantity) || 1, user: req.user, includeAlternatives: false });
   res.json({ explanation: c.explanation, summary: c.summary });
-}
-
-export async function aiChat(req, res) {
-  res.json(await assistantChat({ message: req.body.message, location: req.body.location, user: req.user }));
 }
 
 export async function aiAlternatives(req, res) {

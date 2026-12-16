@@ -78,9 +78,8 @@ const localitySchema = new Schema({
   datasetTag: { type: String, index: true },
   nameLower: { type: String, index: true },
 });
-localitySchema.pre('save', function setNameLower(next) {
+localitySchema.pre('save', function setNameLower() {
   if (this.locality && !this.nameLower) this.nameLower = this.locality.toLowerCase();
-  next();
 });
 localitySchema.index({ location: '2dsphere' });
 // A locality name can repeat inside a city with different PIN codes (India Post offices), so PIN is part of the key.

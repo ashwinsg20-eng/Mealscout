@@ -25,16 +25,11 @@ export function Logo({ className = '', animated = false, hero = false }) {
   );
 }
 
-// Full banner on every page except Home, which shows a compact "DEMO MODE · SIMULATED DATA" pill
-// in the hero instead (linking to the full disclaimer). The offline warning always shows.
-function DemoBanner({ mode, isHome }) {
-  if (mode === 'demo' && isHome) return null;
+// Server-state banner. DATA_MODE=demo exists only in local development and tests (the server refuses it in
+// production); a developer running it still sees that the data is simulated, so nothing fake passes as real.
+function StatusBanner({ mode }) {
   if (mode === 'demo')
-    return (
-      <div className="bg-amber-100 px-4 py-1.5 text-center text-xs font-medium text-amber-900 dark:bg-amber-900 dark:text-amber-100">
-        Demo mode: restaurants, prices, fees, coupons and ratings are <strong>simulated</strong> for demonstration. Not live platform data. <Link to="/disclaimer" className="underline">Learn more</Link>
-      </div>
-    );
+    return <div className="bg-slate-800 px-4 py-1 text-center text-[11px] font-medium text-slate-100">Sample data: restaurant prices and offers shown here are simulated, not real</div>;
   if (mode === 'offline') return <div className="bg-red-100 px-4 py-1.5 text-center text-xs font-medium text-red-900">Cannot reach the MealScout server. Is the backend running on port 5000? Retrying automatically…</div>;
   return null;
 }
@@ -65,7 +60,7 @@ export default function MainLayout() {
         .get('/health', { timeout: 8000 })
         .then((r) => {
           if (!alive) return;
-          setDataMode(r.data?.dataMode || 'demo');
+          setDataMode(r.data?.dataMode || 'real');
           if (recovering) {
             recovering = false;
             // tell widgets that failed while the API was down (e.g. Smart Budget Finder) to re-check
@@ -168,7 +163,7 @@ export default function MainLayout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <DemoBanner mode={dataMode} isHome={isHome} />
+      <StatusBanner mode={dataMode} />
       <header
         className={`sticky top-[env(safe-area-inset-top)] z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
           heroHeader

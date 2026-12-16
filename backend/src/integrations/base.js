@@ -2,7 +2,7 @@
 // comparison engine never needs platform-specific code, and new platforms plug in easily.
 //
 // Modes:
-//   demo          - clearly labelled SIMULATED data from MongoDB
+//   demo          - SIMULATED development dataset (DATA_MODE=demo: local development and tests only)
 //   curated       - admin-entered / imported real observations from MongoDB (licensed, curated, user_provided)
 //   partner       - authorised partner/official API (only when credentials + approval exist)
 //

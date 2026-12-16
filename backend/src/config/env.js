@@ -2,6 +2,9 @@ import dotenv from 'dotenv';
 dotenv.config({ quiet: true });
 import { z } from 'zod';
 
+// Listed as "Free of charge" on https://ai.google.dev/gemini-api/docs/pricing (checked December 2026)
+const FREE_GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
+
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().default(5000),
@@ -12,7 +15,9 @@ const schema = z.object({
   APP_URL: z.string().default('http://localhost:5173'),
   AI_SERVICE_URL: z.string().default('http://127.0.0.1:8000'),
   AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().default(2500),
-  DATA_MODE: z.enum(['demo', 'real']).default('demo'),
+  // real = only curated / licensed / user-provided / live data is served (production).
+  // demo = also serves the simulated dataset, labelled as simulated everywhere, until verified data is available.
+  DATA_MODE: z.enum(['demo', 'real']).default('real'),
   SMTP_HOST: z.string().optional().default(''),
   SMTP_PORT: z.coerce.number().int().default(587),
   SMTP_USER: z.string().optional().default(''),
@@ -24,6 +29,16 @@ const schema = z.object({
   ENABLE_JOBS: z.string().default('true'),
   // Real (non-simulated) prices older than this many days are switched off by the daily dataset maintenance job
   DATASET_STALE_DAYS: z.coerce.number().int().min(1).max(365).default(30),
+  // AI assistant (Google Gemini, free tier). The key stays on the server. Only models with a free tier are accepted, so a
+  // typo cannot select a paid one. Zero cost also requires that billing is never linked to the key's Google project.
+  GEMINI_API_KEY: z.string().trim().optional().default(''),
+  ASSISTANT_MODEL: z.enum(FREE_GEMINI_MODELS).default('gemini-3.5-flash-lite'),
+  ASSISTANT_FALLBACK_MODEL: z.union([z.literal(''), z.enum(FREE_GEMINI_MODELS)]).default('gemini-3.1-flash-lite'), // has its own free quota
+  ASSISTANT_THINKING: z.enum(['minimal', 'low', 'medium', 'high']).default('low'),
+  ASSISTANT_DAILY_REQUESTS: z.coerce.number().int().min(1).max(100000).default(450), // app-wide, per model, per day
+  ASSISTANT_TIMEOUT_MS: z.coerce.number().int().min(5000).max(300000).default(60000),
+  ASSISTANT_MAX_TURNS: z.coerce.number().int().min(4).max(200).default(40), // user messages per conversation
+  ASSISTANT_DAILY_MESSAGES: z.coerce.number().int().min(1).max(100000).default(40), // per signed-in user or guest
 });
 
 const parsed = schema.safeParse(process.env);
@@ -38,6 +53,9 @@ const e = parsed.data;
 if (e.NODE_ENV === 'production' && /change-me/.test(e.JWT_ACCESS_SECRET + e.DATA_ENCRYPTION_KEY)) {
   console.error('❌ Refusing to start in production with placeholder secrets.');
   process.exit(1);
+}
+if (e.NODE_ENV === 'production' && e.DATA_MODE === 'demo') {
+  console.warn('⚠️  DATA_MODE=demo in production: prices and offers are simulated and labelled as such. Switch to real once verified data is imported.');
 }
 
 export const env = {

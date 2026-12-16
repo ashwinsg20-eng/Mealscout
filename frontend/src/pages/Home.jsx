@@ -1,15 +1,15 @@
 import GroupPlannerCard from '../components/group/GroupPlannerCard.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useOutletContext } from 'react-router-dom';
-import { MapPin, Sparkles, Receipt, Puzzle, ArrowRight, Loader2, Lock } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { MapPin, Sparkles, Receipt, Puzzle, Loader2, Lock } from 'lucide-react';
 import SearchBar from '../components/SearchBar.jsx';
 import FoodArt, { hasFoodArt } from '../components/home/FoodArt.jsx';
-import { DemoPill, FoodComposition, PlatformMarks, PLATFORM_IDS, RadarIcon, XRayIcon, MealMatchIcon, MealLensIcon } from '../components/home/HeroVisuals.jsx';
+import { FoodComposition, PlatformMarks, PLATFORM_IDS, RadarIcon, XRayIcon, MealMatchIcon, MealLensIcon } from '../components/home/HeroVisuals.jsx';
 import { api, locParams, isServerDown, errMsg } from '../services/api.js';
 import { useLocationCtx } from '../context/LocationContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { Stars, DietDot, Skeleton, Section } from '../components/ui.jsx';
-import { inr, CATEGORY_EMOJI, platformName, timeAgo } from '../utils/format.js';
+import { Section } from '../components/ui.jsx';
+import { CATEGORY_EMOJI, timeAgo } from '../utils/format.js';
 
 const FEATURED_CATEGORIES = ['biryani', 'pizza', 'burgers', 'momos', 'chinese', 'south indian', 'north indian', 'desserts', 'beverages', 'rolls', 'thali', 'sandwiches'];
 const CATEGORY_LABEL = { burgers: 'Burger' };
@@ -18,40 +18,6 @@ const PASTEL_CYCLE = ['#FFE4C7', '#FFE8A9', '#FFDDCE', '#E4EDCF'];
 
 const BUDGET_MIN = 50;
 const BUDGET_MAX = 1000;
-
-export function DealCard({ d }) {
-  return (
-    <Link to={`/compare/${d.dishId}?restaurantId=${d.restaurantId}`} className="card group flex flex-col gap-2 p-4 transition hover:-translate-y-0.5 hover:shadow-lg">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-start gap-2">
-          <DietDot type={d.foodType} />
-          <div>
-            <p className="font-semibold leading-tight group-hover:text-brand-700">{d.dishName}</p>
-            <p className="muted text-xs">{d.outletName} · {d.distanceKm} km</p>
-          </div>
-        </div>
-        <span className="text-2xl" aria-hidden>{CATEGORY_EMOJI[d.category] || '🍽️'}</span>
-      </div>
-      <div className="mt-auto flex items-end justify-between">
-        <div>
-          <p className="text-lg font-extrabold">{inr(d.finalPaise)}</p>
-          <p className="muted text-xs">final on {platformName(d.platformId)}{d.quantity > 1 ? ` · for ${d.quantity}` : ''}</p>
-        </div>
-        <div className="text-right text-xs">
-          <Stars value={d.rating} />
-          <p className="muted">~{d.etaMinutes} min</p>
-        </div>
-      </div>
-      {d.tags?.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {d.tags.slice(0, 3).map((t) => (
-            <span key={t} className="chip border-save/30 bg-save-50 text-save-700">{t}</span>
-          ))}
-        </div>
-      )}
-    </Link>
-  );
-}
 
 const H2 = ({ id, children }) => (
   <h2 id={id} className="text-[17px] font-bold tracking-tight text-ms-ink sm:text-xl">
@@ -268,7 +234,10 @@ function ToolCard({ icon: Icon, title, text, status, to, onClick, locked }) {
 }
 
 function SmartTools({ location, user, sample, onNeedLocation }) {
-  // Bill X-Ray and AI Meal Match open a real comparison: the cheapest nearby deal loaded below.
+  // Bill X-Ray and AI Meal Match open a real comparison of the cheapest nearby dish (null = no nearby prices).
+  const nav = useNavigate();
+  const pending = !location ? 'Set location to start' : sample === undefined ? 'Finding a nearby dish…' : 'No nearby prices yet';
+  const fallback = !location ? onNeedLocation : () => nav('/deals');
   const xrayTo = sample ? `/compare/${sample.dishId}?restaurantId=${sample.restaurantId}&xray=1` : null;
   const matchTo = sample ? `/compare/${sample.dishId}?restaurantId=${sample.restaurantId}#alternatives` : null;
   return (
@@ -279,12 +248,12 @@ function SmartTools({ location, user, sample, onNeedLocation }) {
         {xrayTo ? (
           <ToolCard icon={XRayIcon} title="Bill X-Ray" text="See every hidden cost" to={xrayTo} status={`Open: ${sample.dishName}`} />
         ) : (
-          <ToolCard icon={XRayIcon} title="Bill X-Ray" text="See every hidden cost" onClick={onNeedLocation} status={location ? 'Loading a nearby bill…' : 'Set location to start'} />
+          <ToolCard icon={XRayIcon} title="Bill X-Ray" text="See every hidden cost" onClick={fallback} status={pending} />
         )}
         {matchTo ? (
           <ToolCard icon={MealMatchIcon} title="AI Meal Match" text="Find cheaper alternatives" to={matchTo} status={`Matches for ${sample.dishName}`} />
         ) : (
-          <ToolCard icon={MealMatchIcon} title="AI Meal Match" text="Find cheaper alternatives" onClick={onNeedLocation} status={location ? 'Loading a nearby dish…' : 'Set location to start'} />
+          <ToolCard icon={MealMatchIcon} title="AI Meal Match" text="Find cheaper alternatives" onClick={fallback} status={pending} />
         )}
         <ToolCard icon={MealLensIcon} title="Meal Lens" text="Understand your spending" to="/meal-lens" status={user ? 'Your spending analytics' : 'Sign in to use'} locked={!user} />
       </div>
@@ -296,10 +265,8 @@ function SmartTools({ location, user, sample, onNeedLocation }) {
 export default function Home() {
   const { location, setPickerOpen } = useLocationCtx();
   const { user } = useAuth();
-  const { dataMode } = useOutletContext() || {};
   const [cats, setCats] = useState(null); // null = loading, [] = unavailable
-  const [deals, setDeals] = useState(null);
-  const [recs, setRecs] = useState(null);
+  const [sample, setSample] = useState(undefined); // one nearby dish for the Smart Tools links: undefined = loading, null = none
   const [history, setHistory] = useState([]);
 
   useEffect(() => {
@@ -307,10 +274,9 @@ export default function Home() {
   }, []);
   useEffect(() => {
     if (!location) return;
-    setDeals(null);
-    api.get('/deals', { params: { ...locParams(location), budget: 200, limit: 8 } }).then((r) => setDeals(r.data.deals)).catch(() => setDeals([]));
-    api.post('/recommendations', { location: locParams(location) }).then((r) => setRecs(r.data)).catch(() => setRecs(null));
-  }, [location, user]);
+    setSample(undefined);
+    api.get('/deals', { params: { ...locParams(location), sort: 'price', limit: 1 } }).then((r) => setSample(r.data.deals[0] || null)).catch(() => setSample(null));
+  }, [location]);
   useEffect(() => {
     if (user) api.get('/users/history').then((r) => setHistory(r.data.history.filter((h) => h.kind === 'comparison').slice(0, 4))).catch(() => {});
   }, [user]);
@@ -345,11 +311,6 @@ export default function Home() {
           <div className="absolute -left-12 bottom-6 h-36 w-36 rounded-full bg-[#FFF2A9]/40 blur-3xl dark:bg-orange-400/10" />
         </div>
         <div className="relative mx-auto max-w-xl">
-          {dataMode === 'demo' && (
-            <div className="mb-3">
-              <DemoPill />
-            </div>
-          )}
           <FoodComposition />
           <h1 className="ms-a-fade-up mt-3 text-[32px] font-extrabold leading-[1.12] tracking-[-1.2px] sm:text-5xl sm:tracking-[-1.8px]" style={{ animationDelay: '.1s' }}>
             <span className="block text-[#19251E] dark:text-[#F5F1EA]">Crave more.</span>
@@ -371,7 +332,7 @@ export default function Home() {
         <BudgetFinder location={location} onNeedLocation={needLocation} />
         <GroupPlannerCard />
         <Favourites categories={categories} />
-        <SmartTools location={location} user={user} sample={deals?.[0]} onNeedLocation={needLocation} />
+        <SmartTools location={location} user={user} sample={sample} onNeedLocation={needLocation} />
 
         {!location && (
           <div className="flex flex-col items-start gap-3 rounded-2xl border border-ms-border bg-ms-card p-4 sm:flex-row sm:items-center">
@@ -382,35 +343,6 @@ export default function Home() {
             </div>
             <button className="ms-tap min-h-[44px] rounded-[10px] bg-ms-forest px-4 text-sm font-bold text-white dark:bg-ms-lime dark:text-[#163D2B]" onClick={needLocation}>Set location</button>
           </div>
-        )}
-
-        {location && (
-          <Section title={recs?.personalized ? 'Recommended for you' : 'Popular near you'} action={<span className="muted text-xs">{recs?.method}</span>}>
-            {!recs ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-36" />)}</div>
-            ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {recs.recommendations.slice(0, 8).map((d) => (
-                  <div key={d.listingId} className="relative">
-                    <DealCard d={d} />
-                    <p className="muted px-2 pt-1 text-[11px]">{d.reasons?.join(' · ')}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Section>
-        )}
-
-        {location && (
-          <Section title="Nearby deals under ₹200" action={<Link to="/deals" className="text-sm font-semibold text-[#B83C0A] dark:text-[#FDBA74]">See all deals <ArrowRight className="inline h-4 w-4" /></Link>}>
-            {!deals ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-36" />)}</div>
-            ) : deals.length ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{deals.map((d) => <DealCard key={d.listingId} d={d} />)}</div>
-            ) : (
-              <p className="muted text-sm">No deals under ₹200 found near {location.label}.</p>
-            )}
-          </Section>
         )}
 
         {history.length > 0 && (
