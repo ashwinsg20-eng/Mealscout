@@ -50,6 +50,7 @@ if (!parsed.success) {
 }
 
 const e = parsed.data;
+if (e.NODE_ENV === 'test') e.SMTP_HOST = ''; // automated tests never use the real mailbox in backend/.env
 if (e.NODE_ENV === 'production' && /change-me/.test(e.JWT_ACCESS_SECRET + e.DATA_ENCRYPTION_KEY)) {
   console.error('❌ Refusing to start in production with placeholder secrets.');
   process.exit(1);

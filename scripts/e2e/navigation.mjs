@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Main navigation in a real browser on phone, tablet and desktop sizes, signed out and signed in: the logo, Home,
 // Discover, Cook Yourself and Scout from every major page and from inside themselves, Back/Forward with scroll position.
-// Runs against the running app without an email service (it registers a temporary account and deletes it again).
+// Runs against the running app with a temporary account, deleted again at the end. It is made through the sign-up page,
+// or directly when email is switched on (sign-up would send a real message).
 //
 //   node scripts/e2e/navigation.mjs [--base http://localhost:5173] [--only phone] [--scout]
 //   --scout also sends one real question to Scout (uses one request of the free Gemini quota)
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { checks, launch, sleep } from './lib/browser.mjs';
 
 const arg = (k, d) => (process.argv.includes(`--${k}`) ? process.argv[process.argv.indexOf(`--${k}`) + 1] : d);
@@ -171,19 +174,29 @@ for (const size of only ? [only] : ['desktop', 'tablet', 'phone']) {
     ok('moving between all sections', !round.length, round.join(' | '));
 
     // signed in (also the sign-up flow of a server without email)
-    const email = `nav.${size}.${Date.now()}@example.com`;
+    const email = `nav.${size}.${Date.now()}@example.test`;
     const password = 'Mango-Lassi-31';
-    await b.open('/register');
-    await b.type('#name', 'Asha Test');
-    await b.type('#email', email);
-    await b.type('#pw', password);
-    await b.type('#pw2', password);
-    await b.click('input[type=checkbox]');
-    await b.click('button', /^Create account/);
+    const emailOn = await b.run(`fetch('/api/auth/config').then((r) => r.json()).then((d) => d.emailEnabled)`);
+    if (emailOn) {
+      execFileSync(process.execPath, [fileURLToPath(new URL('create-test-users.mjs', import.meta.url))], { env: { ...process.env, TEST_USERS: JSON.stringify([{ name: 'Asha Test', email, password }]) } });
+      await sleep(4000); // node --watch may restart the API after its modules were read
+      await b.open('/login');
+      await b.type('#email', email);
+      await b.type('#pw', password);
+      await b.click('button', /^Sign in/);
+    } else {
+      await b.open('/register');
+      await b.type('#name', 'Asha Test');
+      await b.type('#email', email);
+      await b.type('#pw', password);
+      await b.type('#pw2', password);
+      await b.click('input[type=checkbox]');
+      await b.click('button', /^Create account/);
+    }
     const me = () => b.run(`fetch('/api/auth/profile').then((r) => r.ok ? r.json() : null).then((d) => d?.user?.email || null)`);
-    await b.wait(`location.pathname !== '/register'`, 10000);
+    await b.wait(`!['/register', '/login'].includes(location.pathname)`, 10000);
     if ((await me()) === email) account = { password };
-    ok('sign-up without an email service signs in at once and mentions no email', account && !/verification|inbox/i.test(await b.text()), (await b.text()).slice(0, 200));
+    ok(emailOn ? 'sign-in works' : 'sign-up without an email service signs in at once and mentions no email', account && !/verification|inbox/i.test(await b.text()), (await b.text()).slice(0, 200));
     if (account) {
       await logoEverywhere(['/dashboard', '/profile', '/compare/D002', `/recipes/${recipe}`], 'signed in');
       await b.open('/profile#security');

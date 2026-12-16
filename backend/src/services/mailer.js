@@ -34,9 +34,13 @@ function render({ greeting, lines, action, footer }) {
   return { text, html };
 }
 
+/** Reserved names that can never receive email (used by tests and made-up accounts). */
+export const undeliverable = (email) => /(^|[@.])(test|invalid|example|localhost|example\.(com|org|net))$/i.test(email);
+
 /** Sends one email. Throws when it cannot be handed to the mail server, so callers can never report a false success. */
 export async function sendMail({ to, subject, ...content }) {
   if (!mailer.enabled) throw new Error('Email is not configured (SMTP_HOST is empty)');
+  if (undeliverable(to)) throw new Error('This address cannot receive email');
   const info = await mailer.transport.sendMail({ from: env.EMAIL_FROM, to, subject, ...render(content) });
   if (info?.rejected?.length) throw new Error('The mail server refused the recipient');
 }

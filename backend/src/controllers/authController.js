@@ -11,7 +11,7 @@ import {
   ACCESS_TTL_SEC, REFRESH_TTL_REMEMBER_MS, REFRESH_TTL_SESSION_MS,
 } from '../security/tokens.js';
 import { issueCsrf } from '../middleware/security.js';
-import { mailer, sendMail, mailReady, oncePerMinute } from '../services/mailer.js';
+import { mailer, sendMail, mailReady, oncePerMinute, undeliverable } from '../services/mailer.js';
 import { ApiError, badRequest, unauthorized, notFound } from '../utils/http.js';
 
 // CommonJS packages: use default import + destructuring (works reliably under Node ESM)
@@ -121,7 +121,7 @@ export async function register(req, res) {
   const { name, email, password, remember } = req.body;
   const problems = passwordProblems(password, { email, name });
   if (problems.length) throw badRequest('Password is too weak', problems.map((p) => ({ path: 'body.password', message: p })));
-  if (mailer.enabled && /(^|[@.])(test|invalid|example|localhost|example\.(com|org|net))$/i.test(email)) throw badRequest('This email address cannot receive messages. Use a real one.');
+  if (mailer.enabled && undeliverable(email)) throw badRequest('This email address cannot receive messages. Use a real one.');
   const passwordHash = await hashPassword(password); // always done, so every answer takes about the same time
   let user = await User.findOne({ email });
   let created = false;
@@ -304,7 +304,7 @@ export async function resendVerification(req, res) {
   if (!mailer.enabled) throw emailOff('This website cannot send emails yet, so addresses are not verified. You can sign in without it.');
   if (!(await mailReady())) throw mailFailed(new Error('mail server not reachable'), 'verification');
   const user = req.user || (req.body?.email ? await User.findOne({ email: req.body.email }) : null);
-  if (user && !user.emailVerified && user.status === 'active') {
+  if (user && !user.emailVerified && user.status === 'active' && !undeliverable(user.email)) {
     const browser = randomToken(24);
     try {
       if (await oncePerMinute(`signup:${user.email}`, () => sendVerification(user, browser))) setVerifyCookie(res, browser);
@@ -319,7 +319,7 @@ export async function forgotPassword(req, res) {
   if (!mailer.enabled) throw emailOff('This website cannot send emails yet, so passwords cannot be reset here. If your email is a Google account, choose Continue with Google, then set a password in your profile.');
   if (!(await mailReady())) throw mailFailed(new Error('mail server not reachable'), 'reset');
   const user = await User.findOne({ email: req.body.email });
-  if (user && user.status === 'active') {
+  if (user && user.status === 'active' && !undeliverable(user.email)) {
     try {
       await oncePerMinute(`reset:${user.email}`, async () => {
         const token = await createToken(user._id, 'reset_password', 30 * 60 * 1000);
