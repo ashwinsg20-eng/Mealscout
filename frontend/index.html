@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#F97316" />
+    <meta name="theme-color" content="#FAF8F2" />
     <meta name="description" content="MealScout – compare food prices, fees, coupons, ratings and delivery times across Swiggy, Zomato, EatClub, EatSure and Toing." />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>MealScout – One Search. Five Platforms. Smarter Food Savings.</title>
+    <title>MealScout – Good food. Better prices.</title>
     <script>
+      document.documentElement.classList.add('ms-js');
       try { if (localStorage.getItem('ms_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
   </head>
-  <body class="bg-offwhite text-charcoal dark:bg-[#111827] dark:text-gray-50">
+  <body class="bg-offwhite text-charcoal dark:bg-[#0E1813] dark:text-gray-50">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

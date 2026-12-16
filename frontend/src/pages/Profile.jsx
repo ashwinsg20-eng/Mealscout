@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, Monitor, Download, Trash2 } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Monitor, Download, Trash2 } from 'lucide-react';
 import { api, errMsg } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useApi } from '../hooks/useApi.js';
-import { Notice, Section, Spinner } from '../components/ui.jsx';
+import { Modal, Notice, Spinner } from '../components/ui.jsx';
 import { PLATFORMS, platformName, timeAgo, rupeesToPaise } from '../utils/format.js';
 
 const CUISINES = ['Hyderabadi', 'North Indian', 'South Indian', 'Indo-Chinese', 'Italian', 'American', 'Street Food', 'Maharashtrian', 'Continental', 'Tibetan'];
@@ -12,18 +12,40 @@ const PIDS = Object.keys(PLATFORMS).filter((p) => p !== 'other');
 
 export default function Profile() {
   const { user } = useAuth();
+  const initial = (user.name || user.email || '?').trim()[0].toUpperCase();
   return (
-    <div className="container-page max-w-4xl space-y-8 py-6">
-      <div>
-        <h1 className="h1">Profile & settings</h1>
-        <p className="muted text-sm">{user.email} · {user.provider === 'google' ? 'Google account' : 'Email account'} · {user.emailVerified ? 'verified' : 'not verified'}</p>
+    <div className="container-wide pb-20 pt-5 sm:pt-10">
+      <header className="flex flex-wrap items-center gap-5 sm:gap-7">
+        <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-forest font-display text-4xl text-ivory dark:bg-sage dark:text-forest sm:h-28 sm:w-28 sm:text-6xl" aria-hidden>{initial}</span>
+        <div className="min-w-0">
+          <h1 className="break-words text-[2.5rem] leading-[1.02] text-ms-ink sm:text-6xl">{user.name || 'Your profile'}</h1>
+          <p className="mt-2 break-all text-ms-slate">{user.email}</p>
+          <p className="text-sm text-ms-slate">{user.provider === 'google' ? 'Signed in with Google' : 'Email account'}, {user.emailVerified ? 'email verified' : 'email not verified yet'}</p>
+        </div>
+      </header>
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-4 sm:mt-12 lg:grid-cols-[200px_minmax(0,1fr)]">
+        <nav aria-label="Profile sections" className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] lg:sticky lg:top-28 lg:mx-0 lg:flex-col lg:self-start lg:px-0">
+          {[['#taste', 'Taste'], ['#security', 'Security'], ['#privacy', 'Privacy']].map(([h, l]) => (
+            <a key={h} href={h} className="flex min-h-[44px] shrink-0 items-center rounded-full bg-ms-paper px-5 text-[15px] font-medium text-ms-ink hover:bg-sage dark:hover:bg-white/10 lg:bg-transparent">{l}</a>
+          ))}
+          <Link to="/dashboard" className="flex min-h-[44px] shrink-0 items-center rounded-full bg-ms-paper px-5 text-[15px] font-medium text-ms-ink hover:bg-sage dark:hover:bg-white/10 lg:bg-transparent">Dashboard</Link>
+        </nav>
+        <div className="min-w-0 space-y-14 pt-4 lg:pt-0">
+          <Preferences />
+          <Security />
+          <Privacy />
+        </div>
       </div>
-      <Preferences />
-      <Security />
-      <Privacy />
     </div>
   );
 }
+
+const Block = ({ id, title, children }) => (
+  <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28">
+    <h2 id={`${id}-h`} className="text-3xl text-ms-ink sm:text-4xl">{title}</h2>
+    <div className="mt-5">{children}</div>
+  </section>
+);
 
 function Preferences() {
   const { user, setUser } = useAuth();
@@ -39,13 +61,13 @@ function Preferences() {
       setMsg({ tone: 'error', text: errMsg(e) });
     }
   };
-  const chip = (on) => `chip ${on ? 'border-brand bg-brand-50 text-brand-700' : 'border-gray-300'}`;
+  const chip = (on) => `ms-tap min-h-[44px] rounded-full px-4 text-[15px] font-medium ${on ? 'bg-forest text-ivory dark:bg-sage dark:text-forest' : 'bg-ms-ivory text-ms-ink hover:bg-sage dark:bg-white/5 dark:hover:bg-white/10'}`;
   return (
-    <Section title="Food preferences">
-      <div className="card space-y-4 p-5 text-sm">
+    <Block id="taste" title="Taste and budget">
+      <div className="space-y-8 rounded-[32px] bg-ms-paper p-5 text-[15px] text-ms-ink sm:p-8">
         <div>
           <p className="label">Favourite cuisines</p>
-          <div className="flex flex-wrap gap-2">{CUISINES.map((c) => <button key={c} className={chip(p.cuisines.includes(c))} onClick={() => toggleIn('cuisines', c)} aria-pressed={p.cuisines.includes(c)}>{c}</button>)}</div>
+          <div className="flex flex-wrap gap-2">{CUISINES.map((c) => <button type="button" key={c} className={chip(p.cuisines.includes(c))} onClick={() => toggleIn('cuisines', c)} aria-pressed={p.cuisines.includes(c)}>{c}</button>)}</div>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <label><span className="label">Diet</span><select className="input" value={p.diet} onChange={(e) => setP({ ...p, diet: e.target.value })}>{['any', 'veg', 'non-veg', 'egg', 'vegan', 'jain'].map((d) => <option key={d}>{d}</option>)}</select></label>
@@ -53,30 +75,37 @@ function Preferences() {
           <label><span className="label">Max delivery time (min)</span><input className="input" type="number" min="10" max="180" value={p.maxEtaMinutes ?? ''} onChange={(e) => setP({ ...p, maxEtaMinutes: e.target.value === '' ? null : Number(e.target.value) })} /></label>
         </div>
         <div>
-          <p className="label">Ranking weights (used for “best overall”)</p>
+          <p className="label">What matters for “Best overall”</p>
           {['price', 'rating', 'delivery'].map((k) => (
-            <label key={k} className="flex items-center gap-2 capitalize">
+            <label key={k} className="flex min-h-[40px] max-w-xl items-center gap-3 capitalize">
               <span className="w-20">{k}</span>
-              <input type="range" min="0" max="1" step="0.05" value={p.rankingWeights[k]} onChange={(e) => setP({ ...p, rankingWeights: { ...p.rankingWeights, [k]: Number(e.target.value) } })} />
-              <span>{Math.round(p.rankingWeights[k] * 100)}%</span>
+              <input type="range" className="min-w-0 flex-1 accent-[#163D2B] dark:accent-[#DCE7D5]" min="0" max="1" step="0.05" value={p.rankingWeights[k]} onChange={(e) => setP({ ...p, rankingWeights: { ...p.rankingWeights, [k]: Number(e.target.value) } })} />
+              <span className="w-12 text-right tabular-nums">{Math.round(p.rankingWeights[k] * 100)}%</span>
             </label>
           ))}
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div><p className="label">Memberships I have</p><div className="flex flex-wrap gap-2">{PIDS.map((id) => <button key={id} className={chip(p.memberships.includes(id))} onClick={() => toggleIn('memberships', id)}>{platformName(id)}</button>)}</div></div>
-          <div><p className="label">Apps I have never ordered on (first-order coupons)</p><div className="flex flex-wrap gap-2">{PIDS.map((id) => <button key={id} className={chip(p.firstOrderPlatforms.includes(id))} onClick={() => toggleIn('firstOrderPlatforms', id)}>{platformName(id)}</button>)}</div></div>
+        <div className="grid gap-8 xl:grid-cols-2">
+          <div><p className="label">Memberships I have</p><div className="flex flex-wrap gap-2">{PIDS.map((id) => <button type="button" key={id} aria-pressed={p.memberships.includes(id)} className={chip(p.memberships.includes(id))} onClick={() => toggleIn('memberships', id)}>{platformName(id)}</button>)}</div></div>
+          <div><p className="label">Apps I have never ordered on (first-order coupons)</p><div className="flex flex-wrap gap-2">{PIDS.map((id) => <button type="button" key={id} aria-pressed={p.firstOrderPlatforms.includes(id)} className={chip(p.firstOrderPlatforms.includes(id))} onClick={() => toggleIn('firstOrderPlatforms', id)}>{platformName(id)}</button>)}</div></div>
         </div>
         <label className="block max-w-xs"><span className="label">Usual payment method</span><select className="input" value={p.paymentMethod || ''} onChange={(e) => setP({ ...p, paymentMethod: e.target.value || null })}><option value="">Any</option><option value="upi">UPI</option><option value="hdfc_card">HDFC card</option></select></label>
-        <div className="flex flex-wrap gap-6">
-          <label className="flex items-center gap-2"><input type="checkbox" checked={p.personalization} onChange={(e) => setP({ ...p, personalization: e.target.checked })} /> Personalised recommendations</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={p.saveHistory} onChange={(e) => setP({ ...p, saveHistory: e.target.checked })} /> Save search history</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={p.notifications.email} onChange={(e) => setP({ ...p, notifications: { ...p.notifications, email: e.target.checked } })} /> Email notifications</label>
+        <div className="flex flex-wrap gap-x-8">
+          <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#163D2B]" checked={p.personalization} onChange={(e) => setP({ ...p, personalization: e.target.checked })} /> Personalised recommendations</label>
+          <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#163D2B]" checked={p.saveHistory} onChange={(e) => setP({ ...p, saveHistory: e.target.checked })} /> Save search history</label>
+          <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="h-5 w-5 accent-[#163D2B]" checked={p.notifications.email} onChange={(e) => setP({ ...p, notifications: { ...p.notifications, email: e.target.checked } })} /> Email notifications</label>
         </div>
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-        <button className="btn-primary" onClick={save}>Save preferences</button>
+        <button type="button" className="btn-primary min-h-[50px]" onClick={save}>Save preferences</button>
       </div>
-    </Section>
+    </Block>
   );
+}
+
+/** "Chrome on Windows" from a user-agent string; falls back to its start. */
+function device(ua = '') {
+  const browser = [[/Edg\//, 'Edge'], [/OPR\//, 'Opera'], [/Firefox\//, 'Firefox'], [/Chrome\//, 'Chrome'], [/Safari\//, 'Safari']].find(([re]) => re.test(ua))?.[1];
+  const os = [[/Android/, 'Android'], [/iPhone|iPad/, 'iOS'], [/Windows/, 'Windows'], [/Mac OS/, 'Mac'], [/Linux/, 'Linux']].find(([re]) => re.test(ua))?.[1];
+  return browser ? `${browser}${os ? ` on ${os}` : ''}` : ua.slice(0, 60) || 'Unknown device';
 }
 
 function Security() {
@@ -95,17 +124,18 @@ function Security() {
     }
   };
   return (
-    <Section title="Security">
-      <div className="card space-y-5 p-5 text-sm">
+    <Block id="security" title="Security">
+      <div className="space-y-9 rounded-[32px] bg-ms-paper p-5 text-[15px] text-ms-ink sm:p-8">
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
         <div>
-          <p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-brand" /> Two-factor authentication: {user.twoFactorEnabled ? 'ON' : 'OFF'}</p>
-          {!user.twoFactorEnabled && !setup && <button className="btn-outline mt-2" onClick={() => api.post('/auth/2fa/setup').then((r) => setSetup(r.data))}>Set up 2FA</button>}
+          <h3 className="text-lg font-semibold">Two-factor authentication is {user.twoFactorEnabled ? 'on' : 'off'}</h3>
+          {!user.twoFactorEnabled && !setup && <p className="mt-1 max-w-lg text-ms-slate">Ask for a code from your phone as well as your password when you sign in.</p>}
+          {!user.twoFactorEnabled && !setup && <button className="btn-outline mt-3 min-h-[46px]" onClick={() => api.post('/auth/2fa/setup').then((r) => setSetup(r.data)).catch((e) => setMsg({ tone: 'error', text: errMsg(e) }))}>Set up two-factor</button>}
           {setup && (
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <img src={setup.qrDataUrl} alt="2FA QR code" className="h-40 w-40 rounded-xl bg-white p-2" />
-              <div className="space-y-2">
-                <p>Scan with Google Authenticator / Authy, or enter <code className="rounded bg-gray-100 px-1 dark:bg-gray-800">{setup.secret}</code></p>
+              <div className="min-w-0 space-y-3">
+                <p>Scan with Google Authenticator / Authy, or enter <code className="break-all font-semibold">{setup.secret}</code></p>
                 <input className="input w-40" inputMode="numeric" maxLength={6} placeholder="6-digit code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Authentication code" />
                 <button className="btn-primary" onClick={() => run(async () => (await api.post('/auth/2fa/enable', { code }), setSetup(null), setCode(''), reload()), '2FA enabled.')}>Enable</button>
               </div>
@@ -120,30 +150,29 @@ function Security() {
           )}
         </div>
         {user.provider !== 'google' && (
-          <form className="grid gap-2 sm:grid-cols-3" onSubmit={(e) => (e.preventDefault(), run(() => api.post('/auth/change-password', pw), 'Password changed; other sessions signed out.'))}>
-            <p className="font-semibold sm:col-span-3">Change password</p>
+          <form className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]" onSubmit={(e) => (e.preventDefault(), run(() => api.post('/auth/change-password', pw), 'Password changed; other sessions signed out.'))}>
+            <h3 className="text-lg font-semibold sm:col-span-3">Change password</h3>
             <input className="input" type="password" autoComplete="current-password" placeholder="Current password" value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} aria-label="Current password" />
             <input className="input" type="password" autoComplete="new-password" placeholder="New password" value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} aria-label="New password" />
             <button className="btn-outline">Update password</button>
           </form>
         )}
         <div>
-          <p className="mb-2 font-semibold">Active sessions</p>
+          <h3 className="mb-2 text-lg font-semibold">Where you’re signed in</h3>
           {sessions.loading ? <Spinner /> : (
-            <ul className="divide-y divide-gray-100 rounded-xl border dark:divide-gray-800 dark:border-gray-800">
+            <ul className="divide-y divide-ms-border">
               {sessions.data?.map((s) => (
-                <li key={s.id} className="flex items-center gap-2 p-2">
-                  <Monitor className="h-4 w-4 text-muted" />
-                  <span className="flex-1 truncate" title={s.userAgent}>{s.userAgent?.slice(0, 60) || 'Unknown device'} {s.current && <span className="chip ml-1 border-save text-save">this device</span>}</span>
-                  <span className="muted text-xs">{timeAgo(s.lastUsedAt)}</span>
-                  {!s.current && <button className="text-xs text-red-600 underline" onClick={() => api.delete(`/auth/sessions/${s.id}`).then(sessions.reload)}>Sign out</button>}
+                <li key={s.id} className="flex min-h-[56px] items-center gap-3 py-2">
+                  <Monitor className="h-5 w-5 shrink-0 text-ms-slate" strokeWidth={1.6} aria-hidden />
+                  <span className="min-w-0 flex-1" title={s.userAgent}><span className="block truncate font-medium">{device(s.userAgent)}</span><span className="text-[13px] text-ms-slate">{s.current ? 'This device' : `Last used ${timeAgo(s.lastUsedAt)}`}</span></span>
+                  {!s.current && <button className="min-h-[44px] px-2 text-sm font-medium text-red-700 underline dark:text-red-300" onClick={() => api.delete(`/auth/sessions/${s.id}`).then(sessions.reload)}>Sign out</button>}
                 </li>
               ))}
             </ul>
           )}
         </div>
       </div>
-    </Section>
+    </Block>
   );
 }
 
@@ -153,6 +182,11 @@ function Privacy() {
   const [pw, setPw] = useState('');
   const [msg, setMsg] = useState(null);
   const [confirm, setConfirm] = useState('');
+  const [ask, setAsk] = useState(false);
+  const clear = () => {
+    setAsk(false);
+    api.delete('/users/history').then(() => setMsg({ tone: 'ok', text: 'History cleared.' })).catch((e) => setMsg({ tone: 'error', text: errMsg(e) }));
+  };
   useEffect(() => setMsg(null), [confirm]);
   const del = async () => {
     try {
@@ -164,16 +198,16 @@ function Privacy() {
     }
   };
   return (
-    <Section title="Privacy & data">
-      <div className="card space-y-4 p-5 text-sm">
+    <Block id="privacy" title="Privacy and data">
+      <div className="space-y-7 rounded-[32px] bg-ms-paper p-5 text-[15px] text-ms-ink sm:p-8">
         <div className="flex flex-wrap gap-2">
-          <a className="btn-outline" href={(import.meta.env.VITE_API_URL || '') + '/api/users/export'}><Download className="h-4 w-4" /> Export my data (JSON)</a>
-          <button className="btn-outline" onClick={() => window.confirm('Clear all search & comparison history?') && api.delete('/users/history').then(() => setMsg({ tone: 'ok', text: 'History cleared.' }))}>Clear history</button>
+          <a className="btn-outline" href={(import.meta.env.VITE_API_URL || '') + '/api/users/export'}><Download className="h-4 w-4" /> Download my data (JSON)</a>
+          <button className="btn-outline" onClick={() => setAsk(true)}>Clear history</button>
         </div>
-        <div className="rounded-xl border border-red-200 p-4 dark:border-red-900">
-          <p className="font-semibold text-red-700">Delete account</p>
-          <p className="muted">Permanently deletes your account, saved locations, favorites, alerts, history and Meal Lens data.</p>
-          <div className="mt-2 flex flex-wrap gap-2">
+        <div className="border-t border-ms-border pt-6">
+          <h3 className="text-lg font-semibold text-red-700 dark:text-red-300">Delete account</h3>
+          <p className="mt-1 max-w-xl text-ms-slate">Permanently deletes your account, saved locations, favourites, alerts, history and Meal Lens data.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
             {user.provider !== 'google' && <input className="input w-48" type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} aria-label="Password to confirm deletion" />}
             <input className="input w-48" placeholder='Type "DELETE"' value={confirm} onChange={(e) => setConfirm(e.target.value)} aria-label="Type DELETE to confirm" />
             <button className="btn-danger" disabled={confirm !== 'DELETE'} onClick={del}><Trash2 className="h-4 w-4" /> Delete permanently</button>
@@ -181,6 +215,13 @@ function Privacy() {
         </div>
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       </div>
-    </Section>
+      <Modal open={ask} onClose={() => setAsk(false)} title="Clear your history?">
+        <p className="text-ms-slate">This removes all your searches and comparisons. It cannot be undone.</p>
+        <div className="mt-6 flex justify-end gap-2">
+          <button type="button" className="btn-outline min-h-[46px]" onClick={() => setAsk(false)}>Keep it</button>
+          <button type="button" className="btn-danger min-h-[46px]" onClick={clear}>Clear history</button>
+        </div>
+      </Modal>
+    </Block>
   );
 }

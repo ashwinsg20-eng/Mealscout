@@ -132,7 +132,7 @@ export const TOOL_DEFINITIONS = [
       type: 'object',
       properties: {
         area: { type: 'string', description: 'Only when the user names a place in the chat: that locality or city, in English. Otherwise omit it and their saved location is used.' },
-        query: { type: 'string', description: 'Dish or food words in English, e.g. "chicken biryani", "paneer", "dosa". Translate Hindi/Hinglish to English dish names. Omit for a general browse.' },
+        query: { type: 'string', description: 'Dish or food words in English, e.g. "chicken biryani", "paneer", "dosa". Translate Hindi/Hinglish to English dish names. Only real food names: for words like healthy, dinner, cheap or tasty leave this out and use mood, category or sort. Omit for a general browse.' },
         category: { type: 'string', description: 'Optional category: biryani, pizza, burgers, chinese, north indian, south indian, rolls, desserts, thali, momos, sandwiches, snacks, beverages, healthy food, breakfast, fast food.' },
         diet: { type: 'string', enum: ['veg', 'non-veg', 'egg', 'any'] },
         max_price_rupees: { type: 'number', description: 'Upper limit for the full payable price in rupees.' },

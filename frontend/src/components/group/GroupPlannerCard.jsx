@@ -1,24 +1,21 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { GroupFeastArt } from './GroupArt.jsx';
-import { usePauseOffscreen } from '../../hooks/useMotion.js';
+import { FoodPhoto } from '../home/FoodArt.jsx';
 
-/** Home: Smart Group Planner entry card (lavender → peach). */
+/** Home: entry to the Smart Group Planner, a table of plates on sage. */
 export default function GroupPlannerCard() {
-  const [ref, paused] = usePauseOffscreen();
   return (
-    <section ref={ref} data-ms-paused={paused ? 'true' : 'false'} aria-labelledby="gp-card-h" className="ms-gp-card ms-a-gp-in relative mt-4 overflow-hidden rounded-[20px] p-[18px]">
-      <div className="flex items-center gap-2">
-        <div className="relative z-10 min-w-0 flex-1">
-          <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#6D28D9] dark:text-[#C4B5FD]">Smart group planner</p>
-          <h2 id="gp-card-h" className="mt-1 text-[21px] font-extrabold leading-tight tracking-[-0.5px] text-[#19251E] dark:text-white">Eating together?</h2>
-          <p className="mt-1 text-[13px] leading-snug text-[#4B3B63] dark:text-[#E9E2FB]">More friends. More food. Less spending.</p>
-        </div>
-        <GroupFeastArt className="-my-2 w-[120px] shrink-0 min-[375px]:w-[136px] min-[412px]:w-[150px] sm:w-[200px]" />
+    <section aria-labelledby="gp-card-h" className="relative overflow-hidden rounded-[32px] bg-sage text-forest dark:bg-[#1A2E23] dark:text-ivory sm:rounded-[44px]">
+      <div className="relative z-10 max-w-xl p-6 pb-[58%] sm:p-12 sm:pb-[300px] lg:py-20 lg:pb-20 lg:pl-16">
+        <h2 id="gp-card-h" className="text-[2.1rem] leading-[1.05] sm:text-5xl lg:text-6xl">Eating together?</h2>
+        <p className="mt-3 max-w-sm text-base leading-relaxed text-forest/85 dark:text-ivory/80 sm:text-lg">Tell MealScout who is coming, what they eat and the budget. It plans one order that suits everybody.</p>
+        <Link to="/group-planner" className="btn-forest mt-6 min-h-[50px] px-6 text-[15px]">Plan a group meal <ArrowRight className="h-4 w-4" aria-hidden /></Link>
       </div>
-      <Link to="/group-planner" className="ms-tap relative z-10 mt-3 inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[11px] bg-[#6D28D9] px-4 text-[14px] font-bold text-white shadow-[0_6px_14px_-6px_rgba(109,40,217,0.7)] hover:bg-[#5B21B6]">
-        Plan a group meal <ArrowRight className="h-4 w-4" aria-hidden />
-      </Link>
+      <div className="absolute inset-x-0 bottom-0 h-[55%] sm:h-[300px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[54%]" aria-hidden>
+        <div className="ms-roll absolute left-[-6%] top-[12%] w-[46%] lg:left-[2%] lg:top-[-10%] lg:w-[48%]" style={{ '--from': '-60px', '--turn': '-30deg' }}><FoodPhoto photo="pizza" sizes="(min-width:1024px) 340px, 46vw" className="ms-cut h-auto w-full" /></div>
+        <div className="ms-roll absolute left-[33%] top-[34%] w-[38%] lg:left-[28%] lg:top-[48%] lg:w-[42%]" style={{ '--from': '0px', '--turn': '30deg', '--d': '.1s' }}><FoodPhoto photo="fried-rice" sizes="(min-width:1024px) 300px, 38vw" className="ms-cut h-auto w-full" /></div>
+        <div className="ms-roll absolute right-[-7%] top-[6%] w-[42%] lg:right-[-5%] lg:top-[8%] lg:w-[46%]" style={{ '--d': '.2s' }}><FoodPhoto photo="pav-bhaji" sizes="(min-width:1024px) 320px, 42vw" className="ms-cut h-auto w-full" /></div>
+      </div>
     </section>
   );
 }

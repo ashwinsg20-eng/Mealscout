@@ -4,13 +4,13 @@ import { inr } from '../utils/format.js';
 export default function BillBreakdown({ bill, compact = false }) {
   if (!bill) return null;
   const row = (label, v, opts = {}) => (
-    <div className={`flex justify-between ${opts.strong ? 'font-bold' : ''} ${opts.green ? 'text-save' : ''}`}>
+    <div className={`flex justify-between gap-3 ${opts.strong ? 'font-bold' : ''} ${opts.green ? 'text-[#287A4D] dark:text-sage' : ''}`}>
       <dt>{label}</dt>
-      <dd>{v === null || v === undefined ? <span className="text-amber-700" title="Not known for this listing">unknown</span> : opts.neg ? `−${inr(v)}` : inr(v)}</dd>
+      <dd>{v === null || v === undefined ? <span className="text-amber-800 dark:text-amber-300" title="Not known for this listing">unknown</span> : opts.neg ? `−${inr(v)}` : inr(v)}</dd>
     </div>
   );
   return (
-    <dl className={`space-y-1 ${compact ? 'text-xs' : 'text-sm'}`}>
+    <dl className={`space-y-1.5 tabular-nums ${compact ? 'text-[13px]' : 'text-[15px]'}`}>
       {row('Item total', bill.subtotalPaise)}
       {row('Delivery fee', bill.deliveryPaise)}
       {row('Platform fee', bill.platformFeePaise)}
@@ -19,9 +19,9 @@ export default function BillBreakdown({ bill, compact = false }) {
       {bill.smallOrderFeePaise !== 0 && row('Small-order fee', bill.smallOrderFeePaise)}
       {bill.otherChargesPaise ? row('Other charges', bill.otherChargesPaise) : null}
       {bill.discountPaise > 0 && row(`Coupon ${bill.couponCode || ''}`, bill.discountPaise, { neg: true, green: true })}
-      <div className="my-1 border-t border-dashed border-gray-300 dark:border-gray-700" />
+      <div className="my-1 border-t border-ms-border" />
       {row(bill.complete ? 'Final payable' : 'Estimated payable', bill.finalPaise, { strong: true })}
-      {!bill.complete && <p className="text-xs text-amber-700">Estimated: {bill.missing.join(', ')} unknown.</p>}
+      {!bill.complete && <p className="text-[13px] text-amber-800 dark:text-amber-300">Estimated: {bill.missing.join(', ')} unknown.</p>}
     </dl>
   );
 }

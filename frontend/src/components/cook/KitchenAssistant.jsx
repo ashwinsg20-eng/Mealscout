@@ -49,45 +49,41 @@ export default function KitchenAssistant({ lang = 'any', onOpenRecipe }) {
   const suggestions = (cat?.chips || []).map((c) => c.label).filter((l) => !items.includes(l)).slice(0, 10);
 
   return (
-    <section aria-labelledby="ka-h" className="ms-ck-kitchen relative overflow-hidden rounded-[22px] p-4 sm:p-6">
-      <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-[#6D28D9] shadow-sm dark:bg-white/10 dark:text-[#C4B5FD]">
-          <Sparkles className="h-5 w-5" aria-hidden />
-        </span>
-        <div className="min-w-0">
-          <h2 id="ka-h" className="text-lg font-extrabold leading-tight tracking-tight text-[#19251E] dark:text-white sm:text-xl">What&rsquo;s in your kitchen?</h2>
-          <p className="mt-0.5 text-[13px] leading-snug text-[#3F3A52] dark:text-white/75">Tell us what ingredients you have. We&rsquo;ll help you decide what to cook.</p>
-        </div>
+    <section aria-labelledby="ka-h" className="relative overflow-hidden rounded-[32px] bg-sage p-5 text-forest dark:bg-[#1A2E23] dark:text-ivory sm:rounded-[44px] sm:p-12">
+      <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.25fr]">
+      <div>
+        <h2 id="ka-h" className="text-[2.1rem] leading-[1.03] sm:text-5xl lg:text-6xl">What’s in your kitchen?</h2>
+        <p className="mt-3 max-w-sm text-base leading-relaxed text-forest/85 dark:text-ivory/80">List what you have. MealScout finds what you can cook with it, and what little you would still need to buy.</p>
       </div>
-
-      <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Your ingredients">
+      <div className="min-w-0">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Your ingredients">
         {items.map((w) => (
-          <span key={w} className="ms-a-gp-pop inline-flex h-8 items-center gap-1 rounded-full bg-white pl-3 pr-1 text-xs font-semibold capitalize text-[#19251E] shadow-sm dark:bg-white/15 dark:text-white">
+          <span key={w} className="ms-a-gp-pop inline-flex h-11 items-center gap-0.5 rounded-full bg-white pl-4 pr-1 text-[15px] font-medium capitalize text-[#191919] dark:bg-white/15 dark:text-white">
             {w}
-            <button type="button" onClick={() => remove(w)} className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label={`Remove ${w}`}>
+            <button type="button" onClick={() => remove(w)} className="-my-1 flex h-11 w-11 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10" aria-label={`Remove ${w}`}>
               <X className="h-3.5 w-3.5" aria-hidden />
             </button>
           </span>
         ))}
       </div>
       <form
-        className="mt-2.5 flex gap-2"
+        className="mt-4 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           if (text.trim()) add(text);
         }}
       >
         <label htmlFor="ka-input" className="sr-only">Add an ingredient</label>
-        <input id="ka-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Add ingredients, e.g. paneer, curd" maxLength={120} className="h-11 min-w-0 flex-1 rounded-xl border border-white/70 bg-white/90 px-3 text-sm text-[#19251E] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#6D28D9]/40 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-white/50" />
-        <button type="submit" className="ms-tap flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#6D28D9] shadow-sm dark:bg-white/15 dark:text-white" aria-label="Add ingredient">
+        <input id="ka-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Add ingredients, e.g. paneer, curd" maxLength={120} className="h-[52px] min-w-0 flex-1 rounded-full border border-transparent bg-white px-5 text-base text-[#191919] placeholder:text-[#68645A] focus:outline-none focus:ring-2 focus:ring-forest/40 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-white/50" />
+        <button type="submit" className="ms-tap flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-forest dark:bg-white/15 dark:text-white" aria-label="Add ingredient">
           <Plus className="h-5 w-5" aria-hidden />
         </button>
       </form>
       {suggestions.length > 0 && (
-        <div className="-mx-4 mt-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-          <div className="flex w-max gap-1.5">
+        <div className="ms-scroll-x -mx-5 mt-3 px-5 sm:mx-0 sm:px-0">
+          <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
             {suggestions.map((s) => (
-              <button key={s} type="button" onClick={() => add(s)} className="ms-chip inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-[#6D28D9]/35 px-2.5 text-[11.5px] font-semibold capitalize text-[#4C1D95] hover:bg-white/60 dark:border-white/25 dark:text-white/85">
+              <button key={s} type="button" onClick={() => add(s)} className="ms-chip inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full border border-forest/35 px-3.5 text-sm font-medium capitalize text-forest hover:bg-white/60 dark:border-white/25 dark:text-white/85">
                 <Plus className="h-3 w-3" aria-hidden /> {s}
               </button>
             ))}
@@ -95,53 +91,56 @@ export default function KitchenAssistant({ lang = 'any', onOpenRecipe }) {
         </div>
       )}
 
-      <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="mt-3 inline-flex min-h-[36px] items-center gap-1.5 text-xs font-bold text-[#4C1D95] dark:text-[#DDD6FE]">
-        <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden /> {more ? 'Hide options' : 'Diet, time, servings, cuisine, budget & allergies'}
+      <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-left text-sm font-semibold text-forest dark:text-sage">
+        <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden /> {more ? 'Hide options' : 'Set diet, time, servings, budget or allergies'}
       </button>
       {more && (
-        <div className="ms-a-fade-up mt-2 grid grid-cols-2 gap-2 rounded-2xl bg-white/70 p-3 text-xs dark:bg-black/20 sm:grid-cols-3">
-          <label className="flex flex-col gap-1 font-semibold text-[#19251E] dark:text-white">Diet
+        <div className="ms-a-fade-up mt-2 grid grid-cols-2 gap-3 rounded-3xl bg-white/60 p-4 text-sm dark:bg-black/20 sm:grid-cols-3">
+          <label className="flex min-w-0 flex-col gap-1.5 font-medium text-[#191919] dark:text-white">Diet
             <select value={opt.diet} onChange={(e) => setOpt({ ...opt, diet: e.target.value })} className="ka-in">{DIETS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
           </label>
-          <label className="flex flex-col gap-1 font-semibold text-[#19251E] dark:text-white">Max time
+          <label className="flex min-w-0 flex-col gap-1.5 font-medium text-[#191919] dark:text-white">Max time
             <select value={opt.maxTime ?? ''} onChange={(e) => setOpt({ ...opt, maxTime: e.target.value ? Number(e.target.value) : null })} className="ka-in">{TIMES.map(([v, l]) => <option key={l} value={v ?? ''}>{l}</option>)}</select>
           </label>
-          <label className="flex flex-col gap-1 font-semibold text-[#19251E] dark:text-white">Servings
+          <label className="flex min-w-0 flex-col gap-1.5 font-medium text-[#191919] dark:text-white">Servings
             <input type="number" min={1} max={30} value={opt.servings} onChange={(e) => setOpt({ ...opt, servings: Math.max(1, Math.min(30, Number(e.target.value) || 1)) })} className="ka-in" />
           </label>
-          <label className="flex flex-col gap-1 font-semibold text-[#19251E] dark:text-white">Cuisine
+          <label className="flex min-w-0 flex-col gap-1.5 font-medium text-[#191919] dark:text-white">Cuisine
             <select value={opt.cuisine} onChange={(e) => setOpt({ ...opt, cuisine: e.target.value })} className="ka-in">{cuisines.map((c) => <option key={c} value={c}>{c || 'Any cuisine'}</option>)}</select>
           </label>
-          <label className="flex flex-col gap-1 font-semibold text-[#19251E] dark:text-white">Budget (₹, total)
+          <label className="flex min-w-0 flex-col gap-1.5 font-medium text-[#191919] dark:text-white">Budget (₹, total)
             <input type="number" min={0} inputMode="numeric" placeholder="No limit" value={opt.budget} onChange={(e) => setOpt({ ...opt, budget: e.target.value })} className="ka-in" />
           </label>
-          <label className="col-span-2 flex flex-col gap-1 font-semibold text-[#19251E] dark:text-white sm:col-span-1">Allergies
+          <label className="col-span-2 flex min-w-0 flex-col gap-1.5 font-medium text-[#191919] dark:text-white sm:col-span-1">Allergies
             <input value={opt.allergies} maxLength={200} placeholder="e.g. peanuts, dairy" onChange={(e) => setOpt({ ...opt, allergies: e.target.value })} className="ka-in" />
           </label>
         </div>
       )}
 
-      <button type="button" onClick={run} disabled={busy || (!items.length && !text.trim())} className="ms-tap mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#183F32] text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(24,63,50,.8)] disabled:opacity-60 dark:bg-[#D9F99D] dark:text-[#183F32]">
-        <Sparkles className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} aria-hidden /> {busy ? 'Finding recipes…' : 'Suggest what to cook'}
+      <button type="button" onClick={run} disabled={busy || (!items.length && !text.trim())} className="btn-primary mt-3 flex min-h-[54px] w-full px-8 text-base sm:w-auto">
+        <Sparkles className={`h-5 w-5 ${busy ? 'animate-spin' : ''}`} aria-hidden /> {busy ? 'Finding recipes…' : 'Suggest what to cook'}
       </button>
-      {err && <p role="alert" className="mt-2 text-xs font-semibold text-red-700 dark:text-red-300">{err}</p>}
+      {err && <p role="alert" className="mt-3 text-sm font-medium text-red-800 dark:text-red-300">{err}</p>}
+
+      </div>
+      </div>
 
       {res && (
-        <div className="mt-4 space-y-2" aria-live="polite">
-          <p className="text-[13px] font-semibold text-[#19251E] dark:text-white">{res.summary}</p>
-          {res.unrecognised?.length > 0 && <p className="text-[11.5px] text-[#4B4560] dark:text-white/70">Not in our ingredient list (ignored): {res.unrecognised.join(', ')}</p>}
-          {res.allergyNote && <p className="rounded-xl bg-white/70 px-3 py-2 text-[11.5px] text-[#7C2D12] dark:bg-black/20 dark:text-[#FED7AA]">{res.allergyNote}{res.allergyTags?.length ? ` Excluded allergens: ${res.allergyTags.join(', ')}.` : ''}</p>}
-          <ul className="space-y-2">
+        <div className="mt-10 space-y-3" aria-live="polite">
+          <p className="font-display text-2xl leading-snug sm:text-3xl">{res.summary}</p>
+          {res.unrecognised?.length > 0 && <p className="text-sm text-[#45433B] dark:text-white/75">Not in our ingredient list (ignored): {res.unrecognised.join(', ')}</p>}
+          {res.allergyNote && <p className="rounded-2xl bg-white/70 px-4 py-3 text-sm text-[#7C2D12] dark:bg-black/20 dark:text-[#FED7AA]">{res.allergyNote}{res.allergyTags?.length ? ` Excluded allergens: ${res.allergyTags.join(', ')}.` : ''}</p>}
+          <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {res.recipes.slice(0, 6).map((x, i) => (
               <KitchenResult key={x.key} x={x} i={i} onOpenRecipe={onOpenRecipe} />
             ))}
           </ul>
           {res.excluded && Object.values(res.excluded).some(Boolean) && (
-            <p className="text-[11px] text-[#4B4560] dark:text-white/60">
+            <p className="text-[13px] text-[#45433B] dark:text-white/70">
               Filtered out: {Object.entries(res.excluded).filter(([, n]) => n).map(([k, n]) => `${n} by ${k}`).join(', ')}.
             </p>
           )}
-          <p className="text-[10.5px] text-[#4B4560] dark:text-white/55">Matches come only from MealScout&rsquo;s recipe database. Score = 60% ingredient coverage (weighted by cost share) + 15% time + 15% cost + 10% cuisine.</p>
+          <p className="text-[13px] text-[#45433B] dark:text-white/70">Matches come only from MealScout&rsquo;s recipe database. Score = 60% ingredient coverage (weighted by cost share) + 15% time + 15% cost + 10% cuisine.</p>
         </div>
       )}
     </section>
@@ -153,40 +152,30 @@ function KitchenResult({ x, i }) {
   const isVideo = r.video?.status === 'video';
   const pct = Math.round(x.matchPct ?? 0);
   return (
-    <li className="ms-a-gp-in rounded-2xl bg-white p-3 shadow-sm dark:bg-[#1B1530]" style={{ animationDelay: `${i * 60}ms` }}>
-      <div className="flex items-start gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E6] dark:bg-white/5">
-          <FoodArt name={r.art} className="h-9 w-9" />
-        </span>
+    <li className="ms-a-gp-in flex flex-col rounded-[26px] bg-white p-4 dark:bg-[#14221B]" style={{ animationDelay: `${i * 60}ms` }}>
+      <div className="flex items-center gap-3">
+        <FoodArt name={r.art} dish={r.name} diet={r.diet} sizes="88px" className="ms-cut-sm h-[84px] w-[84px] shrink-0" />
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <DietDot type={r.diet} />
-            <p className="truncate text-sm font-bold text-[#19251E] dark:text-white">{r.name}</p>
-          </div>
-          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#64748B] dark:text-white/60">
-            <Clock className="h-3 w-3" aria-hidden /> {r.time} min · {x.missing?.length ? (x.extraSpendKnown ? `~${inr(x.extraSpendPaise)} to buy the rest` : 'some prices unknown') : 'main ingredients covered'}
-          </p>
-          <div className="mt-1.5 flex items-center gap-2">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EDE9FE] dark:bg-white/10" aria-hidden>
-              <div className="ms-ck-bar h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#FF8A3D]" style={{ '--w': `${pct}%` }} />
-            </div>
-            <span className="text-[11px] font-bold text-[#4C1D95] dark:text-[#DDD6FE]">{pct}% match</span>
-          </div>
+          <p className="font-display text-xl leading-tight text-[#191919] dark:text-white">{r.name}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-ms-slate"><DietDot type={r.diet} /> <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden /> {r.time} min</span></p>
+          <p className="mt-0.5 text-[13px] text-ms-slate">{x.missing?.length ? (x.extraSpendKnown ? `about ${inr(x.extraSpendPaise)} to buy the rest` : 'some prices unknown') : 'main ingredients covered'}</p>
         </div>
       </div>
+      <div className="mt-3 flex items-center gap-3">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#E6EDDF] dark:bg-white/10" aria-hidden><div className="ms-ck-bar h-full rounded-full bg-leaf" style={{ '--w': `${pct}%` }} /></div>
+        <span className="text-[13px] font-semibold text-forest dark:text-sage">{pct}% match</span>
+      </div>
       {(x.have?.length > 0 || x.missing?.length > 0) && (
-        <p className="mt-2 text-[11.5px] leading-snug text-[#3F3A52] dark:text-white/70">
-          {x.have?.length > 0 && (
-            <span className="text-[#166534] dark:text-[#BBF7D0]"><Check className="inline h-3 w-3" aria-hidden /> You have: {x.have.join(', ')}. </span>
-          )}
+        <p className="mt-3 text-[13px] leading-relaxed text-[#45433B] dark:text-white/75">
+          {x.have?.length > 0 && <span className="text-[#166534] dark:text-[#BBF7D0]"><Check className="inline h-3.5 w-3.5" aria-hidden /> You have: {x.have.join(', ')}. </span>}
           {x.missing?.length > 0 && <span>Missing: {x.missing.join(', ')}.</span>}
         </p>
       )}
-      <div className="mt-2 flex gap-2">
-        <a href={r.video?.url} target="_blank" rel="noopener noreferrer" className={`ms-tap flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full text-xs font-bold ${isVideo ? 'bg-[#FF0000] text-white' : 'border border-[#FF0000]/40 text-[#D40000] dark:text-[#FF8A8A]'}`}>
-          {isVideo ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : <Search className="h-3.5 w-3.5" aria-hidden />} {isVideo ? 'Watch Recipe' : 'Find recipe on YouTube'}
+      <div className="mt-auto flex flex-wrap gap-2 pt-4">
+        <Link to={`/recipes/${r.key}`} className="btn-forest min-h-[44px] flex-1">Open recipe</Link>
+        <a href={r.video?.url} target="_blank" rel="noopener noreferrer" aria-label={`${isVideo ? 'Watch' : 'Find'} a ${r.name} video on YouTube (opens in a new tab)`} className="btn min-h-[44px] border border-[#C21818]/40 text-[#C21818] dark:text-[#FF8A8A]">
+          {isVideo ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : <Search className="h-3.5 w-3.5" aria-hidden />} {isVideo ? 'Watch' : 'Find video'}
         </a>
-        <Link to={`/recipes/${r.key}`} className="ms-tap flex h-9 items-center justify-center rounded-full bg-[#183F32]/[0.08] px-3 text-xs font-semibold text-[#183F32] dark:bg-white/10 dark:text-[#D9F99D]">Cost</Link>
       </div>
     </li>
   );

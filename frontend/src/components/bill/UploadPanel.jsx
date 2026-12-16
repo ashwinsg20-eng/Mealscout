@@ -78,25 +78,23 @@ export default function UploadPanel({ onScan, busy, scanning }) {
       <div>
         {pickers}
         <div
-          className="ms-bs-drop flex flex-col items-center px-4 py-7 text-center sm:py-9"
+          className="ms-bs-drop flex flex-col items-center px-4 py-9 text-center sm:py-16"
           data-over={over}
           onDragOver={(e) => (e.preventDefault(), setOver(true))}
           onDragLeave={() => setOver(false)}
           onDrop={onDrop}
         >
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#7C3AED] text-white shadow-lg shadow-violet-500/30">
-            <ImageUp className="h-7 w-7" aria-hidden />
-          </span>
-          <p className="mt-3 text-base font-bold text-[#312E81] dark:text-violet-100">Upload your food bill</p>
-          <p className="mt-1 max-w-xs text-sm text-slate-600 dark:text-slate-300">
+          <ImageUp className="h-10 w-10 text-leaf dark:text-sage" strokeWidth={1.4} aria-hidden />
+          <h2 className="mt-3 text-3xl text-ms-ink">Upload your food bill</h2>
+          <p className="mt-1 max-w-xs text-sm text-ms-slate">
             <span className="sm:hidden">Pick a screenshot or take a photo of the bill.</span>
             <span className="hidden sm:inline">Drag & drop a screenshot here, or choose one from your device.</span> JPG, PNG or WebP, up to 10 MB.
           </p>
-          <div className="mt-4 flex w-full max-w-sm flex-col gap-2 sm:flex-row">
-            <button type="button" className="ms-bs-btn flex h-12 flex-1 items-center justify-center gap-2 px-4" onClick={() => fileRef.current?.click()} disabled={busy}>
+          <div className="mt-5 flex w-full max-w-md flex-col gap-2 sm:flex-row">
+            <button type="button" className="ms-bs-btn flex min-h-[50px] flex-1 items-center justify-center gap-2 px-4" onClick={() => fileRef.current?.click()} disabled={busy}>
               <ImageUp className="h-5 w-5" aria-hidden /> Choose Screenshot
             </button>
-            <button type="button" className="ms-bs-ghost flex h-12 flex-1 items-center justify-center gap-2 px-4" onClick={() => camRef.current?.click()} disabled={busy}>
+            <button type="button" className="ms-bs-ghost flex min-h-[50px] flex-1 items-center justify-center gap-2 px-4" onClick={() => camRef.current?.click()} disabled={busy}>
               <Camera className="h-5 w-5" aria-hidden /> Take photo
             </button>
           </div>
@@ -110,20 +108,20 @@ export default function UploadPanel({ onScan, busy, scanning }) {
     <div>
       {pickers}
       <div className="grid gap-4 sm:grid-cols-[minmax(0,240px)_1fr]">
-        <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-[#E4DAFB] bg-white dark:border-[#3B3361]">
+        <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-[#DDD8C8] bg-white dark:border-[#31473A]">
           <img src={img.url} alt="Preview of your uploaded bill" className="block max-h-[420px] w-full object-contain" />
           {/* crop overlay: dimmed areas are not uploaded */}
           {cropped && (
             <div className="pointer-events-none absolute inset-0" aria-hidden>
-              <div className="absolute inset-x-0 top-0 bg-[#312E81]/60" style={{ height: crop.top + '%' }} />
-              <div className="absolute inset-x-0 bottom-0 bg-[#312E81]/60" style={{ height: crop.bottom + '%' }} />
-              <div className="absolute left-0 bg-[#312E81]/60" style={{ top: crop.top + '%', bottom: crop.bottom + '%', width: crop.left + '%' }} />
-              <div className="absolute right-0 bg-[#312E81]/60" style={{ top: crop.top + '%', bottom: crop.bottom + '%', width: crop.right + '%' }} />
-              <div className="absolute border-2 border-[#A78BFA]" style={{ top: crop.top + '%', bottom: crop.bottom + '%', left: crop.left + '%', right: crop.right + '%' }} />
+              <div className="absolute inset-x-0 top-0 bg-[#163D2B]/60" style={{ height: crop.top + '%' }} />
+              <div className="absolute inset-x-0 bottom-0 bg-[#163D2B]/60" style={{ height: crop.bottom + '%' }} />
+              <div className="absolute left-0 bg-[#163D2B]/60" style={{ top: crop.top + '%', bottom: crop.bottom + '%', width: crop.left + '%' }} />
+              <div className="absolute right-0 bg-[#163D2B]/60" style={{ top: crop.top + '%', bottom: crop.bottom + '%', width: crop.right + '%' }} />
+              <div className="absolute border-2 border-[#9DBF9F]" style={{ top: crop.top + '%', bottom: crop.bottom + '%', left: crop.left + '%', right: crop.right + '%' }} />
             </div>
           )}
           {scanning && (
-            <div className="pointer-events-none absolute inset-0 bg-[#7C3AED]/10" aria-hidden>
+            <div className="pointer-events-none absolute inset-0 bg-[#287A4D]/10" aria-hidden>
               <div className="ms-a-bs-sweep" />
             </div>
           )}
@@ -131,7 +129,7 @@ export default function UploadPanel({ onScan, busy, scanning }) {
         <div className="min-w-0 space-y-3">
           <div>
             <p className="truncate text-sm font-semibold">{img.name || 'Bill screenshot'}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-[13px] text-ms-slate">
               {img.width}×{img.height}px · {(img.size / 1048576).toFixed(2)} MB · stays on this device until you tap Scan Bill
             </p>
           </div>
@@ -147,27 +145,27 @@ export default function UploadPanel({ onScan, busy, scanning }) {
             </button>
           </div>
           {cropOpen && (
-            <fieldset className="rounded-2xl border border-[#E9E2FB] p-3 dark:border-[#2E2846]">
-              <legend className="px-1 text-xs font-semibold text-[#5B21B6] dark:text-violet-300">Crop out your name, address or phone number</legend>
+            <fieldset className="rounded-2xl border border-[#E3DFCF] p-3 dark:border-[#26392E]">
+              <legend className="px-1 text-[13px] font-semibold text-[#163D2B] dark:text-sage">Crop out your name, address or phone number</legend>
               {[
                 ['top', 'Top'],
                 ['bottom', 'Bottom'],
                 ['left', 'Left'],
                 ['right', 'Right'],
               ].map(([k, label]) => (
-                <label key={k} className="flex items-center gap-3 py-1 text-xs">
-                  <span className="w-12 text-slate-600 dark:text-slate-300">{label}</span>
+                <label key={k} className="flex items-center gap-3 py-1 text-[13px]">
+                  <span className="w-12 text-ms-slate">{label}</span>
                   <input type="range" min="0" max="60" step="1" value={crop[k]} onChange={setSide(k)} className="ms-range ms-range-violet flex-1" style={{ '--ms-pct': (crop[k] / 60) * 100 + '%' }} aria-label={`Crop ${label.toLowerCase()} edge, percent`} />
                   <span className="w-9 text-right tabular-nums">{crop[k]}%</span>
                 </label>
               ))}
-              {cropped && <button type="button" className="mt-1 text-xs font-semibold text-[#7C3AED] underline" onClick={() => setCrop(NO_CROP)}>Reset crop</button>}
+              {cropped && <button type="button" className="mt-1 text-[13px] font-semibold text-[#287A4D] underline" onClick={() => setCrop(NO_CROP)}>Reset crop</button>}
             </fieldset>
           )}
           <button type="button" className="ms-bs-btn flex h-12 w-full items-center justify-center gap-2 px-4 text-base" onClick={scan} disabled={busy || preparing}>
             <ScanLine className="h-5 w-5" aria-hidden /> {preparing ? 'Preparing image…' : 'Scan Bill'}
           </button>
-          <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+          <p className="text-[13px] leading-snug text-ms-slate">
             The image is read on MealScout’s own server (no third-party OCR), held in memory only and discarded after reading. Location data in the photo is removed before upload.
           </p>
         </div>
@@ -178,7 +176,7 @@ export default function UploadPanel({ onScan, busy, scanning }) {
 }
 
 export const ErrorLine = ({ children }) => (
-  <p role="alert" className="mt-3 flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
+  <p role="alert" className="mt-3 flex items-start gap-2 rounded-2xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> <span>{children}</span>
   </p>
 );

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Heart, Play, Search, Clock, Minus, Plus, Copy, Share2, MessageCircle, Check, ShoppingCart, Pencil, Info, Flame } from 'lucide-react';
+import { ArrowLeft, Heart, Play, Search, Minus, Plus, Copy, Share2, MessageCircle, Check, ShoppingCart, Pencil, Info, Flame } from 'lucide-react';
 import { api, errMsg, ensureCsrf } from '../services/api.js';
 import { useApi } from '../hooks/useApi.js';
 import { useSavedRecipes } from '../hooks/useSavedRecipes.js';
 import { useAnimatedNumber } from '../hooks/useMotion.js';
 import { inr } from '../utils/format.js';
 import { DietDot, Spinner, ErrorState } from '../components/ui.jsx';
-import FoodArt from '../components/home/FoodArt.jsx';
+import FoodArt, { Ingredient } from '../components/home/FoodArt.jsx';
 import CookVsOrder from '../components/cook/CookVsOrder.jsx';
 
 const LS = (key) => `ms_recipe_plan_v1:${key}`;
@@ -104,139 +104,142 @@ function RecipeDetail({ recipeKey: key }) {
   };
 
   return (
-    <div className="container-page max-w-3xl space-y-5 py-4 sm:py-6">
-      <button type="button" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/deals?tab=cook'))} className="ms-tap inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-ms-ink">
-        <ArrowLeft className="h-4 w-4" aria-hidden /> Back to recipes
-      </button>
-
-      <header className="ms-ck-hero overflow-hidden rounded-[24px] text-white">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-3 p-4 sm:p-6">
-          <div className="min-w-0">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#D9F99D]/85">{r.cuisine} · {r.category}</p>
-            <h1 className="mt-1 text-[24px] font-extrabold leading-tight tracking-tight sm:text-3xl">{r.name}</h1>
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/80">
-              <span className="inline-flex items-center gap-1 rounded bg-white px-1 py-0.5"><DietDot type={r.diet} /><span className="text-[10px] font-bold text-[#19251E]">{DIET[r.diet]}</span></span>
-              {r.vegan && <span className="font-bold text-[#D9F99D]">Vegan</span>}
-              {r.jain && <span className="font-bold text-[#D9F99D]">Jain</span>}
-              <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden /> {r.method ? `Prep ${r.method.prepMinutes} min · Cook ${r.method.cookMinutes} min` : `${r.time} min`}</span>
-              <span>{r.difficulty}</span>
+    <article className="space-y-16 pb-4 sm:space-y-24">
+      <header className="ms-marble relative overflow-hidden">
+        <div className="container-wide relative grid gap-x-10 pt-4 sm:pt-8 lg:min-h-[600px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-12">
+          <div className="relative z-10 min-w-0">
+            <button type="button" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/deals?tab=cook'))} className="ms-tap inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-ms-ink">
+              <ArrowLeft className="h-4 w-4" aria-hidden /> Back to recipes
+            </button>
+            <h1 className="mt-3 text-[clamp(2.6rem,11vw,4.4rem)] leading-[1] tracking-[-.02em] text-ms-ink sm:mt-6 lg:text-[clamp(3.6rem,5.4vw,5.8rem)]">{r.name}</h1>
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ms-slate">
+              <span className="inline-flex items-center gap-2"><DietDot type={r.diet} /> {DIET[r.diet]}{r.vegan ? ', vegan' : ''}{r.jain ? ', Jain' : ''}</span>
+              <span>{r.cuisine}</span>
             </p>
-            {r.allergens?.length > 0 && <p className="mt-1 text-[11px] text-[#FFD0AA]">Contains: {r.allergens.join(', ')}</p>}
+            {r.allergens?.length > 0 && <p className="mt-1 text-[15px] font-medium text-ms-accent">Contains {r.allergens.join(', ')}</p>}
+            {(r.method || r.time) && (
+              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 sm:mt-8 sm:gap-x-12">
+                {(r.method ? [['Prep', `${r.method.prepMinutes} min`], ['Cook', `${r.method.cookMinutes} min`]] : [['Time', `${r.time} min`]]).concat(r.difficulty ? [['Level', r.difficulty]] : []).map(([k, val]) => (
+                  <div key={k}><dt className="text-sm text-ms-slate">{k}</dt><dd className="font-display text-2xl text-ms-ink sm:text-3xl">{val}</dd></div>
+                ))}
+                {c && <div><dt className="text-sm text-ms-slate">At home, per serving</dt><dd className="font-display text-2xl text-leaf dark:text-sage sm:text-3xl"><Money paise={c.perServingPaise} /></dd></div>}
+              </dl>
+            )}
+            <div className="mt-6 flex flex-wrap items-center gap-2 sm:mt-8">
+              <a href={v?.url} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-[50px] px-6 text-[15px]">
+                {isVideo ? <Play className="h-4 w-4 fill-current" aria-hidden /> : <Search className="h-4 w-4" aria-hidden />} {isVideo ? 'Watch Recipe' : 'Find recipe on YouTube'}
+              </a>
+              <button type="button" onClick={() => saved.toggle(r)} aria-pressed={saved.isSaved(r.key)} aria-label={saved.isSaved(r.key) ? 'Remove from saved recipes' : 'Save recipe'} className="btn-outline min-h-[50px] px-6 text-[15px]">
+                <Heart className={`h-5 w-5 ${saved.isSaved(r.key) ? 'ms-a-heart fill-[#D92B2B] text-[#D92B2B]' : ''}`} aria-hidden /> {saved.isSaved(r.key) ? 'Saved' : 'Save'}
+              </button>
+            </div>
+            {isVideo && <p className="mt-3 max-w-md text-[13px] leading-snug text-ms-slate">Video: “{v.title}”{v.channelTitle ? ` by ${v.channelTitle}` : ''}{v.source === 'curated' ? ', checked by hand' : ''}</p>}
           </div>
-          {isVideo && v.thumbnailUrl ? (
-            <img src={v.thumbnailUrl} alt="" className="h-[84px] w-[112px] rounded-xl object-cover shadow-lg sm:h-[120px] sm:w-[160px]" loading="lazy" />
-          ) : (
-            <span className="flex h-[84px] w-[84px] items-center justify-center rounded-2xl bg-white/10 sm:h-[110px] sm:w-[110px]"><FoodArt name={r.art} className="h-[70%] w-[70%]" /></span>
-          )}
+          <div className="relative mx-auto mt-6 aspect-square w-[86vw] max-w-[440px] lg:mt-0 lg:w-full lg:max-w-[600px]" aria-hidden>
+            <div className="ms-a-plate h-full w-full"><FoodArt name={r.art} dish={r.name} diet={r.diet} eager sizes="(min-width:1024px) 600px, 86vw" className="ms-cut h-full w-full" /></div>
+            <Ingredient name="chilli" className="left-[-5%] top-[2%] w-[20%]" r={20} t={10} delay={1} sx="140px" sy="140px" />
+            <Ingredient name="turmeric" className="bottom-[2%] right-[-4%] w-[18%]" r={-12} t={12} delay={3} sx="-140px" sy="-140px" />
+          </div>
         </div>
-        <div className="flex gap-2 bg-black/10 p-3 sm:px-6">
-          <a href={v?.url} target="_blank" rel="noopener noreferrer" className={`ms-tap flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl text-sm font-bold ${isVideo ? 'bg-[#FF0000] text-white' : 'bg-white text-[#D40000]'}`}>
-            {isVideo ? <Play className="h-4 w-4 fill-current" aria-hidden /> : <Search className="h-4 w-4" aria-hidden />} {isVideo ? 'Watch Recipe' : 'Find recipe on YouTube'}
-          </a>
-          <button type="button" onClick={() => saved.toggle(r)} aria-pressed={saved.isSaved(r.key)} aria-label={saved.isSaved(r.key) ? 'Remove from saved recipes' : 'Save recipe'} className="ms-tap flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15">
-            <Heart className={`h-5 w-5 ${saved.isSaved(r.key) ? 'ms-a-heart fill-[#FF0000] text-[#FF0000]' : 'text-white'}`} aria-hidden />
-          </button>
-        </div>
-        {isVideo && <p className="bg-black/10 px-4 pb-2 text-[10.5px] text-white/65 sm:px-6">Video: “{v.title}”{v.channelTitle ? ` · ${v.channelTitle}` : ''}{v.source === 'curated' ? ' · manually verified' : ''}</p>}
       </header>
-      {r.note && <p className="flex gap-2 rounded-2xl bg-[#FFF4EC] p-3 text-xs text-[#9A3412] dark:bg-[#2A1E16] dark:text-[#FDBA74]"><Info className="h-4 w-4 shrink-0" aria-hidden /> {r.note}</p>}
+
+      {r.note && <p className="container-wide flex gap-2 text-[15px] text-ms-accent"><Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {r.note}</p>}
 
       {!r.hasRecipe ? (
-        <p className="rounded-2xl border border-ms-border bg-ms-card p-4 text-sm text-ms-slate">MealScout doesn&rsquo;t have an ingredient list for this dish yet, so no cost estimate is shown.</p>
+        <div className="container-wide"><p className="rounded-3xl bg-ms-paper p-6 text-ms-ink">MealScout doesn’t have an ingredient list for this dish yet, so no cost estimate is shown.</p></div>
       ) : (
         <>
-          <section aria-labelledby="ing-h" className="rounded-[22px] border border-ms-border bg-ms-card p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="ing-h" className="text-[17px] font-extrabold tracking-tight text-ms-ink sm:text-xl">Ingredients &amp; cost</h2>
-              <div className="flex items-center gap-1 rounded-full border border-ms-border p-0.5" role="group" aria-label="Servings">
-                <button type="button" className="ms-tap flex h-9 w-9 items-center justify-center rounded-full text-ms-ink disabled:opacity-40" disabled={plan.servings <= 1} onClick={() => upd({ servings: Math.max(1, plan.servings - 1) })} aria-label="Fewer servings"><Minus className="h-4 w-4" aria-hidden /></button>
-                <span className="min-w-[78px] text-center text-xs font-bold text-ms-ink" aria-live="polite">{plan.servings} serving{plan.servings > 1 ? 's' : ''}</span>
-                <button type="button" className="ms-tap flex h-9 w-9 items-center justify-center rounded-full text-ms-ink" onClick={() => upd({ servings: Math.min(20, plan.servings + 1) })} aria-label="More servings"><Plus className="h-4 w-4" aria-hidden /></button>
+          <div className="container-wide grid items-start gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-x-24">
+            <section aria-labelledby="ing-h" className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="ing-h" className="text-[2rem] leading-tight text-ms-ink sm:text-4xl">Ingredients</h2>
+                <div className="flex items-center gap-1 rounded-full bg-ms-paper p-1" role="group" aria-label="Servings">
+                  <button type="button" className="ms-tap flex h-11 w-11 items-center justify-center rounded-full text-ms-ink disabled:opacity-40" disabled={plan.servings <= 1} onClick={() => upd({ servings: Math.max(1, plan.servings - 1) })} aria-label="Fewer servings"><Minus className="h-4 w-4" aria-hidden /></button>
+                  <span className="min-w-[88px] text-center text-[15px] font-medium text-ms-ink" aria-live="polite">{plan.servings} serving{plan.servings > 1 ? 's' : ''}</span>
+                  <button type="button" className="ms-tap flex h-11 w-11 items-center justify-center rounded-full text-ms-ink" onClick={() => upd({ servings: Math.min(20, plan.servings + 1) })} aria-label="More servings"><Plus className="h-4 w-4" aria-hidden /></button>
+                </div>
               </div>
-            </div>
-            <p className="mt-1 text-[11px] text-ms-slate">{data.priceNote}</p>
-            {cost.error && <p role="alert" className="mt-2 text-xs text-red-700 dark:text-red-300">{cost.error}</p>}
-            {!c ? (
-              <div className="mt-3 space-y-2" aria-hidden>{[0, 1, 2, 3].map((i) => <div key={i} className="ms-skel h-12 rounded-xl" />)}</div>
-            ) : (
-              <>
-                <div className="mt-3 hidden grid-cols-[1fr_auto_auto] gap-2 px-1 text-[10.5px] font-bold uppercase tracking-wide text-ms-slate sm:grid">
-                  <span>Ingredient · need</span><span className="w-[96px] text-right">Pack price</span><span className="w-[70px] text-right">Used</span>
-                </div>
-                <ul className="mt-1 divide-y divide-ms-border">
-                  {c.lines.map((l) => (
-                    <IngredientRow key={l.id} l={l} bought={plan.bought.includes(l.id)} onHave={() => toggleIn('have', l.id)} onBought={() => toggleIn('bought', l.id)} userPrice={plan.prices[l.id]} onPrice={(v2) => priceEdit(l.id, v2)} />
-                  ))}
-                </ul>
-                <div className="mt-3 grid gap-2 rounded-2xl bg-[#FFFAF4] p-3 text-xs text-ms-slate dark:bg-white/5 sm:grid-cols-2">
-                  <label className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1"><Flame className="h-3.5 w-3.5 text-[#FF8A3D]" aria-hidden /> Cooking gas/power (~{inr(data.energyDefaultPaisePerHour)}/hr)</span>
-                    <input type="checkbox" checked={plan.energy} onChange={(e) => upd({ energy: e.target.checked })} className="h-5 w-5 accent-[#2D6A4F]" />
-                  </label>
-                  <label className="flex items-center justify-between gap-2">
-                    <span>Extra expenses (₹)</span>
-                    <input type="number" min={0} max={10000} inputMode="decimal" value={plan.extra} placeholder="0" onChange={(e) => upd({ extra: e.target.value })} className="h-9 w-24 rounded-lg border border-ms-border bg-ms-card px-2 text-right text-sm text-ms-ink" />
-                  </label>
-                </div>
-                <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <Stat k="Ingredients used" v={c.consumedPaise} />
-                  <Stat k="Total cost" v={c.totalPaise} strong />
-                  <Stat k="Per serving" v={c.perServingPaise} />
-                  <Stat k="To spend at the shop" v={c.spendPaise} hint="whole packs, minus what you have" />
-                </dl>
-                {!c.complete && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">No reference price for {c.missingPrices.join(', ')}. Tap the pencil to enter your price; totals exclude it until then.</p>}
-                <p className="mt-2 text-[11px] text-ms-slate">“Used” is the value of the amount this recipe consumes. “To spend” is what you pay for whole packs of the items you don&rsquo;t have; leftover spices and staples last many meals.</p>
-              </>
-            )}
-          </section>
-
-          {c && (
-            <section aria-labelledby="shop-h" className="rounded-[22px] border border-ms-border bg-ms-card p-4 sm:p-5">
-              <h2 id="shop-h" className="flex items-center gap-2 text-[17px] font-extrabold tracking-tight text-ms-ink sm:text-xl"><ShoppingCart className="h-5 w-5 text-[#FF8A3D]" aria-hidden /> Shopping list</h2>
-              <p className="text-xs text-ms-slate">{toBuy.length ? `${toBuy.length} item${toBuy.length > 1 ? 's' : ''} still to buy` : 'Nothing left to buy.'}</p>
-              {toBuy.length > 0 && (
-                <ul className="mt-2 space-y-1 text-sm text-ms-ink">
-                  {toBuy.map((l) => <li key={l.id} className="flex justify-between gap-2"><span>{l.name} <span className="text-xs text-ms-slate">· {l.qtyLabel}</span></span><span className="shrink-0 text-xs text-ms-slate">{l.packsToBuy} × {l.packLabel}{l.spendPaise != null ? ` · ${inr(l.spendPaise)}` : ''}</span></li>)}
-                </ul>
+              <p className="mt-2 text-sm leading-relaxed text-ms-slate">Tick what you already have. {data.priceNote}</p>
+              {cost.error && <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-300">{cost.error}</p>}
+              {!c ? (
+                <div className="mt-4 space-y-2" role="status" aria-label="Calculating cost">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="ms-skel h-14 rounded-2xl" />)}</div>
+              ) : (
+                <>
+                  <ul className="mt-4 divide-y divide-ms-border border-y border-ms-border">
+                    {c.lines.map((l) => (
+                      <IngredientRow key={l.id} l={l} bought={plan.bought.includes(l.id)} onHave={() => toggleIn('have', l.id)} onBought={() => toggleIn('bought', l.id)} userPrice={plan.prices[l.id]} onPrice={(v2) => priceEdit(l.id, v2)} />
+                    ))}
+                  </ul>
+                  <div className="mt-4 space-y-1 text-[15px] text-ms-ink">
+                    <label className="flex min-h-[44px] items-center justify-between gap-3">
+                      <span className="flex items-center gap-2"><Flame className="h-4 w-4 text-brand" aria-hidden /> Cooking gas or power, about {inr(data.energyDefaultPaisePerHour)} an hour</span>
+                      <input type="checkbox" checked={plan.energy} onChange={(e) => upd({ energy: e.target.checked })} className="h-5 w-5 shrink-0 accent-[#287A4D]" />
+                    </label>
+                    <label className="flex min-h-[44px] items-center justify-between gap-3">
+                      <span>Extra expenses (₹)</span>
+                      <input type="number" min={0} max={10000} inputMode="decimal" value={plan.extra} placeholder="0" onChange={(e) => upd({ extra: e.target.value })} className="h-11 w-28 rounded-xl border border-ms-border bg-ms-card px-3 text-right text-base text-ms-ink" />
+                    </label>
+                  </div>
+                  <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 rounded-[28px] bg-sage p-5 text-forest dark:bg-[#1A2E23] dark:text-ivory sm:p-7">
+                    <Stat k="Total cost" v={c.totalPaise} strong />
+                    <Stat k="Per serving" v={c.perServingPaise} strong />
+                    <Stat k="Ingredients used" v={c.consumedPaise} />
+                    <Stat k="To spend at the shop" v={c.spendPaise} hint="whole packs, minus what you have" />
+                  </dl>
+                  {!c.complete && <p className="mt-3 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">No reference price for {c.missingPrices.join(', ')}. Tap the pencil to enter your price; totals exclude it until then.</p>}
+                  <p className="mt-3 text-[13px] leading-relaxed text-ms-slate">“Used” is the value of the amount this recipe takes. “To spend” is what whole packs of the missing items cost; leftover spices and staples last many meals.</p>
+                </>
               )}
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                <button type="button" onClick={copy} className="ms-tap flex h-10 items-center justify-center gap-1.5 rounded-xl border border-ms-border text-xs font-bold text-ms-ink">{copied ? <Check className="h-4 w-4 text-[#2D6A4F]" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />} {copied ? 'Copied' : 'Copy'}</button>
-                <button type="button" onClick={share} className="ms-tap flex h-10 items-center justify-center gap-1.5 rounded-xl border border-ms-border text-xs font-bold text-ms-ink"><Share2 className="h-4 w-4" aria-hidden /> Share</button>
-                <a href={`https://wa.me/?text=${encodeURIComponent(listText)}`} target="_blank" rel="noopener noreferrer" className="ms-tap flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] text-xs font-bold text-[#0B3D1F]"><MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp</a>
-              </div>
-              <p className="mt-2 text-[11px] text-ms-slate">Your checklist, prices and servings are saved on this device.</p>
             </section>
-          )}
 
-          {r.method?.steps?.length > 0 && (
-            <section aria-labelledby="method-h" className="rounded-[22px] border border-ms-border bg-ms-card p-4 sm:p-5">
-              <h2 id="method-h" className="text-[17px] font-extrabold tracking-tight text-ms-ink sm:text-xl">Method</h2>
-              <p className="text-xs text-ms-slate">Prep {r.method.prepMinutes} min · Cook {r.method.cookMinutes} min · quantities are in the ingredient list above</p>
-              <ol className="mt-3 space-y-2.5">
-                {r.method.steps.map((step, i) => (
-                  <li key={i} className="flex gap-3 text-sm leading-relaxed text-ms-ink">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#183F32] text-[11px] font-bold text-white dark:bg-[#D9F99D] dark:text-[#183F32]" aria-hidden>{i + 1}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+            <div className="min-w-0 space-y-16 lg:sticky lg:top-28">
+              {r.method?.steps?.length > 0 && (
+                <section aria-labelledby="method-h">
+                  <h2 id="method-h" className="text-[2rem] leading-tight text-ms-ink sm:text-4xl">Method</h2>
+                  <ol className="mt-5 space-y-7">
+                    {r.method.steps.map((step, i) => (
+                      <li key={i} className="grid grid-cols-[2.6rem_1fr] gap-2 sm:grid-cols-[3.6rem_1fr]">
+                        <span className="font-display text-[2rem] leading-[.95] text-brand sm:text-5xl sm:leading-[.8]" aria-hidden>{i + 1}</span>
+                        <p className="text-base leading-relaxed text-ms-ink sm:text-[17px]">{step}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+              {c && (
+                <section aria-labelledby="shop-h" className="rounded-[28px] bg-ms-paper p-5 sm:p-7">
+                  <h2 id="shop-h" className="h2 flex items-center gap-2.5 text-ms-ink"><ShoppingCart className="h-5 w-5 text-brand" aria-hidden /> Shopping list</h2>
+                  <p className="mt-1 text-sm text-ms-slate">{toBuy.length ? `${toBuy.length} item${toBuy.length > 1 ? 's' : ''} still to buy` : 'Nothing left to buy.'}</p>
+                  {toBuy.length > 0 && (
+                    <ul className="mt-4 space-y-2 text-[15px] text-ms-ink">
+                      {toBuy.map((l) => <li key={l.id} className="flex justify-between gap-3"><span>{l.name} <span className="text-[13px] text-ms-slate">{l.qtyLabel}</span></span><span className="shrink-0 text-[13px] leading-6 text-ms-slate">{l.packsToBuy} × {l.packLabel}{l.spendPaise != null ? `, ${inr(l.spendPaise)}` : ''}</span></li>)}
+                    </ul>
+                  )}
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <button type="button" onClick={copy} className="btn-outline min-h-[44px]">{copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />} <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button>
+                    <button type="button" onClick={share} className="btn-outline min-h-[44px]"><Share2 className="h-4 w-4" aria-hidden /> Share</button>
+                    <a href={`https://wa.me/?text=${encodeURIComponent(listText)}`} target="_blank" rel="noopener noreferrer" className="btn min-h-[44px] bg-[#25D366] text-[#0B3D1F]"><MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp</a>
+                  </div>
+                  <p className="mt-3 text-[13px] text-ms-slate">Your checklist, prices and servings are saved on this device.</p>
+                </section>
+              )}
+            </div>
+          </div>
 
-          <CookVsOrder recipeKey={key} servings={plan.servings} onServings={(n) => upd({ servings: n })} prices={plan.prices} have={plan.have} extraPaise={extraPaise} includeEnergy={plan.energy} video={v} />
+          <div className="container-wide"><CookVsOrder recipeKey={key} servings={plan.servings} onServings={(n) => upd({ servings: n })} prices={plan.prices} have={plan.have} extraPaise={extraPaise} includeEnergy={plan.energy} /></div>
         </>
       )}
-      <p className="text-center text-xs"><Link to="/deals?tab=cook" className="font-bold text-[#2D6A4F] underline-offset-2 hover:underline dark:text-[#D9F99D]">More recipes to cook</Link></p>
-    </div>
+      <p className="container-wide"><Link to="/deals?tab=cook" className="link-grow min-h-[44px] text-ms-ink">More recipes to cook</Link></p>
+    </article>
   );
 }
 
 function Stat({ k, v, strong, hint }) {
   return (
-    <div className={`rounded-2xl p-2.5 ${strong ? 'bg-[#183F32] text-white dark:bg-[#D9F99D] dark:text-[#183F32]' : 'bg-[#FFFAF4] text-ms-ink dark:bg-white/5'}`}>
-      <dt className={`text-[10.5px] font-semibold ${strong ? 'opacity-80' : 'text-ms-slate'}`}>{k}</dt>
-      <dd className="text-base font-extrabold tabular-nums"><Money paise={v} /></dd>
-      {hint && <dd className="text-[9.5px] leading-tight text-ms-slate">{hint}</dd>}
+    <div>
+      <dt className="text-sm opacity-80">{k}</dt>
+      <dd className={`tabular-nums ${strong ? 'text-3xl font-bold tracking-tight' : 'text-xl font-semibold'}`}><Money paise={v} /></dd>
+      {hint && <dd className="text-[13px] leading-tight opacity-80">{hint}</dd>}
     </div>
   );
 }
@@ -245,34 +248,34 @@ function IngredientRow({ l, bought, onHave, onBought, userPrice, onPrice }) {
   const [edit, setEdit] = useState(false);
   const src = l.priceSource === 'user' ? 'your price' : l.priceSource === 'missing' ? 'no price' : 'estimate';
   return (
-    <li className="py-2">
+    <li className="py-3">
       <div className="flex items-center gap-2">
         <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5">
-          <input type="checkbox" checked={l.have} onChange={onHave} className="h-5 w-5 shrink-0 accent-[#2D6A4F]" aria-describedby={`ing-${l.id}`} />
+          <input type="checkbox" checked={l.have} onChange={onHave} className="h-5 w-5 shrink-0 accent-[#287A4D]" aria-describedby={`ing-${l.id}`} />
           <span className="min-w-0">
-            <span className={`block truncate text-sm font-semibold ${l.have ? 'text-ms-slate line-through' : 'text-ms-ink'}`}>{l.name}</span>
-            <span id={`ing-${l.id}`} className="block text-[11px] text-ms-slate">{l.qtyLabel}{l.have ? ' · in your kitchen' : ''}</span>
+            <span className={`block text-base font-medium leading-snug ${l.have ? 'text-ms-slate line-through' : 'text-ms-ink'}`}>{l.name}</span>
+            <span id={`ing-${l.id}`} className="block text-[13px] text-ms-slate">{l.qtyLabel}{l.have ? ', in your kitchen' : ''}</span>
           </span>
         </label>
-        <button type="button" onClick={() => setEdit((e) => !e)} className="flex min-h-[36px] w-[96px] shrink-0 items-center justify-end gap-1 text-right text-xs text-ms-ink" aria-expanded={edit} aria-label={`Edit price of ${l.name}`}>
+        <button type="button" onClick={() => setEdit((e) => !e)} className="flex min-h-[44px] w-[112px] shrink-0 items-center justify-end gap-1.5 text-right text-[13px] text-ms-ink" aria-expanded={edit} aria-label={`Edit price of ${l.name}`}>
           <span>
             <span className="block font-semibold">{l.packPricePaise == null ? '—' : inr(l.packPricePaise)}<span className="font-normal text-ms-slate">/{l.packLabel}</span></span>
-            <span className={`block text-[10px] ${l.priceSource === 'missing' ? 'font-bold text-amber-700 dark:text-amber-300' : 'text-ms-slate'}`}>{src}</span>
+            <span className={`block text-xs ${l.priceSource === 'missing' ? 'font-bold text-amber-700 dark:text-amber-300' : 'text-ms-slate'}`}>{src}</span>
           </span>
-          <Pencil className="h-3 w-3 text-ms-slate" aria-hidden />
+          <Pencil className="h-3.5 w-3.5 text-ms-slate" aria-hidden />
         </button>
-        <span className="w-[70px] shrink-0 text-right text-sm font-bold tabular-nums text-ms-ink">{l.consumedPaise == null ? '—' : inr(l.consumedPaise)}</span>
+        <span className="w-[66px] shrink-0 text-right text-[15px] font-semibold tabular-nums text-ms-ink">{l.consumedPaise == null ? '—' : inr(l.consumedPaise)}</span>
       </div>
       {!l.have && (
-        <label className="ml-[30px] mt-1 inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 text-[11px] text-ms-slate">
-          <input type="checkbox" checked={bought} onChange={onBought} className="h-4 w-4 accent-[#FF8A3D]" /> Purchased
+        <label className="ml-[30px] mt-0.5 inline-flex min-h-[32px] cursor-pointer items-center gap-2 text-[13px] text-ms-slate">
+          <input type="checkbox" checked={bought} onChange={onBought} className="h-4 w-4 accent-[#FF641E]" /> Purchased
         </label>
       )}
       {edit && (
-        <div className="ml-[30px] mt-1.5 flex items-center gap-2 text-xs">
+        <div className="ml-[30px] mt-1.5 flex items-center gap-2 text-[13px]">
           <label htmlFor={`p-${l.id}`} className="text-ms-slate">Your price for {l.packLabel} (₹)</label>
-          <input id={`p-${l.id}`} type="number" min={0} max={1000} inputMode="decimal" autoFocus defaultValue={userPrice != null ? userPrice / 100 : ''} onChange={(e) => onPrice(e.target.value)} className="h-9 w-20 rounded-lg border border-ms-border bg-ms-card px-2 text-right text-sm text-ms-ink" />
-          {userPrice != null && <button type="button" className="font-bold text-[#2D6A4F] underline dark:text-[#D9F99D]" onClick={() => (onPrice(''), setEdit(false))}>Reset</button>}
+          <input id={`p-${l.id}`} type="number" min={0} max={1000} inputMode="decimal" autoFocus defaultValue={userPrice != null ? userPrice / 100 : ''} onChange={(e) => onPrice(e.target.value)} className="h-11 w-24 rounded-xl border border-ms-border bg-ms-card px-3 text-right text-base text-ms-ink" />
+          {userPrice != null && <button type="button" className="font-bold text-[#287A4D] underline dark:text-[#DCE7D5]" onClick={() => (onPrice(''), setEdit(false))}>Reset</button>}
         </div>
       )}
     </li>

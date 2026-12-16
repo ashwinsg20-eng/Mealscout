@@ -13,9 +13,9 @@ export default function Admin() {
   return (
     <div className="container-page space-y-5 py-6">
       <h1 className="h1">Admin</h1>
-      <div className="flex gap-1 overflow-x-auto border-b border-gray-200 dark:border-gray-800" role="tablist">
+      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Admin">
         {TABS.map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium capitalize ${tab === t ? 'border-brand text-brand-700' : 'border-transparent text-gray-600 dark:text-gray-400'}`}>{t}</button>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`tab-pill capitalize ${tab === t ? 'bg-forest text-ivory dark:bg-sage dark:text-forest' : 'bg-ms-paper text-ms-ink hover:bg-sage dark:hover:bg-white/10'}`}>{t}</button>
         ))}
       </div>
       {tab === 'analytics' && <Analytics />}
@@ -37,13 +37,13 @@ function Analytics() {
   const byPlat = Object.values(data.coverage.byPlatform.reduce((m, x) => ((m[x._id.platformId] ??= { platform: x._id.platformId, listings: 0 }).listings += x.listings, m), {}));
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {Object.entries(data.counts).map(([k, v]) => <div key={k} className="card p-3"><p className="muted text-xs">{k}</p><p className="text-xl font-black">{v}</p></div>)}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {Object.entries(data.counts).map(([k, v]) => <div key={k} className="card p-3"><p className="muted text-[13px]">{k}</p><p className="text-xl font-bold">{v}</p></div>)}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card p-4">
           <p className="mb-2 font-semibold">Listings per platform</p>
-          <div className="h-56"><ResponsiveContainer><BarChart data={byPlat}><XAxis dataKey="platform" /><YAxis /><Tooltip /><Bar dataKey="listings" fill="#F97316" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div>
+          <div className="h-56"><ResponsiveContainer><BarChart data={byPlat}><XAxis dataKey="platform" /><YAxis /><Tooltip /><Bar dataKey="listings" fill="#FF641E" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div>
         </div>
         <div className="card p-4">
           <p className="mb-2 font-semibold">Popular searches (7 days)</p>
@@ -51,7 +51,7 @@ function Analytics() {
         </div>
         <div className="card p-4">
           <p className="mb-2 font-semibold">Outlets by locality</p>
-          <ul className="grid grid-cols-2 gap-1 text-sm">{data.coverage.byLocality.map((l) => <li key={l._id} className="flex justify-between pr-4"><span>{l._id}</span><span>{l.outlets}</span></li>)}</ul>
+          <ul className="grid max-h-[420px] grid-cols-1 gap-1 overflow-y-auto text-sm sm:grid-cols-2" tabIndex={0} aria-label="Outlets by locality">{data.coverage.byLocality.map((l) => <li key={l._id} className="flex justify-between pr-4"><span>{l._id}</span><span>{l.outlets}</span></li>)}</ul>
         </div>
         <div className="card p-4 text-sm">
           <p className="mb-2 font-semibold">AI service</p>
@@ -60,7 +60,7 @@ function Analytics() {
           <ul className="space-y-1">{data.feedback.map((f) => <li key={f._id}><span className="chip border-gray-200">{f.kind}</span> {f.message}</li>)}</ul>
         </div>
       </div>
-      <p className="muted text-xs">{data.scope}</p>
+      <p className="muted text-[13px]">{data.scope}</p>
     </div>
   );
 }
@@ -100,9 +100,9 @@ function Dataset() {
     <div className="space-y-4">
       <Notice tone="info">{data.note}</Notice>
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {Object.entries(data.counts).map(([k, v]) => <div key={k} className="card p-3"><p className="muted text-xs">{k}</p><p className="text-xl font-black tabular-nums">{n(v)}</p></div>)}
-        <div className="card p-3"><p className="muted text-xs">cities / states with outlets</p><p className="text-xl font-black tabular-nums">{n(data.restaurants.citiesCovered)} / {n(data.restaurants.statesCovered)}</p></div>
-        <div className="card p-3"><p className="muted text-xs">cuisines · dishes listed in menus</p><p className="text-xl font-black tabular-nums">{n(data.dishes.cuisines)} · {n(data.dishes.listedInMenus)}</p></div>
+        {Object.entries(data.counts).map(([k, v]) => <div key={k} className="card p-3"><p className="muted text-[13px]">{k}</p><p className="text-xl font-bold tabular-nums">{n(v)}</p></div>)}
+        <div className="card p-3"><p className="muted text-[13px]">cities / states with outlets</p><p className="text-xl font-bold tabular-nums">{n(data.restaurants.citiesCovered)} / {n(data.restaurants.statesCovered)}</p></div>
+        <div className="card p-3"><p className="muted text-[13px]">cuisines · dishes listed in menus</p><p className="text-xl font-bold tabular-nums">{n(data.dishes.cuisines)} · {n(data.dishes.listedInMenus)}</p></div>
       </div>
       <div className="card p-4 text-sm">
         <p className="mb-2 font-semibold">Integrity checks {issues === 0 ? <span className="text-save">· all passed</span> : <span className="text-red-600">· {issues} issue(s)</span>}</p>
@@ -131,8 +131,8 @@ function Dataset() {
         <div className="flex flex-wrap gap-2">
           {['dishes', 'restaurants', 'menulistings', 'cities'].map((c) => (
             <span key={c} className="flex gap-1">
-              <button className="btn-outline px-3 py-1 text-xs" onClick={() => download(c, 'csv')}>{c}.csv</button>
-              <button className="btn-ghost px-2 py-1 text-xs" onClick={() => download(c, 'json')}>jsonl</button>
+              <button className="btn-outline px-3 py-1 text-[13px]" onClick={() => download(c, 'csv')}>{c}.csv</button>
+              <button className="btn-ghost px-2 py-1 text-[13px]" onClick={() => download(c, 'json')}>jsonl</button>
             </span>
           ))}
         </div>
@@ -145,7 +145,7 @@ function Dataset() {
           {data.imports.map((x) => <li key={x._id} className="flex flex-wrap justify-between gap-2"><span>{x.step} <span className="muted">({x.mode})</span></span><span className="muted">{x.status} · {n(x.counts?.upserted)} new · {n(x.counts?.modified)} updated{x.counts?.skipped ? ' · skipped (unchanged checksum)' : ''}{x.counts?.seconds != null ? ` · ${x.counts.seconds}s` : ''} · {x.startedAt ? timeAgo(x.startedAt) : ''}</span></li>)}
           {!data.imports.length && <li className="muted">No imports logged.</li>}
         </ul>
-        <p className="muted mt-2 text-xs">Computed from the database in {data.computedInMs} ms. Run the pipeline with <code>node scripts/dataset/seed_india.mjs</code> (see DATASET_IMPORT_GUIDE.md).</p>
+        <p className="muted mt-2 text-[13px]">Computed from the database in {data.computedInMs} ms. Run the pipeline with <code>node scripts/dataset/seed_india.mjs</code> (see DATASET_IMPORT_GUIDE.md).</p>
       </div>
     </div>
   );
@@ -179,19 +179,19 @@ function DatasetDishes() {
       {list.loading ? <Spinner /> : list.error ? <ErrorState message={list.error} onRetry={list.reload} /> : (
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="muted text-xs"><tr><th className="py-1 pr-2">ID</th><th className="pr-2">Name</th><th className="pr-2">Cuisine · section</th><th className="pr-2">Diet</th><th className="pr-2">Aliases</th><th className="pr-2">Origin · confidence</th><th /></tr></thead>
+            <thead className="muted text-[13px]"><tr><th className="py-1 pr-2">ID</th><th className="pr-2">Name</th><th className="pr-2">Cuisine · section</th><th className="pr-2">Diet</th><th className="pr-2">Aliases</th><th className="pr-2">Origin · confidence</th><th /></tr></thead>
             <tbody className="divide-y dark:divide-gray-800">
               {list.data.items.map((d) => (
                 <tr key={d.dishId} className={d.disabled ? 'opacity-50' : ''}>
-                  <td className="py-1 pr-2 font-mono text-xs">{d.dishId}</td>
+                  <td className="py-1 pr-2 font-mono text-[13px]">{d.dishId}</td>
                   <td className="pr-2">{d.canonicalName}</td>
                   <td className="pr-2">{d.cuisine}{d.section ? ` · ${d.section}` : ''}</td>
                   <td className="pr-2">{d.foodType}{d.isVegan ? ' · vegan' : ''}{d.isJain ? ' · jain' : ''}</td>
                   <td className="max-w-[14rem] truncate pr-2" title={(d.aliases || []).map((a) => a.text).join(', ')}>{(d.aliases || []).length}</td>
                   <td className="pr-2">{d.origin || '—'} · {d.confidence || '—'}</td>
                   <td className="whitespace-nowrap">
-                    {d.confidence !== 'admin-verified' && <button className="btn-ghost px-2 py-0.5 text-xs" onClick={() => act(d.dishId, { verified: true })}>Verify</button>}
-                    <button className="btn-ghost px-2 py-0.5 text-xs" onClick={() => act(d.dishId, { disabled: !d.disabled })}>{d.disabled ? 'Enable' : 'Disable'}</button>
+                    {d.confidence !== 'admin-verified' && <button className="btn-ghost px-2 py-0.5 text-[13px]" onClick={() => act(d.dishId, { verified: true })}>Verify</button>}
+                    <button className="btn-ghost px-2 py-0.5 text-[13px]" onClick={() => act(d.dishId, { disabled: !d.disabled })}>{d.disabled ? 'Enable' : 'Disable'}</button>
                   </td>
                 </tr>
               ))}
@@ -200,9 +200,9 @@ function DatasetDishes() {
         </div>
       )}
       <div className="flex items-center gap-2">
-        <button className="btn-ghost px-2 py-1 text-xs" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Previous</button>
-        <span className="muted text-xs">Page {page} / {pages}</span>
-        <button className="btn-ghost px-2 py-1 text-xs" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>Next</button>
+        <button className="btn-ghost px-2 py-1 text-[13px]" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Previous</button>
+        <span className="muted text-[13px]">Page {page} / {pages}</span>
+        <button className="btn-ghost px-2 py-1 text-[13px]" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>Next</button>
       </div>
     </div>
   );
@@ -241,7 +241,7 @@ function Import() {
         {res && (
           <div className="space-y-2">
             <Notice tone={res.rejected ? 'warn' : 'ok'}>{res.dryRun ? 'Preview' : 'Imported'}: {res.accepted} accepted · {res.rejected} rejected · {res.duplicates} duplicates {res.created?.restaurants ? `· ${res.created.menuListingsUpserted} listings upserted` : ''}</Notice>
-            {res.rejects?.length > 0 && <ul className="max-h-48 overflow-y-auto rounded-xl border p-2 text-xs dark:border-gray-800">{res.rejects.map((r) => <li key={r.line}>Line {r.line} ({r.record}): {r.reason}</li>)}</ul>}
+            {res.rejects?.length > 0 && <ul className="max-h-48 overflow-y-auto rounded-2xl border p-2 text-[13px] dark:border-gray-800">{res.rejects.map((r) => <li key={r.line}>Line {r.line} ({r.record}): {r.reason}</li>)}</ul>}
           </div>
         )}
       </div>
@@ -294,7 +294,7 @@ function Coupons() {
       {loading ? <Spinner /> : (
         <div className="card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-xs uppercase text-muted dark:bg-gray-950"><tr><th className="p-2">Code</th><th>Platform</th><th>Type</th><th>Value</th><th>Min</th><th>Expires</th><th>Status</th><th>Data</th><th></th></tr></thead>
+            <thead className="bg-gray-50 text-[13px] text-muted dark:bg-gray-950"><tr><th className="p-2">Code</th><th>Platform</th><th>Type</th><th>Value</th><th>Min</th><th>Expires</th><th>Status</th><th>Data</th><th></th></tr></thead>
             <tbody>
               {data.map((c) => (
                 <tr key={c._id} className="border-t border-gray-100 dark:border-gray-800">
@@ -339,7 +339,7 @@ function Menu() {
       {loading ? <Spinner /> : error ? <ErrorState message={error} /> : (
         <div className="card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-xs uppercase text-muted dark:bg-gray-950"><tr><th className="p-2">Platform</th><th>Dish (as listed)</th><th>Price</th><th>Packaging</th><th>Available</th><th>Updated</th></tr></thead>
+            <thead className="bg-gray-50 text-[13px] text-muted dark:bg-gray-950"><tr><th className="p-2">Platform</th><th>Dish (as listed)</th><th>Price</th><th>Packaging</th><th>Available</th><th>Updated</th></tr></thead>
             <tbody>
               {data.listings.map((l) => (
                 <tr key={l._id} className="border-t border-gray-100 dark:border-gray-800">
@@ -348,7 +348,7 @@ function Menu() {
                   <td><input className="input w-24" type="number" defaultValue={l.pricePaise / 100} onBlur={(e) => Number(e.target.value) * 100 !== l.pricePaise && update(l, { pricePaise: Math.round(Number(e.target.value) * 100) })} aria-label="Price ₹" /></td>
                   <td>{l.packagingPaise == null ? <span className="text-amber-700">unknown</span> : inr(l.packagingPaise)}</td>
                   <td><input type="checkbox" checked={l.available} onChange={(e) => update(l, { available: e.target.checked })} aria-label="Available" /></td>
-                  <td className="muted text-xs">{timeAgo(l.collectedAt)}</td>
+                  <td className="muted text-[13px]">{timeAgo(l.collectedAt)}</td>
                 </tr>
               ))}
             </tbody>
@@ -365,12 +365,12 @@ function Users() {
   return (
     <div className="card overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="bg-gray-50 text-xs uppercase text-muted dark:bg-gray-950"><tr><th className="p-2">Name</th><th>Email</th><th>Role</th><th>2FA</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+        <thead className="bg-gray-50 text-[13px] text-muted dark:bg-gray-950"><tr><th className="p-2">Name</th><th>Email</th><th>Role</th><th>2FA</th><th>Status</th><th>Joined</th><th></th></tr></thead>
         <tbody>
           {data.users.map((u) => (
             <tr key={u.id} className="border-t border-gray-100 dark:border-gray-800">
               <td className="p-2">{u.name}</td><td>{u.email}</td><td>{u.role}</td><td>{u.twoFactorEnabled ? 'on' : 'off'}</td><td>{u.status}</td><td>{dateIN(u.createdAt)}</td>
-              <td>{u.role !== 'admin' && <button className="text-xs underline" onClick={() => window.confirm(`${u.status === 'active' ? 'Suspend' : 'Reactivate'} ${u.email}?`) && api.put(`/admin/users/${u.id}/status`, { status: u.status === 'active' ? 'suspended' : 'active' }).then(reload)}>{u.status === 'active' ? 'Suspend' : 'Reactivate'}</button>}</td>
+              <td>{u.role !== 'admin' && <button className="text-[13px] underline" onClick={() => window.confirm(`${u.status === 'active' ? 'Suspend' : 'Reactivate'} ${u.email}?`) && api.put(`/admin/users/${u.id}/status`, { status: u.status === 'active' ? 'suspended' : 'active' }).then(reload)}>{u.status === 'active' ? 'Suspend' : 'Reactivate'}</button>}</td>
             </tr>
           ))}
         </tbody>
@@ -407,8 +407,8 @@ function Integrations() {
             <div key={a.platformId} className="card space-y-1 p-4 text-sm">
               <div className="flex items-center gap-2"><PlatformBadge id={a.platformId} size="lg" /><span className="chip border-gray-200">mode: {a.mode}</span></div>
               <p>{a.notes}</p>
-              {a.partnerProgram && <p className="muted text-xs">Partner route: {a.partnerProgram} – {a.partnerStatus}</p>}
-              <p className="muted text-xs">calls {s.calls} · failures {s.failures} · avg {s.avgMs ?? '–'} ms {s.lastError ? `· last error: ${s.lastError}` : ''}</p>
+              {a.partnerProgram && <p className="muted text-[13px]">Partner route: {a.partnerProgram} – {a.partnerStatus}</p>}
+              <p className="muted text-[13px]">calls {s.calls} · failures {s.failures} · avg {s.avgMs ?? '–'} ms {s.lastError ? `· last error: ${s.lastError}` : ''}</p>
             </div>
           );
         })}

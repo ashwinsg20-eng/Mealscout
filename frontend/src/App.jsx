@@ -22,6 +22,7 @@ const Profile = lazy(() => import('./pages/Profile.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const Auth = lazy(() => import('./pages/Auth.jsx'));
 const Static = lazy(() => import('./pages/Static.jsx'));
+const Credits = lazy(() => import('./pages/Credits.jsx'));
 const GroupPlanner = lazy(() => import('./pages/GroupPlanner.jsx'));
 const GroupSession = lazy(() => import('./pages/GroupSession.jsx'));
 const GroupJoin = lazy(() => import('./pages/GroupSession.jsx').then((m) => ({ default: m.GroupJoin })));
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="extension" element={<Static page="extension" />} />
           <Route path="about" element={<Static page="about" />} />
           <Route path="faq" element={<Static page="faq" />} />
+          <Route path="credits" element={<Credits />} />
           <Route path="privacy" element={<Static page="privacy" />} />
           <Route path="terms" element={<Static page="terms" />} />
           <Route path="disclaimer" element={<Static page="disclaimer" />} />

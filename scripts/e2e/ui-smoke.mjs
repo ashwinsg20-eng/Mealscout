@@ -154,7 +154,11 @@ for (const theme of PWA_ONLY || FLOWS_ONLY || ADMIN_ONLY ? [] : ['light', 'dark'
       if (!expect.test(s.text)) problems.push(`expected content ${expect} not found`);
       if (/\bundefined\b|\bNaN\b|\[object Object\]/.test(s.text)) problems.push(`placeholder text on page: ${s.text.match(/.{0,40}(\bundefined\b|\bNaN\b|\[object Object\]).{0,40}/)?.[0]}`);
       if (s.dark !== (theme === 'dark')) problems.push(`theme is not ${theme}`);
-      if (vp !== 'desktop' && !s.bottomNav) problems.push('bottom navigation missing on mobile/tablet');
+      // Scout uses the whole screen on phones: no bottom tabs there, but the message box and the menu must be on screen.
+      if (vp !== 'desktop' && path === '/assistant') {
+        const ok = await evaluate(`(() => { const on = (q) => { const r = document.querySelector(q)?.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight + 1; }; return on('#chat-input') && on('button[aria-label="Open menu"]'); })()`);
+        if (!ok) problems.push('chat: message box or menu button not on screen');
+      } else if (vp !== 'desktop' && !s.bottomNav) problems.push('bottom navigation missing on mobile/tablet');
       if (vp === 'desktop' && s.bottomNav) problems.push('bottom navigation shown on desktop');
       if (SHOTS) {
         const shot = await send('Page.captureScreenshot', { format: 'png' });
@@ -205,11 +209,14 @@ const cartState = () => evaluate(`JSON.parse(localStorage.getItem('ms_cart') || 
 problems = [];
 await evaluate(`localStorage.removeItem('ms_cart'); true`);
 await open('/compare/D002');
-await clickText('/Add to smart cart/');
-// open a second outlet's row and add it too (different restaurant)
-await evaluate(`(() => { const btns = [...document.querySelectorAll('button[aria-expanded="false"]')]; btns.slice(0, 6).forEach((b) => b.click()); return true; })()`);
-await sleep(800);
-await evaluate(`(() => { const adds = [...document.querySelectorAll('button')].filter((b) => /Add to smart cart/.test(b.innerText)); adds.forEach((b) => b.click()); return adds.length; })()`);
+// each kitchen's first app: open its details sheet, add the dish, close the sheet (two different restaurants)
+for (const n of [0, 1]) {
+  await evaluate(`(() => { const s = [...document.querySelectorAll('section[aria-labelledby^="o-"]')][${n}]; [...(s?.querySelectorAll('button') || [])].find((b) => b.offsetParent && /Coupons and more/.test(b.innerText))?.click(); return true; })()`);
+  await sleep(500);
+  await clickText('/Add to smart cart/');
+  await evaluate(`document.querySelector('[role="dialog"] button[aria-label="Close"]')?.click(); true`);
+  await sleep(400);
+}
 let cart = await cartState();
 if (cart.length < 2) problems.push(`expected ≥2 cart lines from two outlets, got ${JSON.stringify(cart)}`);
 await open('/cart/items');

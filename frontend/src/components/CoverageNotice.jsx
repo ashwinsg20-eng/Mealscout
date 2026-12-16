@@ -7,7 +7,7 @@ export default function CoverageNotice({ coverage }) {
   const { setPickerOpen } = useLocationCtx();
   if (!coverage || coverage.available !== false) return null;
   return (
-    <div role="status" className="card flex flex-col gap-3 border-amber-300 bg-amber-50 p-4 text-sm dark:border-amber-800 dark:bg-amber-950/40 sm:flex-row sm:items-center">
+    <div role="status" className="flex flex-col gap-3 rounded-[28px] bg-amber-50 p-5 text-[15px] dark:bg-amber-950/40 sm:flex-row sm:items-center">
       <MapPinOff className="h-6 w-6 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">Coverage unavailable here</p>

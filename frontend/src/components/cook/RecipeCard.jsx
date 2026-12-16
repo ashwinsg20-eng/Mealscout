@@ -1,18 +1,15 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Heart, Play, ShoppingBasket, Search } from 'lucide-react';
+import { Clock, Heart, Play, Search } from 'lucide-react';
 import FoodArt from '../home/FoodArt.jsx';
 import { DietDot } from '../ui.jsx';
 import { api } from '../../services/api.js';
 
 const DIET_LABEL = { veg: 'Vegetarian', 'non-veg': 'Non-vegetarian', egg: 'Contains egg', vegan: 'Vegan' };
-const ART_BG = ['#FFF1E6', '#EEF7E4', '#FDF2F8', '#EDE9FE', '#FEF9C3', '#E0F2FE'];
-const bgFor = (key) => ART_BG[[...key].reduce((a, c) => a + c.charCodeAt(0), 0) % ART_BG.length];
 
 /**
- * The whole card opens the dish's YouTube tutorial (a verified /watch?v= link) or, when no video
- * is verified, a YouTube search for the dish (labelled "Find recipe on YouTube").
- * Save and "Ingredients & cost" are separate controls stacked above the card link.
+ * A dish in the cookbook. With a full recipe the card opens its page and the video is a separate link;
+ * without one the card opens the dish's YouTube tutorial or, when no video is verified, a YouTube search.
  * When the backend's YouTube API is available, a video is looked up on hover/focus/tap.
  */
 export default function RecipeCard({ recipe, lang = 'any', apiAvailable = false, saved = false, onToggleSave, style }) {
@@ -46,39 +43,23 @@ export default function RecipeCard({ recipe, lang = 'any', apiAvailable = false,
   };
 
   const isVideo = video?.status === 'video';
-  const label = isVideo ? 'Watch Recipe' : 'Find recipe on YouTube';
-  const thumb = isVideo && video.thumbnailUrl && imgOk;
-  const meta = [recipe.cuisine, recipe.time ? `${recipe.time} min` : null, recipe.difficulty].filter(Boolean);
+  const thumb = isVideo && !recipe.hasRecipe && video.thumbnailUrl && imgOk;
+  const meta = [recipe.cuisine, recipe.difficulty].filter(Boolean).join(', ');
+  const toVideo = { href: video?.url, target: '_blank', rel: 'noopener noreferrer', onClick, onPointerEnter: resolve, onFocus: resolve, onTouchStart: resolve };
+  const VideoIcon = isVideo ? Play : Search;
 
   return (
-    <article className="ms-ck-card group relative flex h-full flex-col overflow-hidden rounded-[18px] border border-ms-border bg-ms-card shadow-[0_6px_18px_-12px_rgba(24,63,50,0.35)]" style={style}>
-      {/* stretched link: the whole card */}
-      <a
-        href={video?.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={onClick}
-        onPointerEnter={resolve}
-        onFocus={resolve}
-        onTouchStart={resolve}
-        className="absolute inset-0 z-[1] rounded-[18px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0000]"
-        aria-label={`${recipe.name}: ${isVideo ? 'watch the recipe video on YouTube' : 'find a recipe video on YouTube'} (opens in a new tab)`}
-      />
-      <div className="relative aspect-[4/3] w-full overflow-hidden" style={{ background: bgFor(recipe.key) }}>
+    <article className="ms-ck-card group relative flex h-full flex-col" style={style}>
+      <div className="relative aspect-square w-full overflow-hidden rounded-[26px] bg-ms-paper">
         {thumb ? (
           <img src={video.thumbnailUrl} alt="" loading="lazy" decoding="async" onError={() => setImgOk(false)} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <FoodArt name={recipe.art} className="h-[58%] w-[58%] drop-shadow-sm transition-transform duration-500 group-hover:scale-105" />
-          </div>
+          <FoodArt name={recipe.art} dish={recipe.name} diet={recipe.diet} sizes="(min-width:1024px) 300px, 45vw" className="ms-cut-sm absolute inset-0 h-full w-full p-[8%] transition-transform duration-500 ease-out group-hover:rotate-[5deg] group-hover:scale-[1.06]" />
         )}
-        <span className="pointer-events-none absolute left-2 top-2 flex h-6 items-center gap-1 rounded-full bg-white/95 px-1.5 text-[10px] font-bold text-[#19251E] shadow-sm">
+        <span className="absolute left-3 top-3 flex h-7 items-center gap-1.5 rounded-full bg-white px-1.5 text-xs font-medium text-[#191919]">
           <DietDot type={recipe.diet} />
           <span className="sr-only">{DIET_LABEL[recipe.diet]}</span>
-          {recipe.vegan && <span aria-hidden>VEGAN</span>}
-        </span>
-        <span className={`ms-ck-play pointer-events-none absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full shadow-md ${isVideo ? 'bg-[#FF0000] text-white' : 'bg-white/95 text-[#FF0000]'}`} aria-hidden>
-          {isVideo ? <Play className="h-4 w-4 translate-x-[1px] fill-current" /> : <Search className="h-4 w-4" />}
+          {recipe.vegan && <span className="pr-1">Vegan</span>}
         </span>
       </div>
       <button
@@ -90,27 +71,32 @@ export default function RecipeCard({ recipe, lang = 'any', apiAvailable = false,
         onAnimationEnd={() => setPop(false)}
         aria-pressed={saved}
         aria-label={saved ? `Remove ${recipe.name} from saved recipes` : `Save ${recipe.name}`}
-        className="ms-tap absolute right-1.5 top-1.5 z-[2] flex h-10 w-10 items-center justify-center"
+        className="ms-tap absolute right-1 top-1 z-[2] flex h-11 w-11 items-center justify-center"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-sm">
-          <Heart className={`h-[17px] w-[17px] ${pop ? 'ms-a-heart' : ''} ${saved ? 'fill-[#FF0000] text-[#FF0000]' : 'text-[#19251E]'}`} aria-hidden />
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+          <Heart className={`h-[18px] w-[18px] ${pop ? 'ms-a-heart' : ''} ${saved ? 'fill-[#D92B2B] text-[#D92B2B]' : 'text-[#191919]'}`} aria-hidden />
         </span>
       </button>
-      <div className="flex flex-1 flex-col gap-1 p-2.5 sm:p-3">
-        <h3 className="line-clamp-2 min-h-[2.5em] text-[13.5px] font-bold leading-tight text-ms-ink sm:text-[15px]">{recipe.name}</h3>
-        <p className="flex min-h-[1.2em] items-center gap-1 truncate text-[11px] text-ms-slate sm:text-xs">
-          {recipe.time ? <Clock className="h-3 w-3 shrink-0" aria-hidden /> : null}
-          <span className="truncate">{meta.join(' · ')}</span>
+      <div className="flex flex-1 flex-col pt-3">
+        <h3 className="line-clamp-2 font-display text-[19px] leading-[1.15] text-ms-ink sm:text-[23px]">
+          {recipe.hasRecipe ? (
+            <Link to={`/recipes/${recipe.key}`} className="after:absolute after:inset-0 after:z-[1] after:rounded-[26px]">{recipe.name}</Link>
+          ) : (
+            <a {...toVideo} className="after:absolute after:inset-0 after:z-[1] after:rounded-[26px]">{recipe.name}<span className="sr-only">: {isVideo ? 'watch the recipe video on YouTube' : 'find a recipe video on YouTube'} (opens in a new tab)</span></a>
+          )}
+        </h3>
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-ms-slate">
+          {recipe.time ? <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden /> {recipe.time} min</span> : null}
+          {meta && <span>{meta}</span>}
         </p>
-        <div className="mt-auto flex flex-col gap-1.5 pt-1.5">
-          <span className={`pointer-events-none flex h-8 items-center justify-center gap-1.5 rounded-full px-2 text-[11.5px] font-bold sm:text-xs ${isVideo ? 'bg-[#FF0000] text-white' : 'border border-[#FF0000]/40 text-[#D40000] dark:text-[#FF6B6B]'}`} aria-hidden>
-            {isVideo ? <Play className="h-3.5 w-3.5 fill-current" /> : <Search className="h-3.5 w-3.5" />}
-            <span className="truncate">{isVideo ? label : 'Find on YouTube'}</span>
-          </span>
-          {recipe.hasRecipe && (
-            <Link to={`/recipes/${recipe.key}`} className="ms-tap relative z-[2] flex h-8 items-center justify-center gap-1 rounded-full bg-[#183F32]/[0.07] text-[11.5px] font-semibold text-[#183F32] hover:bg-[#183F32]/[0.12] dark:bg-[#D9F99D]/10 dark:text-[#D9F99D] sm:text-xs">
-              <ShoppingBasket className="h-3.5 w-3.5" aria-hidden /> Ingredients &amp; cost
-            </Link>
+        <div className="mt-auto flex flex-wrap gap-x-4 pt-1.5 text-sm font-semibold">
+          {recipe.hasRecipe && <span className="inline-flex min-h-[40px] items-center text-leaf dark:text-sage" aria-hidden>Recipe</span>}
+          {recipe.hasRecipe ? (
+            <a {...toVideo} aria-label={`${recipe.name}: ${isVideo ? 'watch the recipe video on YouTube' : 'find a recipe video on YouTube'} (opens in a new tab)`} className="relative z-[2] inline-flex min-h-[40px] items-center gap-1.5 text-[#C21818] dark:text-[#FF8A8A]">
+              <VideoIcon className={`h-3.5 w-3.5 ${isVideo ? 'fill-current' : ''}`} aria-hidden /> {isVideo ? 'Watch' : 'Find video'}
+            </a>
+          ) : (
+            <span className="inline-flex min-h-[40px] items-center gap-1.5 text-[#C21818] dark:text-[#FF8A8A]" aria-hidden><VideoIcon className={`h-3.5 w-3.5 ${isVideo ? 'fill-current' : ''}`} /> {isVideo ? 'Watch' : 'Find video'}</span>
           )}
         </div>
       </div>
@@ -120,14 +106,10 @@ export default function RecipeCard({ recipe, lang = 'any', apiAvailable = false,
 
 export function RecipeCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-[18px] border border-ms-border bg-ms-card" aria-hidden>
-      <div className="ms-skel aspect-[4/3] w-full" />
-      <div className="space-y-2 p-3">
-        <div className="ms-skel h-3.5 w-4/5 rounded" />
-        <div className="ms-skel h-3 w-3/5 rounded" />
-        <div className="ms-skel h-8 w-full rounded-full" />
-        <div className="ms-skel h-8 w-full rounded-full" />
-      </div>
+    <div aria-hidden>
+      <div className="ms-skel aspect-square w-full rounded-[26px]" />
+      <div className="ms-skel mt-3 h-5 w-4/5 rounded-full" />
+      <div className="ms-skel mt-2 h-3 w-3/5 rounded-full" />
     </div>
   );
 }

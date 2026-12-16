@@ -19,7 +19,7 @@ function inline(text, keyBase = '') {
     else if (m[2]) {
       out.push(
         SAFE_URL.test(m[3]) ? (
-          <a key={k} href={m[3]} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-[#2D6A4F] underline underline-offset-2 dark:text-[#D9F99D]">{m[2]}</a>
+          <a key={k} href={m[3]} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-[#287A4D] underline underline-offset-2 dark:text-[#DCE7D5]">{m[2]}</a>
         ) : (
           <Fragment key={k}>{m[2]}</Fragment>
         ),

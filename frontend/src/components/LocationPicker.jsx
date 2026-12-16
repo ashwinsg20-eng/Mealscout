@@ -80,26 +80,26 @@ export default function LocationPicker() {
   return (
     <Modal open={pickerOpen} onClose={() => setPickerOpen(false)} title="Set delivery location">
       <div className="space-y-4">
-        <button className="btn-outline w-full" onClick={gps} disabled={busy}>
+        <button className="btn-outline min-h-[48px] w-full" onClick={gps} disabled={busy}>
           <Crosshair className="h-4 w-4" /> Use my current location (GPS)
         </button>
-        <p className="muted text-xs">GPS is used only when you click this button and is never tracked in the background.</p>
+        <p className="muted text-[13px]">GPS is used only when you click this button and is never tracked in the background.</p>
         <form onSubmit={(e) => e.preventDefault()} role="search">
           <label htmlFor="loc-q" className="sr-only">Locality, city or PIN code</label>
-          <input id="loc-q" className="input" placeholder="Locality, city or 6-digit PIN (e.g. Koramangala or 400706)" value={q} onChange={(e) => setQ(e.target.value)} maxLength={100} autoComplete="off" />
+          <input id="loc-q" className="input" placeholder="Locality, city or PIN code" value={q} onChange={(e) => setQ(e.target.value)} maxLength={100} autoComplete="off" />
         </form>
         {err && <Notice tone="warn">{err}</Notice>}
         {results.length > 0 && (
-          <ul className="max-h-64 divide-y overflow-y-auto rounded-xl border dark:divide-gray-800 dark:border-gray-800" aria-label="Matching places">
+          <ul className="max-h-72 overflow-y-auto rounded-3xl bg-ms-paper p-1.5" aria-label="Matching places">
             {results.map((r) => (
               <li key={`${r.kind}-${r.locality}-${r.city}-${r.pinCode}`}>
-                <button className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-brand-50 dark:hover:bg-gray-800" onClick={() => pick(asLoc(r))}>
-                  {r.kind === 'city' ? <Building2 className="h-4 w-4 shrink-0 text-brand" /> : <MapPin className="h-4 w-4 shrink-0 text-brand" />}
+                <button className="flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-ms-ink hover:bg-sage dark:hover:bg-white/10" onClick={() => pick(asLoc(r))}>
+                  {r.kind === 'city' ? <Building2 className="h-4 w-4 shrink-0 text-ms-accent" /> : <MapPin className="h-4 w-4 shrink-0 text-ms-accent" />}
                   <span className="min-w-0">
                     <span className="block truncate">{r.kind === 'city' ? r.city : `${r.locality}, ${r.city}`}</span>
-                    <span className="muted block truncate text-xs">{[r.district !== r.city ? r.district : null, r.state, QUALITY_NOTE[r.coordinateQuality]].filter(Boolean).join(' · ')}</span>
+                    <span className="muted block truncate text-[13px]">{[r.district !== r.city ? r.district : null, r.state, QUALITY_NOTE[r.coordinateQuality]].filter(Boolean).join(', ')}</span>
                   </span>
-                  {r.pinCode && <span className="muted ml-auto text-xs">{r.pinCode}</span>}
+                  {r.pinCode && <span className="muted ml-auto text-[13px]">{r.pinCode}</span>}
                 </button>
               </li>
             ))}
@@ -109,7 +109,7 @@ export default function LocationPicker() {
           <p className="label">Delivery radius</p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Delivery radius">
             {RADII.map((r) => (
-              <button key={r} role="radio" aria-checked={radius === r} className={`chip ${radius === r ? 'border-brand bg-brand-50 text-brand-700' : 'border-gray-300'}`} onClick={() => { setRadius(r); if (location) setLocation({ ...location, radiusKm: r }); }}>
+              <button key={r} role="radio" aria-checked={radius === r} className={`chip chip-btn ${radius === r ? 'chip-on' : 'chip-off'}`} onClick={() => { setRadius(r); if (location) setLocation({ ...location, radiusKm: r }); }}>
                 {r} km
               </button>
             ))}
@@ -129,12 +129,12 @@ export default function LocationPicker() {
           ) : (
             <div className="space-y-2">
               <button className="btn-ghost px-2 py-1 text-sm" onClick={() => setStateId('')}><ChevronLeft className="h-4 w-4" /> {states.find((s) => s.stateId === stateId)?.name}</button>
-              <ul className="max-h-56 divide-y overflow-y-auto rounded-xl border dark:divide-gray-800 dark:border-gray-800">
+              <ul className="max-h-56 divide-y overflow-y-auto rounded-2xl border dark:divide-gray-800 dark:border-gray-800">
                 {cities.map((c) => (
                   <li key={c.cityId}>
                     <button className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-brand-50 dark:hover:bg-gray-800" onClick={() => pick(cityLoc(c))}>
-                      <Building2 className="h-4 w-4 shrink-0 text-brand" /> <span className="truncate">{c.name}</span>
-                      <span className={`ml-auto shrink-0 text-xs ${c.restaurants ? 'text-save' : 'muted'}`}>{c.restaurants ? `${c.restaurants} outlets` : 'no coverage yet'}</span>
+                      <Building2 className="h-4 w-4 shrink-0 text-ms-accent" /> <span className="truncate">{c.name}</span>
+                      <span className={`ml-auto shrink-0 text-[13px] ${c.restaurants ? 'text-save' : 'muted'}`}>{c.restaurants ? `${c.restaurants} outlets` : 'no coverage yet'}</span>
                     </button>
                   </li>
                 ))}
@@ -176,7 +176,7 @@ export default function LocationPicker() {
                 </button>
               ))}
             </div>
-            <p className="muted mt-2 text-xs">Places & PIN codes: GeoNames (CC BY 4.0).</p>
+            <p className="muted mt-2 text-[13px]">Places & PIN codes: GeoNames (CC BY 4.0).</p>
           </div>
         )}
       </div>

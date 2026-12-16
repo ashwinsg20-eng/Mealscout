@@ -11,6 +11,9 @@
     "lint:syntax": "vite build --mode development"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
     "axios": "^1.7.9",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.91.0",

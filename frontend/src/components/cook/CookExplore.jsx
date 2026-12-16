@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, X, Heart, ChevronRight, Languages } from 'lucide-react';
+import { Search, X, Heart, ArrowRight } from 'lucide-react';
 import { api, errMsg } from '../../services/api.js';
 import { useDebounced } from '../../hooks/useApi.js';
 import { useSavedRecipes } from '../../hooks/useSavedRecipes.js';
@@ -29,6 +29,7 @@ const CHIPS = [
 ];
 const LANGS = [['any', 'Any'], ['en', 'English'], ['hi', 'Hindi'], ['mr', 'Marathi']];
 const PAGE = 12;
+const AUTO_PAGES = 2;
 const SS = 'ms_cook_filters_v1';
 const loadFilters = () => {
   try {
@@ -39,17 +40,17 @@ const loadFilters = () => {
 };
 
 const chipCls = (on) =>
-  `ms-chip inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold ${
-    on ? 'border-[#183F32] bg-[#183F32] text-white shadow-[0_4px_12px_-4px_rgba(24,63,50,0.5)] dark:border-[#D9F99D] dark:bg-[#D9F99D] dark:text-[#183F32]' : 'border-ms-chip-border bg-ms-chip text-ms-ink hover:border-[#2D6A4F]'
+  `ms-chip inline-flex min-h-[42px] items-center whitespace-nowrap rounded-full border px-4 text-sm font-medium ${
+    on ? 'border-forest bg-forest text-ivory dark:border-sage dark:bg-sage dark:text-forest' : 'border-ms-chip-border bg-ms-chip text-ms-ink hover:border-forest dark:hover:border-sage'
   }`;
 
 const Scroller = ({ children, label }) => (
-  <div className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-    <div className="flex w-max gap-2" role="group" aria-label={label}>{children}</div>
+  <div className="ms-scroll-x -mx-4 px-4 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
+    <div className="flex w-max gap-2 lg:w-auto lg:flex-wrap" role="group" aria-label={label}>{children}</div>
   </div>
 );
 
-export default function CookExplore() {
+export default function CookExplore({ tabs }) {
   const [f, setF] = useState(loadFilters);
   const [text, setText] = useState(f.q);
   const q = useDebounced(text.trim(), 300);
@@ -117,125 +118,129 @@ export default function CookExplore() {
   const anyFilter = filters.diet || filters.tag || filters.category || filters.q;
 
   return (
-    <div className="space-y-5 sm:space-y-7">
-      <KitchenHero />
+    <div className="space-y-16 pb-4 sm:space-y-24">
+      <KitchenHero tabs={tabs}>
+        <form role="search" className="ms-search-hero flex h-[58px] items-center gap-2 rounded-full bg-white pl-5 pr-2 dark:bg-[#1A2A21]" onSubmit={(e) => (e.preventDefault(), document.getElementById('ck-grid-h')?.scrollIntoView({ block: 'start' }))}>
+          <Search className="h-5 w-5 shrink-0 text-ms-slate" aria-hidden />
+          <label htmlFor="ck-q" className="sr-only">Search for any recipe</label>
+          <input id="ck-q" type="search" enterKeyHint="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search any dish" maxLength={80} autoComplete="off" className="h-full min-w-0 flex-1 bg-transparent text-base text-ms-ink placeholder:text-[#7A7466] focus:outline-none dark:placeholder:text-gray-400 [&::-webkit-search-cancel-button]:hidden" />
+          {text && (
+            <button type="button" className="ms-tap flex h-11 w-11 items-center justify-center rounded-full text-ms-slate" onClick={() => setText('')} aria-label="Clear search">
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          )}
+          <button className="btn-primary min-h-[44px] px-5">Find</button>
+        </form>
+      </KitchenHero>
 
-      {/* search */}
-      <form role="search" className="ms-search-hero -mt-1 flex h-[52px] items-center gap-2 rounded-2xl border border-ms-border bg-ms-card pl-3.5 pr-1.5" onSubmit={(e) => e.preventDefault()}>
-        <Search className="h-5 w-5 shrink-0 text-[#2D6A4F] dark:text-[#D9F99D]" aria-hidden />
-        <label htmlFor="ck-q" className="sr-only">Search for any recipe</label>
-        <input id="ck-q" type="search" enterKeyHint="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search for any recipe..." maxLength={80} autoComplete="off" className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ms-ink placeholder:text-ms-slate focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
-        {text && (
-          <button type="button" className="ms-tap flex h-10 w-10 items-center justify-center rounded-xl text-ms-slate" onClick={() => setText('')} aria-label="Clear search">
-            <X className="h-4 w-4" aria-hidden />
-          </button>
-        )}
-      </form>
-
-      {/* filters */}
-      <div className="space-y-2.5">
-        <Scroller label="Recipe filters">
-          {CHIPS.map(([label, kind, value]) => {
-            const on = kind === null ? !filters.diet && !filters.tag && !filters.category : filters[kind] === value;
-            return <button key={label} type="button" aria-pressed={on} className={chipCls(on)} onClick={() => pick(kind, value)}>{label}</button>;
-          })}
-        </Scroller>
-        <div className="flex items-center gap-2">
-          <span className="flex shrink-0 items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-ms-slate"><Languages className="h-3.5 w-3.5" aria-hidden /> Video</span>
-          <Scroller label="Video language">
-            {LANGS.map(([id, label]) => (
-              <button key={id} type="button" aria-pressed={filters.lang === id} className={`${chipCls(filters.lang === id)} min-h-[34px] px-3`} onClick={() => setF((s) => ({ ...s, lang: id }))}>{label}</button>
-            ))}
-          </Scroller>
+      {/* recipe pages */}
+      <section aria-labelledby="ck-grid-h" className="container-wide">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <h2 id="ck-grid-h" className="text-[2.1rem] leading-[1.05] text-ms-ink sm:text-5xl">Cook your favourites</h2>
+          <button type="button" onClick={() => setSavedOpen(true)} className="link-grow min-h-[44px] text-ms-ink"><Heart className="h-4 w-4 fill-[#D92B2B] text-[#D92B2B]" aria-hidden /> Saved recipes{saved.items.length ? ` (${saved.items.length})` : ''}</button>
         </div>
-      </div>
 
-      <KitchenAssistant lang={filters.lang} />
+        {list.categories.length > 0 && (
+          <div className="ms-scroll-x -mx-4 mt-6 px-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+            <div className="flex w-max gap-1 pb-1 sm:gap-3" role="group" aria-label="Categories">
+              {list.categories.map((c) => {
+                const on = filters.category === c.category;
+                return (
+                  <button key={c.category} type="button" aria-pressed={on} onClick={() => setF((x) => ({ ...x, category: on ? null : c.category }))} className="ms-tap group flex w-[84px] flex-col items-center gap-1.5 sm:w-[100px]">
+                    <span className={`relative block h-[72px] w-[72px] rounded-full transition-colors duration-300 sm:h-[88px] sm:w-[88px] ${on ? 'bg-brand' : 'bg-ms-paper group-hover:bg-sage dark:group-hover:bg-white/10'}`}>
+                      <FoodArt name={c.category === 'pasta' ? 'pasta' : c.art} sizes="90px" className="ms-cut-sm absolute inset-0 h-full w-full p-2 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6" />
+                    </span>
+                    <span className={`text-center text-[13px] capitalize leading-tight text-ms-ink ${on ? 'font-bold' : 'font-medium'}`}>{c.category}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
-      {/* category shortcuts */}
-      {list.categories.length > 0 && (
-        <section aria-labelledby="ck-cat-h">
-          <h2 id="ck-cat-h" className="mb-2.5 text-[17px] font-bold tracking-tight text-ms-ink sm:text-xl">Cook by category</h2>
-          <Scroller label="Categories">
-            {list.categories.map((c) => {
-              const on = filters.category === c.category;
-              return (
-                <button key={c.category} type="button" aria-pressed={on} onClick={() => setF((s) => ({ ...s, category: on ? null : c.category }))} className={`ms-tap flex w-[76px] flex-col items-center gap-1 rounded-2xl border p-2 text-[11px] font-semibold capitalize ${on ? 'border-[#183F32] bg-[#EEF7E4] text-[#183F32] dark:border-[#D9F99D] dark:bg-[#D9F99D]/10 dark:text-[#D9F99D]' : 'border-ms-border bg-ms-card text-ms-ink'}`}>
-                  <FoodArt name={c.art} className="h-10 w-10" />
-                  <span className="w-full truncate text-center">{c.category}</span>
-                </button>
-              );
+        <div className="mt-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <Scroller label="Recipe filters">
+            {CHIPS.map(([label, kind, value]) => {
+              const on = kind === null ? !filters.diet && !filters.tag && !filters.category : filters[kind] === value;
+              return <button key={label} type="button" aria-pressed={on} className={chipCls(on)} onClick={() => pick(kind, value)}>{label}</button>;
             })}
           </Scroller>
-        </section>
-      )}
-
-      {/* recipe grid */}
-      <section aria-labelledby="ck-grid-h">
-        <div className="mb-2.5 flex items-end justify-between gap-2">
-          <div>
-            <h2 id="ck-grid-h" className="text-[17px] font-bold tracking-tight text-ms-ink sm:text-xl">Cook Your Favourites</h2>
-            <p className="text-xs text-ms-slate" aria-live="polite">{list.total == null ? 'Loading recipes…' : `${list.total} recipe${list.total === 1 ? '' : 's'}${anyFilter ? ' match' : ''} · tap a card to watch on YouTube`}</p>
-          </div>
-          {anyFilter && <button type="button" className="text-xs font-bold text-[#2D6A4F] underline-offset-2 hover:underline dark:text-[#D9F99D]" onClick={() => (setText(''), pick(null))}>Clear</button>}
+          <label className="flex shrink-0 items-center gap-2 text-sm text-ms-slate">
+            Video language
+            <select value={filters.lang} onChange={(e) => setF((x) => ({ ...x, lang: e.target.value }))} className="h-11 rounded-full border border-ms-chip-border bg-ms-chip px-4 text-sm font-medium text-ms-ink">
+              {LANGS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
+          </label>
         </div>
-        {list.error && !list.items.length ? (
-          <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
-            {list.error} <button type="button" className="ml-2 font-bold underline" onClick={() => fetchPage(1, true)}>Try again</button>
-          </div>
-        ) : list.total === 0 ? (
-          <div className="rounded-2xl border border-ms-border bg-ms-card p-6 text-center text-sm text-ms-slate">
-            <p className="font-semibold text-ms-ink">No recipe in MealScout matches “{filters.q || 'these filters'}”.</p>
-            {filters.q && (
-              <a className="mt-3 inline-flex h-10 items-center gap-1.5 rounded-full border border-[#FF0000]/40 px-4 text-xs font-bold text-[#D40000] dark:text-[#FF8A8A]" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${filters.q} recipe${filters.lang !== 'any' ? ` ${LANGS.find((l) => l[0] === filters.lang)[1]}` : ''}`)}`} target="_blank" rel="noopener noreferrer">
-                <Search className="h-3.5 w-3.5" aria-hidden /> Find “{filters.q}” recipe on YouTube
-              </a>
-            )}
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {list.items.map((r, i) => (
-              <RecipeCard key={`${r.key}-${filters.lang}`} recipe={r} lang={filters.lang} apiAvailable={apiAvailable} saved={saved.isSaved(r.key)} onToggleSave={saved.toggle} style={{ animationDelay: `${(i % PAGE) * 35}ms` }} />
-            ))}
-            {list.loading && Array.from({ length: list.items.length ? 2 : 6 }, (_, i) => <RecipeCardSkeleton key={`sk${i}`} />)}
-          </div>
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <p className="text-sm text-ms-slate" aria-live="polite">{list.total == null ? 'Loading recipes…' : `${list.total.toLocaleString('en-IN')} dish${list.total === 1 ? '' : 'es'}${anyFilter ? ' match' : ', full recipes first'}`}</p>
+          {anyFilter && <button type="button" className="min-h-[40px] text-sm font-semibold text-ms-ink underline underline-offset-4" onClick={() => (setText(''), pick(null))}>Clear</button>}
+        </div>
+
+        <div className="mt-4">
+          {list.error && !list.items.length ? (
+            <div role="alert" className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+              {list.error} <button type="button" className="ml-2 min-h-[40px] font-semibold underline" onClick={() => fetchPage(1, true)}>Try again</button>
+            </div>
+          ) : list.total === 0 ? (
+            <div className="rounded-3xl bg-ms-paper p-10 text-center">
+              <p className="font-display text-2xl text-ms-ink">No recipe here matches “{filters.q || 'these filters'}”</p>
+              {filters.q && (
+                <a className="btn-outline mt-4 min-h-[46px]" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${filters.q} recipe${filters.lang !== 'any' ? ` ${LANGS.find((l) => l[0] === filters.lang)[1]}` : ''}`)}`} target="_blank" rel="noopener noreferrer">
+                  <Search className="h-4 w-4" aria-hidden /> Find “{filters.q}” recipe on YouTube
+                </a>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+              {list.items.map((r, i) => (
+                <RecipeCard key={`${r.key}-${filters.lang}`} recipe={r} lang={filters.lang} apiAvailable={apiAvailable} saved={saved.isSaved(r.key)} onToggleSave={saved.toggle} style={{ animationDelay: `${(i % PAGE) * 35}ms` }} />
+              ))}
+              {list.loading && Array.from({ length: list.items.length ? 4 : 8 }, (_, i) => <RecipeCardSkeleton key={`sk${i}`} />)}
+            </div>
+          )}
+        </div>
+        {/* The first pages load by themselves; after that a button, so the sections below stay reachable. */}
+        {list.page < AUTO_PAGES && <div ref={sentinel} className="h-1" aria-hidden />}
+        {list.hasMore && !list.loading && list.items.length > 0 && list.page >= AUTO_PAGES && (
+          <div className="mt-10 text-center"><button type="button" className="btn-outline min-h-[48px] px-8" onClick={() => more.current()}>Load more recipes</button></div>
         )}
-        <div ref={sentinel} className="h-1" aria-hidden />
-        {list.hasMore && !list.loading && list.items.length > 0 && (
-          <button type="button" className="ms-tap mx-auto mt-3 flex h-10 items-center rounded-full border border-ms-border bg-ms-card px-5 text-xs font-bold text-ms-ink" onClick={() => more.current()}>Load more recipes</button>
-        )}
-        {list.error && list.items.length > 0 && <p role="alert" className="mt-2 text-center text-xs text-red-700 dark:text-red-300">{list.error}</p>}
-        <p className="mt-3 text-[11px] leading-snug text-ms-slate">
+        {list.error && list.items.length > 0 && <p role="alert" className="mt-3 text-center text-sm text-red-700 dark:text-red-300">{list.error}</p>}
+        <p className="mt-8 max-w-3xl text-[13px] leading-relaxed text-ms-slate">
           {apiAvailable
             ? 'Videos are picked by the MealScout backend from the YouTube Data API: 40% title relevance, 20% popularity, 15% engagement, 15% language, 10% tutorial format. Popularity is not a guarantee of recipe quality.'
-            : 'Red “Watch Recipe” cards open a manually verified tutorial. Others open a YouTube search for the dish because no YouTube API key is configured on this server.'}{' '}
-          {list.notes?.diet}
+            : '“Watch” opens a tutorial that was checked by hand. “Find video” opens a YouTube search for the dish, because no YouTube API key is configured on this server.'}{' '}
+          Food photos are illustrations of the kind of dish. {list.notes?.diet}
         </p>
       </section>
 
-      {/* Cook vs Order */}
-      <CookVsOrder
-        recipeKey={cvoKey}
-        video={cvoRecipe?.video}
-        picker={
-          <label className="flex items-center gap-2 text-xs font-semibold text-ms-slate">
-            Dish
-            <select value={cvoKey} onChange={(e) => setCvoKey(e.target.value)} className="h-10 min-w-0 flex-1 rounded-xl border border-ms-border bg-ms-card px-2 text-sm font-semibold text-ms-ink">
-              {(orderable.length ? orderable : [{ key: 'paneer-butter-masala', name: 'Paneer Butter Masala' }]).map((r) => <option key={r.key} value={r.key}>{r.name}</option>)}
-            </select>
-          </label>
-        }
-      />
+      <div className="container-wide"><KitchenAssistant lang={filters.lang} /></div>
 
-      {/* Saved recipes shortcut */}
-      <button type="button" onClick={() => setSavedOpen(true)} className="ms-tap flex w-full items-center gap-3 rounded-[20px] border border-ms-border bg-ms-card p-3.5 text-left">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFE4E4] text-[#FF0000] dark:bg-[#FF0000]/15"><Heart className="h-5 w-5 fill-current" aria-hidden /></span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-bold text-ms-ink">Saved Recipes</span>
-          <span className="block text-xs text-ms-slate">{saved.items.length ? `${saved.items.length} saved ${saved.mode === 'guest' ? 'on this device' : 'to your account'}` : 'Tap the heart on any recipe to save it'}</span>
-        </span>
-        <ChevronRight className="h-5 w-5 text-ms-slate" aria-hidden />
-      </button>
+      <div className="container-wide">
+        <CookVsOrder
+          recipeKey={cvoKey}
+          video={cvoRecipe?.video}
+          picker={
+            <label className="flex items-center gap-3 text-sm text-ms-slate">
+              Dish
+              <select value={cvoKey} onChange={(e) => setCvoKey(e.target.value)} className="h-12 min-w-0 flex-1 rounded-full border border-ms-border bg-ms-card px-5 text-base font-medium text-ms-ink">
+                {(orderable.length ? orderable : [{ key: 'paneer-butter-masala', name: 'Paneer Butter Masala' }]).map((r) => <option key={r.key} value={r.key}>{r.name}</option>)}
+              </select>
+            </label>
+          }
+        />
+      </div>
+
+      <div className="container-wide">
+        <button type="button" onClick={() => setSavedOpen(true)} className="group flex w-full items-center gap-4 border-y border-ms-border py-6 text-left">
+          <Heart className="h-8 w-8 shrink-0 fill-[#D92B2B] text-[#D92B2B]" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-2xl text-ms-ink sm:text-3xl">Saved recipes</span>
+            <span className="block text-[15px] text-ms-slate">{saved.items.length ? `${saved.items.length} saved ${saved.mode === 'guest' ? 'on this device' : 'to your account'}` : 'Tap the heart on any recipe to keep it here'}</span>
+          </span>
+          <ArrowRight className="h-6 w-6 text-ms-ink transition-transform duration-300 group-hover:translate-x-1.5" strokeWidth={1.5} aria-hidden />
+        </button>
+      </div>
       <SavedSheet open={savedOpen} onClose={() => setSavedOpen(false)} saved={saved} />
     </div>
   );
@@ -243,10 +248,10 @@ export default function CookExplore() {
 
 function SavedSheet({ open, onClose, saved }) {
   return (
-    <Modal open={open} onClose={onClose} title="Saved Recipes">
+    <Modal open={open} onClose={onClose} title="Saved recipes">
       {saved.error && <p role="alert" className="mb-2 text-xs text-red-700">{saved.error}</p>}
       <SavedRecipeList saved={saved} onNavigate={onClose} />
-      <p className="mt-3 text-[11px] text-ms-slate">
+      <p className="mt-3 text-[13px] text-ms-slate">
         {saved.mode === 'guest' ? (
           <>Saved on this device only. <Link to="/login" onClick={onClose} className="font-bold underline">Sign in</Link> to keep them in your account.</>
         ) : (

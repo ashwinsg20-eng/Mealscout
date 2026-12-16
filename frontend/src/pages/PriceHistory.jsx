@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../services/api.js';
 import { useApi } from '../hooks/useApi.js';
-import { Spinner, ErrorState, PlatformBadge, DataBadge, EmptyState, Notice } from '../components/ui.jsx';
+import { Spinner, ErrorState, PlatformBadge, DataBadge, EmptyState } from '../components/ui.jsx';
 import { AlertButton } from '../components/ActionButtons.jsx';
 import PriceHistoryChart from '../components/PriceHistoryChart.jsx';
 import { inr, dateIN } from '../utils/format.js';
@@ -18,32 +18,38 @@ export default function PriceHistory() {
   const l = data.listing;
   const [label, cls] = DEAL[data.deal.label] || [data.deal.label, ''];
   return (
-    <div className="container-page max-w-4xl space-y-5 py-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex-1">
-          <h1 className="h1">{l.dishName}</h1>
-          <div className="mt-1 flex flex-wrap items-center gap-2"><PlatformBadge id={l.platformId} /> <DataBadge type={l.dataType} /></div>
+    <div className="container-wide max-w-6xl space-y-8 pb-20 pt-6 sm:pt-10">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[2.6rem] leading-[1.02] text-ms-ink sm:text-6xl">{l.dishName}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2"><PlatformBadge id={l.platformId} /> <DataBadge type={l.dataType} /></div>
         </div>
         <AlertButton listingId={l.id} label={l.dishName} currentPaise={l.currentPricePaise} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-5">
-        {[['Current', l.currentPricePaise], ['Lowest', data.stats?.min], ['Highest', data.stats?.max], ['Average', data.stats?.mean]].map(([k, v]) => (
-          <div key={k} className="card p-3"><p className="muted text-xs">{k}</p><p className="text-lg font-bold">{inr(v)}</p></div>
-        ))}
-        <div className="card p-3"><p className="muted text-xs">Deal Intelligence</p><span className={`chip mt-1 border-transparent ${cls}`}>{label}</span></div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 md:grid-cols-[auto_1fr]">
+        <div>
+          <p className="text-ms-slate">Menu price now</p>
+          <p className="text-6xl font-bold tabular-nums tracking-tight text-ms-ink">{inr(l.currentPricePaise)}</p>
+          <span className={`chip mt-3 border-transparent px-4 py-1.5 text-sm ${cls}`}>{label}</span>
+        </div>
+        <div className="self-end">
+          <dl className="grid grid-cols-3 gap-4">
+            {[['Lowest', data.stats?.min], ['Average', data.stats?.mean], ['Highest', data.stats?.max]].map(([k, v]) => <div key={k}><dt className="text-ms-slate">{k}</dt><dd className="text-xl font-bold tabular-nums text-ms-ink sm:text-2xl">{inr(v)}</dd></div>)}
+          </dl>
+          <p className="mt-4 max-w-xl text-ms-slate">{data.deal.explanation}</p>
+        </div>
       </div>
-      <p className="muted text-sm">{data.deal.explanation}</p>
-      <div className="flex gap-2" role="tablist">
-        {['7', '30', '90', 'all'].map((d) => <button key={d} role="tab" aria-selected={days === d} className={`chip ${days === d ? 'border-brand bg-brand text-white' : 'border-gray-300'}`} onClick={() => setDays(d)}>{d === 'all' ? 'All' : `${d} days`}</button>)}
+      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Period">
+        {['7', '30', '90', 'all'].map((d) => <button key={d} role="tab" aria-selected={days === d} className={`tab-pill ${days === d ? 'bg-forest text-ivory dark:bg-sage dark:text-forest' : 'bg-ms-paper text-ms-ink hover:bg-sage dark:hover:bg-white/10'}`} onClick={() => setDays(d)}>{d === 'all' ? 'All' : `${d} days`}</button>)}
       </div>
-      <div className="card p-4">{data.observations.length ? <PriceHistoryChart observations={data.observations} /> : <EmptyState title="No observations in this range" />}</div>
+      <div className="card p-4 pt-6 sm:p-8">{data.observations.length ? <PriceHistoryChart observations={data.observations} /> : <EmptyState title="No observations in this range" />}</div>
       {data.changes.length > 0 && (
-        <div className="card p-4">
-          <p className="mb-2 font-semibold">Price changes</p>
-          <ul className="space-y-1 text-sm">{data.changes.slice(-10).reverse().map((c, i) => <li key={i}>{dateIN(c.at)}: {inr(c.fromPaise)} → <strong className={c.toPaise < c.fromPaise ? 'text-save' : 'text-red-600'}>{inr(c.toPaise)}</strong></li>)}</ul>
+        <div>
+          <h2 className="mb-3 text-3xl text-ms-ink">Price changes</h2>
+          <ul className="max-w-xl divide-y divide-ms-border text-[15px] text-ms-ink">{data.changes.slice(-10).reverse().map((c, i) => <li key={i} className="flex justify-between gap-4 py-2.5"><span className="text-ms-slate">{dateIN(c.at)}</span><span className="tabular-nums">{inr(c.fromPaise)} to <strong className={c.toPaise < c.fromPaise ? 'text-[#287A4D] dark:text-sage' : 'text-red-700 dark:text-red-300'}>{inr(c.toPaise)}</strong></span></li>)}</ul>
         </div>
       )}
-      <Notice>{data.note} {l.dataType === 'simulated' && 'This history is simulated development data.'}</Notice>
+      <p className="text-[13px] leading-relaxed text-ms-slate">{data.note} {l.dataType === 'simulated' && 'This history is simulated development data.'}</p>
     </div>
   );
 }

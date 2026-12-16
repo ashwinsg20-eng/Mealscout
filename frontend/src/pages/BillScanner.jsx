@@ -204,51 +204,41 @@ export default function BillScanner() {
 
   return (
     <div className="ms-bs-page min-h-full pb-10">
-      <div ref={topRef} className="container-page scroll-mt-20 space-y-4 pt-4 sm:pt-6">
-        {/* hero */}
-        <section ref={heroRef} data-ms-paused={paused} className="ms-bs-hero relative overflow-hidden rounded-[26px] px-5 pb-5 pt-5 text-white sm:px-8 sm:py-7" aria-labelledby="bs-h">
-          <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#A78BFA]/20 blur-2xl" aria-hidden />
-          <div className="relative grid grid-cols-[minmax(0,1fr)_88px] items-center gap-2 min-[360px]:grid-cols-[minmax(0,1fr)_112px] sm:grid-cols-[1fr_200px] sm:gap-6">
-            <div className="min-w-0">
-              <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D9F99D] ring-1 ring-white/15">AI Smart Bill Scanner</p>
-              <h1 id="bs-h" className="text-[23px] font-black leading-[1.05] min-[360px]:text-[28px] sm:text-5xl">
-                Don’t pay more.
-                <span className="block text-[#D9F99D]">Scan before you order.</span>
-              </h1>
-              <p className="mt-2 max-w-md text-sm text-white/80 sm:text-base">Upload your food bill. Let MealScout find a better deal.</p>
-            </div>
-            <BillArt className="h-auto w-full drop-shadow-xl" scanning={phase === 'start' || phase === 'scanning'} />
+      <div ref={topRef} className="container-wide scroll-mt-20 space-y-5 pt-3 sm:pt-5">
+        {phase === 'start' || phase === 'scanning' ? (
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
+            <section ref={heroRef} data-ms-paused={paused} className="ms-bs-hero relative grid grid-cols-[minmax(0,1fr)_104px] items-center gap-3 overflow-hidden rounded-[32px] p-6 text-ivory sm:grid-cols-[1fr_200px] sm:rounded-[44px] sm:p-10 lg:flex lg:flex-col lg:items-start lg:justify-between lg:p-14" aria-labelledby="bs-h">
+              <div className="min-w-0">
+                <h1 id="bs-h" className="text-[2.15rem] leading-[1.02] sm:text-6xl xl:text-7xl">
+                  Don’t pay more. <span className="block text-sage">Scan before you order.</span>
+                </h1>
+                <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ivory/85 sm:text-lg">Upload a food bill. MealScout reads it and looks for the same meal for less.</p>
+              </div>
+              <BillArt className="h-auto w-full lg:ml-auto lg:mt-4 lg:w-[min(72%,360px)]" scanning />
+            </section>
+            <section className="ms-bs-card flex flex-col justify-center p-4 sm:rounded-[44px] sm:p-8" aria-label="Upload bill">
+              <UploadPanel onScan={scan} busy={phase === 'scanning' && !error} scanning={phase === 'scanning' && !error} />
+              {phase === 'start' && (
+                <button type="button" className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 font-medium text-ms-ink underline-offset-4 hover:underline" onClick={manual}>
+                  <PencilLine className="h-4 w-4" aria-hidden /> No screenshot? Enter your bill manually
+                </button>
+              )}
+            </section>
           </div>
-        </section>
-
-        {/* secondary: original smart cart */}
-        <Link to="/cart/items" className="ms-bs-card flex items-center gap-3 px-4 py-3 text-sm transition hover:border-[#A78BFA]">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#FFF4EC] text-[#FF8A3D] dark:bg-orange-500/10"><ShoppingBasket className="h-5 w-5" aria-hidden /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold">Smart cart{count ? ` · ${count} item${count > 1 ? 's' : ''}` : ''}</span>
-            <span className="block truncate text-xs text-slate-500 dark:text-slate-400">Building a basket in MealScout? Compare it across platforms.</span>
-          </span>
-          <ArrowRight className="h-4 w-4 shrink-0 text-[#7C3AED]" aria-hidden />
-        </Link>
-
-        {/* location (needed for nearby alternatives) */}
-        <p className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <MapPin className="h-3.5 w-3.5 text-[#7C3AED]" aria-hidden />
-          {location ? <>Comparing near <strong>{location.label || location.locality || location.pin}</strong></> : 'No delivery area set'}
-          <button type="button" className="font-semibold text-[#7C3AED] underline dark:text-violet-300" onClick={() => setPickerOpen(true)}>{location ? 'Change' : 'Set area'}</button>
-        </p>
-
-        {/* upload */}
-        {(phase === 'start' || phase === 'scanning') && (
-          <section className="ms-bs-card p-4 sm:p-5" aria-label="Upload bill">
-            <UploadPanel onScan={scan} busy={phase === 'scanning' && !error} scanning={phase === 'scanning' && !error} />
-            {phase === 'start' && (
-              <button type="button" className="mt-4 flex w-full items-center justify-center gap-2 text-sm font-semibold text-[#5B21B6] hover:underline dark:text-violet-300" onClick={manual}>
-                <PencilLine className="h-4 w-4" aria-hidden /> No screenshot? Enter your bill manually
-              </button>
-            )}
-          </section>
+        ) : (
+          <h1 className="pt-4 text-[2.7rem] leading-none text-ms-ink sm:text-6xl">{phase === 'result' ? 'Your bill, compared' : 'Your bill'}</h1>
         )}
+
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1">
+          <p className="flex flex-wrap items-center gap-x-2 text-[15px] text-ms-slate">
+            <MapPin className="h-4 w-4 text-ms-accent" aria-hidden />
+            {location ? <span>Comparing near <strong className="font-semibold text-ms-ink">{location.label || location.locality || location.pin}</strong></span> : 'No delivery area set'}
+            <button type="button" className="min-h-[44px] font-medium text-ms-ink underline underline-offset-4" onClick={() => setPickerOpen(true)}>{location ? 'Change' : 'Set area'}</button>
+          </p>
+          <Link to="/cart/items" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-ms-ink underline-offset-4 hover:underline">
+            <ShoppingBasket className="h-4 w-4" aria-hidden /> Open smart cart{count ? ` (${count})` : ''} <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
 
         {(phase === 'scanning' || phase === 'comparing') && stages.length > 0 && (
           <>
@@ -263,7 +253,7 @@ export default function BillScanner() {
             )}
           </>
         )}
-        {phase === 'comparing' && !error && <div className="space-y-3" aria-hidden><div className="ms-skel h-40 rounded-[22px]" /><div className="grid gap-3 lg:grid-cols-2"><div className="ms-skel h-56 rounded-[20px]" /><div className="ms-skel h-56 rounded-[20px]" /></div></div>}
+        {phase === 'comparing' && !error && <div className="space-y-3" aria-hidden><div className="ms-skel h-40 rounded-[28px]" /><div className="grid gap-3 lg:grid-cols-2"><div className="ms-skel h-56 rounded-[28px]" /><div className="ms-skel h-56 rounded-[28px]" /></div></div>}
 
         {phase === 'review' && form && (
           <>
@@ -294,10 +284,10 @@ function Privacy() {
   return (
     <details className="ms-bs-card group p-4 text-sm">
       <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold">
-        <ShieldCheck className="h-5 w-5 text-[#183F32] dark:text-[#D9F99D]" aria-hidden /> How your bill is handled
+        <ShieldCheck className="h-5 w-5 text-[#163D2B] dark:text-[#DCE7D5]" aria-hidden /> How your bill is handled
         <ChevronDown className="ml-auto h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
       </summary>
-      <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-slate-600 dark:text-slate-300">
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-[13px] text-ms-slate">
         <li>Crop out your name, address or phone number before scanning. Photo location (EXIF) data is removed in your browser.</li>
         <li>Text is read by an OCR engine running on MealScout’s own server. No third-party OCR service or API key is involved.</li>
         <li>The image is held in memory only while it’s read, then discarded. It is never saved to disk or made public.</li>
@@ -306,7 +296,7 @@ function Privacy() {
         <li>Recent Scans are saved only if you tap “Save scan”, contain only the structured summary, and can be deleted any time.</li>
         <li>Uploads are size-checked (10 MB), type-checked and rate-limited.</li>
       </ul>
-      <p className="mt-2 text-[11px] text-slate-500">Alternative prices come from MealScout’s data; your uploaded bill is real. Savings are estimates, not guarantees.</p>
+      <p className="mt-2 text-[13px] text-ms-slate">Alternative prices come from MealScout’s data; your uploaded bill is real. Savings are estimates, not guarantees.</p>
     </details>
   );
 }

@@ -1,35 +1,41 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { MapPin, ShoppingBasket, Bell, Moon, Sun, House, Compass, ArrowLeftRight, Heart, User, UserRound, ChevronDown, LayoutDashboard, PieChart, Shield, LogOut, Bot } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { MapPin, ShoppingBasket, Bell, Moon, Sun, House, Compass, ChefHat, Sparkles, Heart, User, UserRound, ChevronDown, LayoutDashboard, PieChart, Shield, LogOut, Menu, X, ScanLine, Users, Puzzle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLocationCtx } from '../context/LocationContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { useDialog, useScrollReveal } from '../hooks/useMotion.js';
 import { api, isServerDown } from '../services/api.js';
 import LocationPicker from '../components/LocationPicker.jsx';
 import { AnimatedLogoMark } from '../components/home/HeroVisuals.jsx';
 
-export function Logo({ className = '', animated = false, hero = false }) {
+export function Logo({ className = '', animated = false, light = false }) {
   return (
-    <Link to="/" className={`flex min-h-[44px] shrink-0 items-center ${hero ? 'gap-1.5' : 'gap-2'} font-extrabold tracking-tight ${className}`} aria-label="MealScout home">
-      {animated ? <AnimatedLogoMark className={`ms-logo-once ${hero ? 'h-7 w-7' : 'h-8 w-8'}`} /> : <img src="/icons/icon.svg" alt="" className="h-8 w-8" />}
-      {hero ? (
-        <span className="text-[20px] leading-none tracking-[-0.5px] text-[#19251E] dark:text-[#F5F1EA] min-[375px]:text-[22px]">
-          Meal<span className="text-[#C2410C] dark:text-[#FB923C]">Scout</span>
-        </span>
-      ) : (
-        <span className="text-lg text-[#111827] dark:text-[#F9FAFB]">
-          Meal<span className="text-brand dark:text-[#FB923C]">Scout</span>
-        </span>
-      )}
+    <Link to="/" className={`flex min-h-[44px] shrink-0 items-center gap-2 ${className}`} aria-label="MealScout home">
+      {animated ? <AnimatedLogoMark className="ms-logo-once h-8 w-8" /> : <img src="/icons/icon.svg" alt="" width="32" height="32" className="h-8 w-8" />}
+      <span className={`font-display text-[22px] leading-none tracking-tight ${light ? 'text-ivory' : 'text-ms-ink'}`}>MealScout</span>
     </Link>
   );
 }
+
+const NAV = [
+  ['/', 'Home', House, (p) => p === '/'],
+  ['/deals?tab=discover', 'Discover', Compass, (p, tab) => (p === '/deals' && tab !== 'cook') || ['/search', '/restaurant', '/compare', '/history'].some((r) => p.startsWith(r))],
+  ['/deals?tab=cook', 'Cook Yourself', ChefHat, (p, tab) => (p === '/deals' && tab === 'cook') || p.startsWith('/recipes')],
+  ['/assistant', 'Scout AI', Sparkles, (p) => p.startsWith('/assistant')],
+];
+const MORE = [
+  ['/cart', 'Bill scanner', 'Check a bill for a cheaper basket', ScanLine],
+  ['/group-planner', 'Group planner', 'One plan that suits everybody', Users],
+  ['/meal-lens', 'Meal Lens', 'See where your food money goes', PieChart],
+  ['/extension', 'Browser extension', 'Compare from a food page', Puzzle],
+];
 
 // Server-state banner. DATA_MODE=demo exists only in local development and tests (the server refuses it in
 // production); a developer running it still sees that the data is simulated, so nothing fake passes as real.
 function StatusBanner({ mode }) {
   if (mode === 'demo')
-    return <div className="bg-slate-800 px-4 py-1 text-center text-[11px] font-medium text-slate-100">Sample data: restaurant prices and offers shown here are simulated, not real</div>;
+    return <aside aria-label="Data notice" className="bg-forest px-4 py-1.5 text-center text-xs font-medium text-ivory">Sample data: restaurant prices and offers shown here are simulated, not real</aside>;
   if (mode === 'offline') return <div className="bg-red-100 px-4 py-1.5 text-center text-xs font-medium text-red-900">Cannot reach the MealScout server. Is the backend running on port 5000? Retrying automatically…</div>;
   return null;
 }
@@ -39,11 +45,13 @@ export default function MainLayout() {
   const { location, setPickerOpen } = useLocationCtx();
   const { count } = useCart();
   const [unread, setUnread] = useState(0);
-  const [menu, setMenu] = useState(false);
+  const [menu, setMenu] = useState(null); // 'more' | 'account' (desktop menus) | 'sheet' (phone menu)
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const nav = useNavigate();
-  const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const navType = useNavigationType();
+  const { pathname, search, hash } = useLocation();
+  const tab = new URLSearchParams(search).get('tab');
+  useScrollReveal();
   const [dataMode, setDataMode] = useState(null);
   // Health check with recovery: only a real network failure (no HTTP response) counts as offline;
   // while offline it re-checks every 5 s and on focus / reconnect, so a backend restart or a brief
@@ -96,16 +104,29 @@ export default function MainLayout() {
       window.removeEventListener('ms:server-down', onDown);
     };
   }, []);
-  // Home: the header sits transparently on the sunset hero, gaining a solid background once scrolled.
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    if (!isHome) return;
-    const onScroll = () => setScrolled((s) => (window.scrollY > 12) !== s ? window.scrollY > 12 : s);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [isHome]);
-  const heroHeader = isHome && !scrolled;
+  }, []);
+  // A new page starts at its top (Back/Forward keep the browser's own position) and closes any open menu.
+  useEffect(() => {
+    setMenu(null);
+    if (!hash && navType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, tab]);
+  const headerRef = useRef(null);
+  useEffect(() => {
+    if (menu !== 'more' && menu !== 'account') return undefined;
+    const away = (e) => !headerRef.current?.contains(e.target) && setMenu(null);
+    const esc = (e) => e.key === 'Escape' && setMenu(null);
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => (document.removeEventListener('pointerdown', away), document.removeEventListener('keydown', esc));
+  }, [menu]);
+  const sheetRef = useDialog(menu === 'sheet', () => setMenu(null));
   // PWA install: keep the browser's install event so the footer can offer "Install the app".
   const [installEvt, setInstallEvt] = useState(null);
   useEffect(() => {
@@ -127,15 +148,10 @@ export default function MainLayout() {
     await installEvt.userChoice.catch(() => {});
     setInstallEvt(null);
   };
-  // Mobile bottom tabs, each mapped to an existing route.
-  const tabs = [
-    ['/', 'Home', House, (p) => p === '/'],
-    ['/deals', 'Explore', Compass, (p) => p.startsWith('/deals') || p.startsWith('/recipes') || p.startsWith('/search') || p.startsWith('/restaurant')],
-    ['/cart', 'Compare', ArrowLeftRight, (p) => p.startsWith('/cart') || p.startsWith('/compare') || p.startsWith('/history')],
-    ['/dashboard#favorites', 'Saved', Heart, (p) => p.startsWith('/dashboard')],
-    [user ? '/profile' : '/login', 'Profile', UserRound, (p) => ['/profile', '/login', '/register', '/meal-lens', '/forgot-password'].some((r) => p.startsWith(r))],
-  ];
-  const activeTab = tabs.findIndex(([, , , match]) => match(pathname));
+  const isOn = (match) => match(pathname, tab);
+  const tabs = [...NAV.map(([to, label, Icon, m]) => [to, label === 'Cook Yourself' ? 'Cook' : label === 'Scout AI' ? 'Scout' : label, Icon, m]), [user ? '/profile' : '/login', user ? 'You' : 'Sign in', UserRound, (p) => ['/profile', '/login', '/register', '/dashboard', '/forgot-password'].some((r) => p.startsWith(r))]];
+  const activeTab = tabs.findIndex(([, , , m]) => isOn(m));
+  const chat = pathname.startsWith('/assistant'); // the chat fills the screen: no footer under it
 
   useEffect(() => {
     if (!user) return setUnread(0);
@@ -154,188 +170,171 @@ export default function MainLayout() {
       /* ignore */
     }
   };
-  const link = ({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'text-brand-700 bg-brand-50 dark:bg-gray-800 dark:text-brand' : 'text-gray-700 hover:text-brand-700 dark:text-gray-300'}`;
+  const signOut = async () => (await logout(), setMenu(null), nav('/'));
+  const iconBtn = 'ms-tap relative h-11 w-11 shrink-0 items-center justify-center rounded-full text-ms-ink hover:bg-black/5 dark:hover:bg-white/10';
+  const account = [
+    ['/dashboard', 'Dashboard', LayoutDashboard],
+    ['/dashboard#favorites', 'Saved', Heart],
+    ['/dashboard#notifications', `Notifications${unread ? ` (${unread})` : ''}`, Bell],
+    ['/profile', 'Profile & security', User],
+    ...(user?.role === 'admin' ? [['/admin', 'Admin', Shield]] : []),
+  ];
 
   return (
-    <div className="flex min-h-screen flex-col pt-[env(safe-area-inset-top)]">
+    <div className={`flex flex-col pt-[env(safe-area-inset-top)] ${chat ? 'h-[var(--vvh,100dvh)] overflow-hidden' : 'min-h-screen'}`}>
       {/* Masks content scrolling under the status bar in installed (standalone) mode; zero-height elsewhere */}
-      <div className={`fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top)] ${isHome ? 'bg-[#FFF0D8] dark:bg-[#1A2B22]' : 'bg-white dark:bg-[#111827]'}`} aria-hidden />
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
+      <div className="fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top)] bg-ms-ivory" aria-hidden />
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-full focus:bg-forest focus:px-4 focus:py-2 focus:text-ivory">
         Skip to content
       </a>
       <StatusBanner mode={dataMode} />
-      <header
-        className={`sticky top-[env(safe-area-inset-top)] z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
-          heroHeader
-            ? 'border-transparent bg-transparent'
-            : isHome
-              ? 'border-ms-border bg-[#FFFAF4]/95 shadow-[0_4px_14px_-10px_rgba(167,76,21,0.4)] backdrop-blur dark:bg-[#0F1A15]/95'
-              : 'border-[#E7DDD2]/80 bg-white/95 backdrop-blur dark:border-gray-800 dark:bg-[#111827]/95'
-        }`}
-      >
-        <div className="container-page flex h-14 items-center gap-2 sm:h-16 sm:gap-3">
-          <Logo animated hero={isHome} />
-          <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
-            <NavLink to="/deals" className={link}>Deals</NavLink>
-            <NavLink to="/assistant" className={link}>AI Assistant</NavLink>
-            <NavLink to="/meal-lens" className={link}>Meal Lens</NavLink>
-            <NavLink to="/extension" className={link}>Extension</NavLink>
-          </nav>
-          <div className="ml-auto flex min-w-0 items-center gap-0.5 sm:gap-1">
-            {/* 44px tap area around a compact 36–40px pill */}
-            <button
-              onClick={() => setPickerOpen(true)}
-              className="ms-tap group flex h-11 min-w-0 max-w-[240px] items-center"
-              aria-label={`Change delivery location${location?.label ? `, currently ${location.label}` : ''}`}
-            >
-              <span
-                className={`flex h-9 min-w-0 items-center gap-1 rounded-full px-2.5 text-xs font-semibold sm:h-10 sm:px-3 sm:text-sm ${
-                  isHome
-                    ? 'bg-white/55 text-[#19251E] ring-1 ring-white/70 group-hover:bg-white/75 dark:bg-white/10 dark:text-[#F5F1EA] dark:ring-white/10'
-                    : 'bg-[#FFF7ED] text-[#111827] ring-1 ring-[#E7DDD2] group-hover:ring-brand/60 dark:bg-[#1F2937] dark:text-gray-50 dark:ring-gray-700'
-                }`}
-              >
-                <MapPin className={`h-4 w-4 shrink-0 ${isHome ? 'text-[#B83C0A] dark:text-[#FDBA74]' : 'text-brand dark:text-[#FB923C]'}`} aria-hidden />
-                <span className="truncate">{location?.label || 'Set location'}</span>
-                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#64748B] dark:text-gray-400" aria-hidden />
-              </span>
-            </button>
-            <button className={`btn-ghost ms-tap h-11 w-10 shrink-0 p-0 sm:w-11 ${isHome ? 'text-[#19251E] hover:bg-white/40 dark:text-[#F5F1EA] dark:hover:bg-white/10' : ''}`} onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-              {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
-            <Link to="/cart/items" className="btn-ghost relative hidden h-11 w-11 shrink-0 p-0 sm:inline-flex" aria-label={`Smart cart, ${count} items`}>
-              <ShoppingBasket className="h-5 w-5" />
-              {count > 0 && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-brand px-1.5 text-[10px] font-bold text-white">{count}</span>}
-            </Link>
-            {user && (
-              <Link to="/dashboard#notifications" className="btn-ghost relative hidden h-11 w-11 shrink-0 p-0 sm:inline-flex" aria-label={`Notifications, ${unread} unread`}>
-                <Bell className="h-5 w-5" />
-                {unread > 0 && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white">{unread}</span>}
-              </Link>
-            )}
-            {user ? (
-              <div className="relative shrink-0">
-                <button className="btn-ghost ms-tap relative h-11 gap-1 px-1 sm:px-2" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu" aria-label={`Account menu for ${user.name}${unread ? `, ${unread} unread notifications` : ''}`}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-700 ring-2 ring-white dark:bg-[#FB923C]/20 dark:text-[#FB923C] dark:ring-[#111827]">{user.name[0]?.toUpperCase()}</span>
-                  {unread > 0 && <span className="absolute right-0.5 top-1 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white dark:ring-[#111827] sm:hidden" aria-hidden />}
-                  <span className="hidden text-sm md:inline">{user.name.split(' ')[0]}</span>
-                </button>
-                {menu && (
-                  <div role="menu" className="card absolute right-0 mt-2 w-52 py-1" onMouseLeave={() => setMenu(false)}>
-                    {[
-                      ['/dashboard', 'Dashboard', LayoutDashboard],
-                      ['/dashboard#notifications', `Notifications${unread ? ` (${unread})` : ''}`, Bell],
-                      ['/assistant', 'AI Assistant', Bot],
-                      ['/meal-lens', 'Meal Lens', PieChart],
-                      ['/profile', 'Profile & security', User],
-                      ...(user.role === 'admin' ? [['/admin', 'Admin', Shield]] : []),
-                    ].map(([to, label, Icon]) => (
-                      <Link key={to} role="menuitem" to={to} onClick={() => setMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-800">
-                        <Icon className="h-4 w-4" /> {label}
+      <header ref={headerRef} className={`sticky top-[env(safe-area-inset-top)] z-40 bg-ms-ivory transition-shadow duration-300 ${scrolled ? 'shadow-[0_1px_0_var(--ms-border),0_14px_30px_-26px_rgba(40,34,20,.6)]' : ''}`}>
+        <div className="container-wide flex h-16 items-center gap-1 sm:gap-2 lg:h-20">
+          <Logo animated />
+          <nav className="mx-auto hidden items-center lg:flex xl:gap-2" aria-label="Main">
+            {NAV.map(([to, label, , m]) => (
+              <Link key={label} to={to} aria-current={isOn(m) ? 'page' : undefined} className={`ms-navlink px-3 py-3 text-[15px] font-medium ${isOn(m) ? 'text-ms-ink' : 'text-ms-slate hover:text-ms-ink'}`}>{label}</Link>
+            ))}
+            <div className="relative">
+              <button type="button" onClick={() => setMenu((x) => (x === 'more' ? null : 'more'))} aria-expanded={menu === 'more'} className="flex items-center gap-1 px-3 py-3 text-[15px] font-medium text-ms-slate hover:text-ms-ink">
+                More <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${menu === 'more' ? 'rotate-180' : ''}`} aria-hidden />
+              </button>
+              {menu === 'more' && (
+                <ul className="ms-a-fade card absolute left-1/2 top-full w-72 -translate-x-1/2 p-2">
+                  {MORE.map(([to, label, text, Icon]) => (
+                    <li key={to}>
+                      <Link to={to} onClick={() => setMenu(null)} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-ms-paper dark:hover:bg-white/5">
+                        <Icon className="h-5 w-5 shrink-0 text-leaf dark:text-sage" aria-hidden />
+                        <span><span className="block text-sm font-semibold text-ms-ink">{label}</span><span className="block text-xs text-ms-slate">{text}</span></span>
                       </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </nav>
+
+          <div className="ml-auto flex min-w-0 items-center gap-0.5 lg:ml-0">
+            <button onClick={() => setPickerOpen(true)} className="ms-tap flex h-11 min-w-0 max-w-[190px] items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ms-ink hover:bg-black/5 dark:hover:bg-white/10 xl:max-w-[230px]" aria-label={`Change delivery location${location?.label ? `, currently ${location.label}` : ''}`}>
+              <MapPin className="h-4 w-4 shrink-0 text-ms-accent" aria-hidden />
+              <span className="truncate">{location?.label || 'Set location'}</span>
+            </button>
+            <button className={`${iconBtn} hidden lg:flex`} onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}</button>
+            <Link to="/cart/items" className={`${iconBtn} hidden sm:flex`} aria-label={`Smart cart, ${count} items`}>
+              <ShoppingBasket className="h-5 w-5" />
+              {count > 0 && <span className="absolute right-0.5 top-0.5 rounded-full bg-brand px-1.5 text-[11px] font-bold text-[#191919]">{count}</span>}
+            </Link>
+            {user ? (
+              <div className="relative hidden shrink-0 lg:block">
+                <button className="ms-tap relative flex h-11 items-center gap-2 rounded-full pl-1 pr-2 hover:bg-black/5 dark:hover:bg-white/10" onClick={() => setMenu((m) => (m === 'account' ? null : 'account'))} aria-expanded={menu === 'account'} aria-label={`Account menu for ${user.name}${unread ? `, ${unread} unread notifications` : ''}`}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sage font-display text-forest">{user.name[0]?.toUpperCase()}</span>
+                  {unread > 0 && <span className="absolute left-8 top-0.5 h-3 w-3 rounded-full bg-brand ring-2 ring-ms-ivory" aria-hidden />}
+                  <ChevronDown className="h-4 w-4 text-ms-slate" aria-hidden />
+                </button>
+                {menu === 'account' && (
+                  <ul className="ms-a-fade card absolute right-0 mt-2 w-60 p-2">
+                    {account.map(([to, label, Icon]) => (
+                      <li key={to}><Link to={to} onClick={() => setMenu(null)} className="flex min-h-[44px] items-center gap-3 rounded-2xl px-3 text-sm font-medium hover:bg-ms-paper dark:hover:bg-white/5"><Icon className="h-4 w-4 text-ms-slate" aria-hidden /> {label}</Link></li>
                     ))}
-                    <button role="menuitem" className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:hover:bg-gray-800" onClick={async () => (await logout(), setMenu(false), nav('/'))}>
-                      <LogOut className="h-4 w-4" /> Sign out
-                    </button>
-                  </div>
+                    <li><button className="flex min-h-[44px] w-full items-center gap-3 rounded-2xl px-3 text-left text-sm font-medium text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-white/5" onClick={signOut}><LogOut className="h-4 w-4" aria-hidden /> Sign out</button></li>
+                  </ul>
                 )}
               </div>
             ) : (
-              <>
-                <Link to="/login" className="ms-tap flex h-11 w-11 shrink-0 items-center justify-center sm:hidden" aria-label="Sign in or create an account">
-                  <span className={`flex h-9 w-9 items-center justify-center rounded-full ${isHome ? 'bg-white/55 text-[#19251E] ring-1 ring-white/70 dark:bg-white/10 dark:text-[#F5F1EA] dark:ring-white/10' : 'bg-[#FFF7ED] text-[#111827] ring-1 ring-[#E7DDD2] dark:bg-[#1F2937] dark:text-gray-50 dark:ring-gray-700'}`}>
-                    <UserRound className="h-5 w-5" aria-hidden />
-                  </span>
-                </Link>
-                <div className="hidden items-center gap-1 sm:flex">
-                  <Link to="/login" className="btn-ghost min-h-[44px]">Sign in</Link>
-                  <Link to="/register" className="btn-primary min-h-[44px]">Register</Link>
-                </div>
-              </>
+              <div className="hidden items-center gap-1 lg:flex">
+                <Link to="/login" className="btn-ghost min-h-[44px]">Sign in</Link>
+                <Link to="/register" className="btn-forest min-h-[44px]">Register</Link>
+              </div>
             )}
+            <button type="button" className={`${iconBtn} flex lg:hidden`} onClick={() => setMenu('sheet')} aria-label="Open menu" aria-haspopup="dialog">
+              <Menu className="h-6 w-6" aria-hidden />
+              {unread > 0 && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-brand ring-2 ring-ms-ivory" aria-hidden />}
+            </button>
           </div>
         </div>
       </header>
 
-      <main id="main" className="flex-1 pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">
+      {menu === 'sheet' && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="ms-a-fade absolute inset-0 bg-[#0E1813]/50" onClick={() => setMenu(null)} aria-hidden />
+          <div ref={sheetRef} role="dialog" aria-modal="true" aria-label="Menu" className="ms-a-drawer absolute inset-y-0 right-0 flex w-full max-w-[400px] flex-col overflow-y-auto bg-ms-ivory px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
+            <div className="flex h-16 shrink-0 items-center justify-between">
+              <span className="font-display text-xl text-ms-ink">Menu</span>
+              <button type="button" className={`${iconBtn} -mr-2 flex`} onClick={() => setMenu(null)} aria-label="Close menu"><X className="h-6 w-6" aria-hidden /></button>
+            </div>
+            <nav aria-label="Menu">
+              <ul className="mt-1">
+                {NAV.map(([to, label, , m]) => (
+                  <li key={label}><Link to={to} onClick={() => setMenu(null)} aria-current={isOn(m) ? 'page' : undefined} className={`block py-2 font-display text-[34px] leading-tight ${isOn(m) ? 'text-ms-accent' : 'text-ms-ink'}`}>{label}</Link></li>
+                ))}
+              </ul>
+              <ul className="mt-5 grid grid-cols-2 gap-x-4 border-t border-ms-border pt-4">
+                {[...MORE.map(([to, label, , Icon]) => [to, label, Icon]), ['/cart/items', `Smart cart${count ? ` (${count})` : ''}`, ShoppingBasket], ...(user ? account : [])].map(([to, label, Icon]) => (
+                  <li key={to}><Link to={to} onClick={() => setMenu(null)} className="flex min-h-[46px] items-center gap-2.5 text-[15px] font-medium text-ms-ink"><Icon className="h-[18px] w-[18px] shrink-0 text-ms-slate" aria-hidden /> {label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-auto space-y-3 pt-6">
+              <button type="button" onClick={toggleDark} className="flex min-h-[46px] w-full items-center gap-2.5 text-[15px] font-medium text-ms-ink">{dark ? <Sun className="h-[18px] w-[18px] text-ms-slate" aria-hidden /> : <Moon className="h-[18px] w-[18px] text-ms-slate" aria-hidden />} {dark ? 'Light mode' : 'Dark mode'}</button>
+              {user ? (
+                <button type="button" onClick={signOut} className="btn-outline min-h-[48px] w-full"><LogOut className="h-4 w-4" aria-hidden /> Sign out</button>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <Link to="/login" onClick={() => setMenu(null)} className="btn-outline min-h-[48px]">Sign in</Link>
+                  <Link to="/register" onClick={() => setMenu(null)} className="btn-forest min-h-[48px]">Register</Link>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main id="main" className={chat ? 'min-h-0 flex-1' : 'flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0'}>
         {/* Keyed on the path so each route change gets a short fade-in (opacity only) */}
-        <div key={pathname} className="ms-page-in">
+        <div key={pathname} className={`ms-page-in ${chat ? 'h-full' : ''}`}>
           <Outlet context={{ dataMode }} />
         </div>
       </main>
 
-      <footer className={`border-t border-gray-200 bg-white py-10 text-sm dark:border-gray-800 dark:bg-[#111827] ${pathname === '/' ? '' : 'mt-12'}`}>
-        <div className="container-page grid gap-8 md:grid-cols-4">
-          <div className="space-y-2">
-            <Logo />
-            <p className="muted">Search Smart. Compare Better. Save More.</p>
-            <p className="muted text-xs">MealScout is an independent comparison tool and is not affiliated with Swiggy, Zomato, EatClub, EatSure or Toing.</p>
+      {!chat && (
+        <footer className="mt-16 bg-forest-deep pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 text-sm text-ivory/75 lg:mt-24 lg:pb-10 lg:pt-20">
+          <div className="container-wide grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+            <div className="max-w-sm">
+              <p className="font-display text-4xl leading-[1.05] text-ivory sm:text-5xl">Good food.<br />Better prices.</p>
+              <p className="mt-5 text-[13px] leading-relaxed">MealScout is an independent comparison tool and is not affiliated with Swiggy, Zomato, EatClub, EatSure or Toing.</p>
+            </div>
+            {[
+              ['Eat', [['/deals?tab=discover', 'Discover'], ['/deals?tab=cook', 'Cook Yourself'], ['/assistant', 'Scout AI'], ['/group-planner', 'Group planner']]],
+              ['Save', [['/cart', 'Bill scanner'], ['/cart/items', 'Smart cart'], ['/meal-lens', 'Meal Lens'], ['/extension', 'Browser extension']]],
+              ['About', [['/about', 'How it works'], ['/faq', 'FAQ'], ['/contact', 'Contact & feedback'], ['/credits', 'Photo credits'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use'], ['/disclaimer', 'Accuracy disclaimer']]],
+            ].map(([h, links]) => (
+              <nav key={h} aria-label={h}>
+                <p className="font-display text-lg text-ivory">{h}</p>
+                <ul className="mt-2">
+                  {links.map(([to, label]) => <li key={to}><Link to={to} className="inline-flex min-h-[36px] items-center hover:text-ivory hover:underline hover:underline-offset-4">{label}</Link></li>)}
+                  {h === 'Save' && installEvt && <li><button type="button" onClick={install} className="min-h-[44px] hover:text-ivory hover:underline">Install the app</button></li>}
+                </ul>
+              </nav>
+            ))}
           </div>
-          <div>
-            <p className="mb-2 font-semibold">Product</p>
-            <ul className="muted space-y-1">
-              <li><Link to="/deals">Nearby deals</Link></li>
-              <li><Link to="/assistant">AI assistant</Link></li>
-              <li><Link to="/cart">Bill scanner</Link></li>
-              <li><Link to="/cart/items">Smart cart</Link></li>
-              <li><Link to="/extension">Browser extension</Link></li>
-              {installEvt && (
-                <li>
-                  <button type="button" onClick={install} className="hover:underline">Install the app</button>
-                </li>
-              )}
-            </ul>
-          </div>
-          <div>
-            <p className="mb-2 font-semibold">Company</p>
-            <ul className="muted space-y-1">
-              <li><Link to="/about">About & how it works</Link></li>
-              <li><Link to="/faq">FAQ</Link></li>
-              <li><Link to="/contact">Contact & feedback</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="mb-2 font-semibold">Legal</p>
-            <ul className="muted space-y-1">
-              <li><Link to="/privacy">Privacy policy</Link></li>
-              <li><Link to="/terms">Terms of use</Link></li>
-              <li><Link to="/disclaimer">Accuracy & affiliation disclaimer</Link></li>
-            </ul>
-          </div>
-        </div>
-        <p className="muted container-page mt-8 text-xs">© {new Date().getFullYear()} MealScout · Computer Engineering (AI) major project</p>
-      </footer>
+          <p className="container-wide mt-12 text-xs text-ivory/60">© {new Date().getFullYear()} MealScout · Computer Engineering (AI) major project</p>
+        </footer>
+      )}
 
-      {/* Mobile bottom navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E7DDD2]/80 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_-8px_rgba(17,24,39,0.12)] dark:border-gray-800 dark:bg-[#1F2937] lg:hidden" aria-label="Mobile">
+      {/* Mobile bottom navigation (the chat uses the whole screen; its way out is the header menu) */}
+      {!chat && <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ms-border bg-ms-ivory pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Mobile">
         <div className="relative mx-auto grid max-w-xl grid-cols-5">
-          {/* Sliding active indicator (transform only) */}
-          <span
-            className={`ms-nav-ind pointer-events-none absolute left-0 top-0 h-[3px] w-1/5 ${activeTab < 0 ? 'opacity-0' : ''}`}
-            style={{ transform: `translateX(${Math.max(activeTab, 0) * 100}%)` }}
-            aria-hidden
-          >
-            <span className="mx-auto block h-full w-8 rounded-b-full bg-brand dark:bg-[#FB923C]" />
+          <span className={`ms-nav-ind pointer-events-none absolute left-0 top-0 h-[3px] w-1/5 ${activeTab < 0 ? 'opacity-0' : ''}`} style={{ transform: `translateX(${Math.max(activeTab, 0) * 100}%)` }} aria-hidden>
+            <span className="mx-auto block h-full w-9 rounded-b-full bg-brand" />
           </span>
-          {tabs.map(([to, label, Icon, match]) => {
-            const active = match(pathname);
-            return (
-              <Link
-                key={label}
-                to={to}
-                aria-current={active ? 'page' : undefined}
-                className={`ms-tap relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 pb-1 pt-1.5 text-[11px] font-medium ${active ? 'text-brand-600 dark:text-[#FB923C]' : 'text-[#64748B] dark:text-gray-400'}`}
-              >
-                <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-300 ${active ? 'bg-[#FFF7ED] dark:bg-[#FB923C]/15' : ''}`}>
-                  <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.3 : 1.9} aria-hidden />
-                </span>
-                {label}
-                {label === 'Compare' && count > 0 && <span className="absolute right-[22%] top-1 rounded-full bg-brand px-1.5 text-[10px] font-bold leading-4 text-white">{count}</span>}
-              </Link>
-            );
-          })}
+          {tabs.map(([to, label, Icon], i) => (
+            <Link key={label} to={to} aria-current={i === activeTab ? 'page' : undefined} className={`ms-tap flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs font-medium ${i === activeTab ? 'text-ms-ink' : 'text-ms-slate'}`}>
+              <Icon className="h-[22px] w-[22px]" strokeWidth={i === activeTab ? 2.4 : 1.8} aria-hidden />
+              {label}
+            </Link>
+          ))}
         </div>
-      </nav>
+      </nav>}
       <LocationPicker />
     </div>
   );

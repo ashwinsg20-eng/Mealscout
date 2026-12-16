@@ -2,7 +2,7 @@
 // - App shell & static assets: cache-first (offline UI).
 // - API: network-only. Prices are NEVER served from cache, so stale prices can't appear as live.
 // - Saved, non-sensitive public data (categories) uses network-first with offline fallback.
-const VERSION = 'ms-v1';
+const VERSION = 'ms-v2';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(e.request).catch(() => caches.match('/index.html')));
     return;
   }
-  if (/\.(js|css|svg|png|woff2?)$/.test(url.pathname)) {
+  if (/\.(js|css|svg|png|webp|woff2?)$/.test(url.pathname)) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return r; })));
   }
 });
