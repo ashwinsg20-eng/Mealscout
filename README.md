@@ -75,7 +75,9 @@ If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser
 
 ### Optional: India-wide dataset
 
-`npm run seed` loads the original Navi Mumbai demo data. To add the India-wide dataset on top of it, run the steps
+`npm run seed` loads the demo data: 508 fictional outlets in 49 localities across Mumbai, Thane, Kalyan, Dombivali and
+Navi Mumbai, on Swiggy, Zomato, Toing, EatClub and EatSure, plus 137 local restaurants that are on no app ("Direct from
+restaurant"). Regenerate it with `python scripts/seed/generate_demo_dataset.py`. To add the India-wide dataset on top of it, run the steps
 below. They cover all 36 states/UTs, 6,576 cities, 155k localities and PIN codes from GeoNames, 2,096 dishes in 73
 cuisines, and synthetic outlets and offers. User data and the demo data are never overwritten.
 
@@ -84,7 +86,7 @@ node scripts/dataset/backup_db.mjs
 .\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/fetch_sources.py
 .\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/build_geo.py
 .\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/build_dishes.py
-.\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/generate_listings.py --mode medium
+.\ai-service\.venv\Scripts\python.exe -I -X utf8 scripts/dataset/generate_listings.py --mode medium --seed 20261208
 node scripts/dataset/seed_india.mjs --mode medium      # about 5 minutes the first time
 ```
 

@@ -1,6 +1,14 @@
 # PROJECT_STATUS
 
-_Last updated: 12 Dec 2026 (dataset v2 merged: exports, validation, verified-feed path, refresh, cashback; see [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md)) · final functionality: 11 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 212 automated checks pass, 0 fail, 0 skipped (the admin tests now run with a temporary admin). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
+_Last updated: 23 Dec 2026 (v1.0.0: all five apps in comparisons, nearest-outlet widening, Mumbai-region and local-restaurant data, location and seeding fixes) · 12 Dec 2026 (dataset v2 merged: exports, validation, verified-feed path, refresh, cashback; see [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md)) · final functionality: 11 Dec 2026 · Phase: **final functionality and testing complete on the development laptop**. 212 automated checks pass, 0 fail, 0 skipped (the admin tests now run with a temporary admin). See [TEST_REPORT.md](TEST_REPORT.md), [FULL_IMPLEMENTATION_PLAN.md](FULL_IMPLEMENTATION_PLAN.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)._
+
+## Test status (23 Dec 2026, v1.0.0)
+
+- Backend unit + API (in-memory MongoDB, `npm test`, one file at a time): **112/112**
+- AI service pytest: **17/17** · dataset scripts pytest: **8/8**
+- Frontend vitest: **17/17**, and `vite build` succeeds
+- **Real Chrome** (`scripts/e2e/ui-smoke.mjs`) against the running app: all page checks (light/dark × phone/tablet/desktop) and the Budget Finder, Smart Cart and Cook Yourself flows pass
+- Live workflows (`npm run test:live`) were not rerun for v1.0.0: they write to the running database
 
 ## Test status (10 Dec 2026, Windows 11 laptop)
 
@@ -27,7 +35,7 @@ Everything now runs on the real machine with real packages, a real seeded MongoD
 | Automated tests | 212 pass / 0 fail / 0 skipped |
 | Admin account and admin tests | **Admin tests: pass (11 Dec 2026)** with a temporary admin created and removed by `scripts/e2e/with-temp-admin.mjs`: live admin workflow (dashboard, users, restaurants, coupons, menu, datasets, import preview) and the admin UI check (all 8 tabs). Cleanup verified: 5 users, 0 admins, no orphaned records. **Owner action:** create your own permanent admin with `npm run create-admin` (private password) when you want to use the dashboard |
 | Android PWA install | **Owner action:** DEMO_GUIDE §6 (USB + `adb reverse`, production preview) |
-| GitHub | Branch `feat/final-functionality` committed locally. **Owner action:** push (needs GitHub sign-in). `main` unchanged until a merge is approved |
+| GitHub | v1.0.0 merged into `main` and tagged (23 Dec 2026) |
 | Dependency advisories | 19 → 16: 3 fixed without breaking changes (uuid override). 16 need major upgrades, documented in KNOWN_LIMITATIONS §4 |
 | User data persistence | Verified: a real account's preferences, favourites, saved locations and expenses survive a full restart |
 | Online deployment | Prepared, **not deployed**. **Option A chosen** (Oracle Cloud Always Free VM, ₹0): ready files and step-by-step guide in `deploy/oracle/` (Caddy HTTPS, production compose, setup and backup scripts). Next: owner creates the DuckDNS and Oracle accounts (DEPLOYMENT.md §9) |
