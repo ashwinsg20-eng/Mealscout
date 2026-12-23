@@ -41,7 +41,7 @@ Legend: **IT** = implemented & tested · **INT** = implemented, not fully tested
 | Area | Feature | Status | Notes |
 |---|---|---|---|
 | Research | BuyHatke mapping, 5-platform capability matrix, collection strategy | IT | `documentation/research/PHASE1_FEASIBILITY.md` (sources dated 3 Dec 2026) |
-| Data | Simulated dataset: 5 platforms, 15 localities, 135 outlets, 63 dishes, 2,369 listings, 15 coupons, 7,306 observations | IT · DEMO | Fictional brands; coupons `DEMO-*` |
+| Data | Simulated dataset: 5 platforms plus a "Direct from restaurant" channel, 49 localities (Thane, Kalyan, Dombivali, Mumbai, Navi Mumbai), 508 outlets (137 local restaurants on no app), 63 dishes, 7,359 listings, 15 coupons, 23,413 observations | IT · DEMO | Fictional brands; coupons `DEMO-*` |
 | Data | CSV template, cleaner, quality report, admin import (preview/validate/import, formula guard) | IT (cleaner) / INT (import API) | |
 | Location | Gazetteer geocode, reverse geocode, PIN, GPS with consent, saved & recent locations, 2dsphere + Haversine, serviceability estimate | INT (Haversine IT) | Coordinates are approximate centroids |
 | Adapters | Common interface ×5, parallel fan-out, timeout, retry, partial-failure status, stats | INT | |

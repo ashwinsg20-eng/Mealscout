@@ -459,7 +459,8 @@ function OptionDetail({ o, quantity, weights, onClose }) {
           <CouponPanel coupons={o.coupons} best={o.bestCoupon} />
         </div>
       </div>
-      {o.dataType === 'simulated' && <p className="mt-6 rounded-3xl bg-ms-paper px-5 py-3 text-sm text-ms-ink">This is a simulated listing. The app’s own site shows the real price, which will differ.</p>}
+      {o.platformId === 'direct' && <p className="mt-6 rounded-3xl bg-amber-50 px-5 py-3 text-sm text-amber-900">This restaurant isn’t on any delivery app. Order by phone, WhatsApp or walk-in; it delivers itself within about 3 km.</p>}
+      {o.dataType === 'simulated' && <p className="mt-6 rounded-3xl bg-ms-paper px-5 py-3 text-sm text-ms-ink">{o.platformId === 'direct' ? 'This is a simulated listing. The restaurant’s real price will differ.' : 'This is a simulated listing. The app’s own site shows the real price, which will differ.'}</p>}
       <div className="mt-5 flex flex-wrap gap-2">
         {o.orderUrl && <a className="btn-primary min-h-[46px]" href={o.orderUrl} target="_blank" rel="noopener noreferrer nofollow">Open {platformName(o.platformId)} <ExternalLink className="h-4 w-4" aria-hidden /></a>}
         <button type="button" className="btn-outline min-h-[46px]" onClick={addToCart}>{added ? <Check className="h-4 w-4" aria-hidden /> : <ShoppingBasket className="h-4 w-4" aria-hidden />} <span aria-live="polite">{added ? 'Added to smart cart' : 'Add to smart cart'}</span></button>

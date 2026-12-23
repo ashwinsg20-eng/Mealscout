@@ -45,6 +45,55 @@ LOCALITIES = [
     ("Powai", "Mumbai", "400076", 19.1176, 72.9060),
 ]
 
+# Mumbai Metropolitan Region expansion (Thane, Mumbai, Navi Mumbai). Kept in a separate list so the
+# original outlets above are generated exactly as before (same IDs, prices and history).
+# Coordinates are approximate area centroids; PINs follow the GeoNames postal data where it lists the area.
+MMR_LOCALITIES = [
+    # Thane
+    ("Naupada", "Thane", "400602", 19.1930, 72.9740),
+    ("Kopri", "Thane", "400603", 19.1880, 72.9820),
+    ("Wagle Estate", "Thane", "400604", 19.2030, 72.9520),
+    ("Kalwa", "Thane", "400605", 19.1980, 72.9970),
+    ("Vartak Nagar", "Thane", "400606", 19.2110, 72.9650),
+    ("Majiwada", "Thane", "400601", 19.2150, 72.9850),
+    ("Manpada", "Thane", "400607", 19.2340, 72.9750),
+    ("Hiranandani Estate", "Thane", "400607", 19.2575, 72.9710),
+    ("Ghodbunder Road", "Thane", "400615", 19.2700, 72.9690),
+    # Mumbai
+    ("Borivali", "Mumbai", "400092", 19.2307, 72.8567),
+    ("Kandivali", "Mumbai", "400067", 19.2047, 72.8510),
+    ("Malad", "Mumbai", "400064", 19.1874, 72.8484),
+    ("Goregaon", "Mumbai", "400062", 19.1663, 72.8526),
+    ("Juhu", "Mumbai", "400049", 19.1075, 72.8263),
+    ("Vile Parle", "Mumbai", "400057", 19.0997, 72.8448),
+    ("Santacruz", "Mumbai", "400054", 19.0815, 72.8410),
+    ("Kurla", "Mumbai", "400070", 19.0726, 72.8845),
+    ("Chembur", "Mumbai", "400071", 19.0522, 72.9005),
+    ("Ghatkopar", "Mumbai", "400077", 19.0860, 72.9081),
+    ("Mulund", "Mumbai", "400080", 19.1726, 72.9565),
+    ("Worli", "Mumbai", "400018", 19.0176, 72.8170),
+    ("Lower Parel", "Mumbai", "400013", 18.9953, 72.8300),
+    ("Fort", "Mumbai", "400001", 18.9338, 72.8356),
+    ("Colaba", "Mumbai", "400005", 18.9067, 72.8147),
+    # Navi Mumbai
+    ("Kopar Khairane", "Navi Mumbai", "400709", 19.1030, 73.0110),
+    ("Rabale", "Navi Mumbai", "400701", 19.1380, 73.0040),
+    ("Turbhe", "Navi Mumbai", "400703", 19.0760, 73.0170),
+    ("Kamothe", "Navi Mumbai", "410206", 19.0190, 73.0960),
+    ("Kalamboli", "Navi Mumbai", "410218", 19.0330, 73.1020),
+    ("Ulwe", "Navi Mumbai", "410206", 18.9700, 73.0250),
+]
+
+# Second expansion: Kalyan-Dombivli and the Thane-side railway towns. City names follow the GeoNames gazetteer.
+EXTRA_LOCALITIES = [
+    ("Kalyan", "Kalyan", "421301", 19.2437, 73.1355),
+    ("Dombivali", "Dombivali", "421201", 19.2167, 73.0833),
+    ("Diva", "Thane", "400612", 19.1876, 73.0435),
+    ("Mumbra", "Thane", "400612", 19.1860, 73.0230),
+]
+# Existing localities that get extra outlets in the same pass.
+DENSER_LOCALITIES = ["Airoli", "Juinagar", "Nerul", "Kharghar", "Panvel"]
+
 PLATFORMS = [
     {"platformId": "swiggy", "name": "Swiggy", "url": "https://www.swiggy.com",
      "integrationType": "demo", "supportedModes": ["demo", "curated", "partner_blocked"],
@@ -61,6 +110,10 @@ PLATFORMS = [
     {"platformId": "toing", "name": "Toing", "url": "https://www.toing.in",
      "integrationType": "demo", "supportedModes": ["demo", "curated"],
      "notes": "Swiggy's budget app. Public claim: no platform fee, no packaging charges."},
+    # Not an app: local restaurants that are on no delivery platform. Order by phone, WhatsApp or walk-in.
+    {"platformId": "direct", "name": "Direct from restaurant", "url": None,
+     "integrationType": "demo", "supportedModes": ["demo", "curated"],
+     "notes": "Local restaurants not listed on any delivery app. No platform fee; the restaurant's own delivery over a short radius."},
 ]
 
 # Simulated charge rules (all money in paise). taxRatePct applies to food+packaging.
@@ -82,6 +135,10 @@ CHARGE_RULES = {
     "toing": dict(deliveryBasePaise=1500, deliveryPerKmPaise=700, freeDeliveryAbovePaise=None,
                   platformFeePaise=0, smallOrderFeePaise=0, smallOrderThresholdPaise=0,
                   taxRatePct=5, maxServiceKm=6, membershipName=None),
+    # Direct: the restaurant's own delivery, short radius, no platform or small-order fee (simulated).
+    "direct": dict(deliveryBasePaise=2000, deliveryPerKmPaise=1000, freeDeliveryAbovePaise=49900,
+                   platformFeePaise=0, smallOrderFeePaise=0, smallOrderThresholdPaise=0,
+                   taxRatePct=5, maxServiceKm=3, membershipName=None),
 }
 
 # Canonical dish catalogue: (name, category, cuisine, foodType, portion, basePriceRs, ingredients, isCombo)
@@ -180,9 +237,38 @@ BRANDS = [
     ("Thrifty Tiffin", ["thali", "breakfast", "north indian"], "toing", 0.72, 0.80),
 ]
 
+# Extra fictional brands used only by the MMR expansion.
+MMR_BRANDS = [
+    ("Malvani Ghar", ["thali", "snacks", "breakfast"], None, 0.82, 0.95),
+    ("Station Road Snacks", ["snacks", "sandwiches", "beverages"], None, 0.71, 0.78),
+    ("Lakeview Biryani Kitchen", ["biryani", "north indian", "desserts"], None, 0.79, 1.00),
+    ("Harbour Wok", ["chinese", "momos", "beverages"], None, 0.74, 0.92),
+    ("Creekside Pizzeria", ["pizza", "fast food", "desserts"], None, 0.77, 1.05),
+    ("Upvan Udupi", ["south indian", "breakfast", "beverages"], None, 0.84, 0.82),
+    ("Tiffin Trunk", ["thali", "north indian", "rolls"], "eatclub", 0.76, 0.92),
+    ("Grill Garage", ["burgers", "rolls", "fast food"], "eatsure", 0.75, 0.97),
+    ("Paisa Vasool Plates", ["snacks", "fast food", "thali"], "toing", 0.69, 0.74),
+]
+
+# Fictional neighbourhood eateries that are NOT on any delivery app (platform "direct").
+LOCAL_BRANDS = [
+    ("Annapurna Bhojanalay", ["thali", "breakfast", "snacks"], "direct", 0.80, 0.75),
+    ("Gajanan Vada Pav Centre", ["snacks", "beverages"], "direct", 0.78, 0.70),
+    ("Sai Krupa Lunch Home", ["thali", "north indian", "chinese"], "direct", 0.74, 0.78),
+    ("Corner Chinese Cart", ["chinese", "momos"], "direct", 0.70, 0.72),
+    ("Aai Cha Dabba", ["thali", "breakfast"], "direct", 0.83, 0.74),
+    ("Dosa Point Darshini", ["south indian", "breakfast", "beverages"], "direct", 0.79, 0.70),
+    ("Bhaiyya Roll Stall", ["rolls", "sandwiches"], "direct", 0.68, 0.72),
+    ("Galli Sandwich Wala", ["sandwiches", "snacks", "beverages"], "direct", 0.71, 0.70),
+    ("Naka Biryani Ghar", ["biryani"], "direct", 0.76, 0.80),
+    ("Mithai Mandir", ["desserts", "beverages"], "direct", 0.80, 0.78),
+]
+
 PLATFORM_PRICE_FACTOR = {"swiggy": (1.00, 1.12), "zomato": (1.00, 1.13), "eatclub": (0.92, 1.02),
-                         "eatsure": (0.95, 1.06), "toing": (0.85, 0.95)}
-PACKAGING_RS = {"swiggy": (10, 30), "zomato": (10, 30), "eatclub": (0, 15), "eatsure": (5, 20), "toing": (0, 0)}
+                         "eatsure": (0.95, 1.06), "toing": (0.85, 0.95),
+                         "direct": (0.75, 0.90)}
+PACKAGING_RS = {"swiggy": (10, 30), "zomato": (10, 30), "eatclub": (0, 15), "eatsure": (5, 20), "toing": (0, 0),
+                "direct": (0, 10)}
 
 COUPONS = [
     # code, platform, type, value, minOrderRs, maxDiscountRs, firstOrderOnly, membershipRequired, paymentMethod, description
@@ -240,76 +326,115 @@ def main(seed: int) -> None:
 
     restaurants, listings_rows, platform_listings = [], [], []
     r_idx = 0
+
+    def add_outlet(rng, brand, cats, house, quality, pfactor, loc):
+        nonlocal r_idx
+        r_idx += 1
+        locality, city, pin, lat, lng = loc
+        olat, olng = jitter_coord(rng, lat, lng)
+        rid = f"R{r_idx:04d}"
+        q = min(0.98, max(0.4, quality + rng.uniform(-0.08, 0.08)))
+        # platforms this outlet is on
+        if house in ("eatclub", "eatsure"):
+            plats = [house] + rng.sample(["swiggy", "zomato"], rng.randint(1, 2))
+        elif house == "direct":
+            plats = ["direct"]  # on no delivery app
+        elif house == "toing":
+            plats = ["toing"] + rng.sample(["swiggy", "zomato"], rng.randint(1, 2))
+        else:
+            plats = rng.sample(["swiggy", "zomato"], rng.randint(1, 2))
+            if rng.random() < 0.45:
+                plats.append("toing")
+        food_type = "veg" if all(c in ("south indian", "breakfast", "desserts") for c in cats) else "mixed"
+        restaurants.append(dict(
+            restaurantId=rid, name=brand, outletName=f"{brand} - {locality}",
+            cuisines=sorted({d["cuisine"] for c in cats for d in dishes_by_cat.get(c, [])})[:4],
+            categories=cats, foodType=food_type, address=f"Shop {rng.randint(1, 40)}, {locality}, {city}",
+            locality=locality, city=city, pinCode=pin, lat=olat, lng=olng, quality=round(q, 3),
+            prepMinutes=rng.randint(12, 25), dataType="simulated"))
+        # menu
+        menu = []
+        for c in cats:
+            pool = dishes_by_cat.get(c, [])
+            k = min(len(pool), rng.randint(2, 5))
+            menu += rng.sample(pool, k)
+        outlet_factor = pfactor * rng.uniform(0.95, 1.05)
+        for p in plats:
+            rating = round(min(4.9, max(3.0, 3.0 + 2.0 * q + rng.uniform(-0.25, 0.25))), 1)
+            reviews = int(rng.uniform(50, 6000) * q)
+            direct = p == "direct"
+            if direct:  # no app, so no app rating and no order link
+                rating, reviews = None, None
+            platform_listings.append(dict(
+                restaurantId=rid, platformId=p, externalId=f"{p}-{rid.lower()}",
+                externalName=f"{brand} ({locality})", rating=rating, totalReviews=reviews,
+                avgPrepMinutes=restaurants[-1]["prepMinutes"] + rng.randint(-3, 5),
+                orderUrl=None if direct else f"https://www.{PLATFORMS[[x['platformId'] for x in PLATFORMS].index(p)]['url'].split('//www.')[-1]}/",
+                dataType="simulated", collectedAt=now_iso))
+            lo, hi = PLATFORM_PRICE_FACTOR[p]
+            for d in menu:
+                base = round_price(d["referencePriceRs"] * outlet_factor * rng.uniform(lo, hi))
+                pk_lo, pk_hi = PACKAGING_RS[p]
+                packaging = rng.randint(pk_lo, pk_hi) if pk_hi else 0
+                rule = CHARGE_RULES[p]
+                available = rng.random() > 0.04
+                listings_rows.append({
+                    "Record_ID": f"{p}-{rid}-{d['dishId']}",
+                    "Platform": p, "Restaurant_ID": rid, "Restaurant_Name": brand,
+                    "Outlet_Name": f"{brand} - {locality}", "Dish_ID": d["dishId"],
+                    "Dish_Name": d["canonicalName"] if rng.random() > 0.3 else variant_name(rng, d["canonicalName"]),
+                    "Dish_Description": d["description"], "Category": d["category"],
+                    "Cuisine": d["cuisine"], "Food_Type": d["foodType"], "Ingredients": d["ingredients"],
+                    "Portion_Size": d["portionSize"], "Quantity": 1, "Base_Price": base,
+                    "Delivery_Fee": round(rule["deliveryBasePaise"] / 100, 2),
+                    "Platform_Fee": round(rule["platformFeePaise"] / 100, 2),
+                    "Packaging_Fee": packaging, "Tax_Amount": "",
+                    "Small_Order_Fee": "" if rule["smallOrderFeePaise"] is None else rule["smallOrderFeePaise"] / 100,
+                    "Other_Charges": 0, "Coupon_Code": "", "Discount_Type": "", "Discount_Amount": "",
+                    "Minimum_Order_Value": "", "Maximum_Discount": "",
+                    "Rating": "" if rating is None else rating, "Total_Reviews": "" if reviews is None else reviews,
+                    "Delivery_Time_Minutes": "", "City": city, "Locality": locality, "PIN_Code": pin,
+                    "Latitude": olat, "Longitude": olng, "Availability": "available" if available else "unavailable",
+                    "Image_URL": "", "Order_URL": "", "Data_Source": "MealScout demo generator v1",
+                    "Data_Type": "simulated", "Collected_At": now_iso, "Last_Updated": now_iso,
+                    "Pricing_Conditions": ("Simulated menu price; order by phone, WhatsApp or walk-in; own delivery within 3 km"
+                                           if direct else "Simulated menu price; delivery fee varies with distance at query time"),
+                })
+
     for brand, cats, house, quality, pfactor in BRANDS:
         # each brand gets outlets in 4-8 localities
         n_outlets = rng.randint(4, 8)
-        locs = rng.sample(LOCALITIES, n_outlets)
-        for loc in locs:
-            r_idx += 1
-            locality, city, pin, lat, lng = loc
-            olat, olng = jitter_coord(rng, lat, lng)
-            rid = f"R{r_idx:04d}"
-            q = min(0.98, max(0.4, quality + rng.uniform(-0.08, 0.08)))
-            # platforms this outlet is on
-            if house in ("eatclub", "eatsure"):
-                plats = [house] + rng.sample(["swiggy", "zomato"], rng.randint(1, 2))
-            elif house == "toing":
-                plats = ["toing"] + rng.sample(["swiggy", "zomato"], rng.randint(1, 2))
-            else:
-                plats = rng.sample(["swiggy", "zomato"], rng.randint(1, 2))
-                if rng.random() < 0.45:
-                    plats.append("toing")
-            food_type = "veg" if all(c in ("south indian", "breakfast", "desserts") for c in cats) else "mixed"
-            restaurants.append(dict(
-                restaurantId=rid, name=brand, outletName=f"{brand} - {locality}",
-                cuisines=sorted({d["cuisine"] for c in cats for d in dishes_by_cat.get(c, [])})[:4],
-                categories=cats, foodType=food_type, address=f"Shop {rng.randint(1, 40)}, {locality}, {city}",
-                locality=locality, city=city, pinCode=pin, lat=olat, lng=olng, quality=round(q, 3),
-                prepMinutes=rng.randint(12, 25), dataType="simulated"))
-            # menu
-            menu = []
-            for c in cats:
-                pool = dishes_by_cat.get(c, [])
-                k = min(len(pool), rng.randint(2, 5))
-                menu += rng.sample(pool, k)
-            outlet_factor = pfactor * rng.uniform(0.95, 1.05)
-            for p in plats:
-                rating = round(min(4.9, max(3.0, 3.0 + 2.0 * q + rng.uniform(-0.25, 0.25))), 1)
-                reviews = int(rng.uniform(50, 6000) * q)
-                platform_listings.append(dict(
-                    restaurantId=rid, platformId=p, externalId=f"{p}-{rid.lower()}",
-                    externalName=f"{brand} ({locality})", rating=rating, totalReviews=reviews,
-                    avgPrepMinutes=restaurants[-1]["prepMinutes"] + rng.randint(-3, 5),
-                    orderUrl=f"https://www.{PLATFORMS[[x['platformId'] for x in PLATFORMS].index(p)]['url'].split('//www.')[-1]}/",
-                    dataType="simulated", collectedAt=now_iso))
-                lo, hi = PLATFORM_PRICE_FACTOR[p]
-                for d in menu:
-                    base = round_price(d["referencePriceRs"] * outlet_factor * rng.uniform(lo, hi))
-                    pk_lo, pk_hi = PACKAGING_RS[p]
-                    packaging = rng.randint(pk_lo, pk_hi) if pk_hi else 0
-                    rule = CHARGE_RULES[p]
-                    available = rng.random() > 0.04
-                    listings_rows.append({
-                        "Record_ID": f"{p}-{rid}-{d['dishId']}",
-                        "Platform": p, "Restaurant_ID": rid, "Restaurant_Name": brand,
-                        "Outlet_Name": f"{brand} - {locality}", "Dish_ID": d["dishId"],
-                        "Dish_Name": d["canonicalName"] if rng.random() > 0.3 else variant_name(rng, d["canonicalName"]),
-                        "Dish_Description": d["description"], "Category": d["category"],
-                        "Cuisine": d["cuisine"], "Food_Type": d["foodType"], "Ingredients": d["ingredients"],
-                        "Portion_Size": d["portionSize"], "Quantity": 1, "Base_Price": base,
-                        "Delivery_Fee": round(rule["deliveryBasePaise"] / 100, 2),
-                        "Platform_Fee": round(rule["platformFeePaise"] / 100, 2),
-                        "Packaging_Fee": packaging, "Tax_Amount": "",
-                        "Small_Order_Fee": "" if rule["smallOrderFeePaise"] is None else rule["smallOrderFeePaise"] / 100,
-                        "Other_Charges": 0, "Coupon_Code": "", "Discount_Type": "", "Discount_Amount": "",
-                        "Minimum_Order_Value": "", "Maximum_Discount": "",
-                        "Rating": rating, "Total_Reviews": reviews,
-                        "Delivery_Time_Minutes": "", "City": city, "Locality": locality, "PIN_Code": pin,
-                        "Latitude": olat, "Longitude": olng, "Availability": "available" if available else "unavailable",
-                        "Image_URL": "", "Order_URL": "", "Data_Source": "MealScout demo generator v1",
-                        "Data_Type": "simulated", "Collected_At": now_iso, "Last_Updated": now_iso,
-                        "Pricing_Conditions": "Simulated menu price; delivery fee varies with distance at query time",
-                    })
+        for loc in rng.sample(LOCALITIES, n_outlets):
+            add_outlet(rng, brand, cats, house, quality, pfactor, loc)
+
+    # MMR expansion: its own random stream, so the original records above never change.
+    mmr_rng = random.Random(seed + 1000)
+    pool = BRANDS + MMR_BRANDS
+    general = [b for b in pool if b[2] is None]
+    house_brands = [b for b in pool if b[2] is not None]
+    for loc in MMR_LOCALITIES:
+        picks = mmr_rng.sample(general, mmr_rng.randint(3, 5)) + mmr_rng.sample(house_brands, mmr_rng.randint(1, 2))
+        for brand, cats, house, quality, pfactor in picks:
+            add_outlet(mmr_rng, brand, cats, house, quality, pfactor, loc)
+
+    # Local eateries on no delivery app: 2-3 per locality, again on their own random stream.
+    local_rng = random.Random(seed + 2000)
+    for loc in LOCALITIES + MMR_LOCALITIES:
+        for brand, cats, house, quality, pfactor in local_rng.sample(LOCAL_BRANDS, local_rng.randint(2, 3)):
+            add_outlet(local_rng, brand, cats, house, quality, pfactor, loc)
+
+    # Kalyan, Dombivali, Diva, Mumbra (new) plus more outlets in five busy Navi Mumbai localities.
+    # Own random stream again; a brand never gets a second outlet in the same locality.
+    extra_rng = random.Random(seed + 3000)
+    by_name = {l[0]: l for l in LOCALITIES + MMR_LOCALITIES}
+    for loc in EXTRA_LOCALITIES + [by_name[n] for n in DENSER_LOCALITIES]:
+        present = {r["name"] for r in restaurants if r["locality"] == loc[0] and r["city"] == loc[1]}
+        new = lambda bs: [b for b in bs if b[0] not in present]
+        picks = (extra_rng.sample(new(general), min(len(new(general)), extra_rng.randint(4, 6)))
+                 + extra_rng.sample(new(house_brands), min(len(new(house_brands)), extra_rng.randint(1, 2)))
+                 + extra_rng.sample(new(LOCAL_BRANDS), min(len(new(LOCAL_BRANDS)), extra_rng.randint(2, 3))))
+        for brand, cats, house, quality, pfactor in picks:
+            add_outlet(extra_rng, brand, cats, house, quality, pfactor, loc)
 
     # Price history for ~25% of listings: weekly observations over ~90 days.
     observations = []
@@ -344,7 +469,7 @@ def main(seed: int) -> None:
                             expiresAt=((now - timedelta(days=1)) if expired else (now + timedelta(days=365))).isoformat().replace("+00:00", "Z"),
                             verificationStatus="simulated", dataType="simulated"))
 
-    localities = [dict(locality=l, city=c, pinCode=p, lat=la, lng=ln, approximate=True) for l, c, p, la, ln in LOCALITIES]
+    localities = [dict(locality=l, city=c, pinCode=p, lat=la, lng=ln, approximate=True) for l, c, p, la, ln in LOCALITIES + MMR_LOCALITIES + EXTRA_LOCALITIES]
     rules = [dict(platformId=k, city="*", **v, dataType="simulated") for k, v in CHARGE_RULES.items()]
 
     def dump(name, obj):

@@ -13,8 +13,8 @@ import { Coupon } from '../../models/catalog.js';
 import { adapters } from '../../integrations/index.js';
 import { MOOD_IDS } from '../../algorithms/moods.js';
 
-const PLATFORM_IDS = ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing'];
-const PLATFORM_NAMES = { swiggy: 'Swiggy', zomato: 'Zomato', eatclub: 'EatClub', eatsure: 'EatSure', toing: 'Toing' };
+const PLATFORM_IDS = ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'direct'];
+const PLATFORM_NAMES = { swiggy: 'Swiggy', zomato: 'Zomato', eatclub: 'EatClub', eatsure: 'EatSure', toing: 'Toing', direct: 'Direct from restaurant' };
 const PLATFORM_HOSTS = { swiggy: 'swiggy.com', zomato: 'zomato.com', eatclub: 'eatclub.in', eatsure: 'eatsure.com', toing: 'toing.in' };
 const rupees = (paise) => (paise == null ? null : Math.round(paise) / 100);
 

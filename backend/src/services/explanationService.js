@@ -4,7 +4,7 @@
 import { formatINR } from '../algorithms/money.js';
 import { explain as aiExplain } from './aiClient.js';
 
-const PLATFORM = { swiggy: 'Swiggy', zomato: 'Zomato', eatclub: 'EatClub', eatsure: 'EatSure', toing: 'Toing' };
+const PLATFORM = { swiggy: 'Swiggy', zomato: 'Zomato', eatclub: 'EatClub', eatsure: 'EatSure', toing: 'Toing', direct: 'Direct from restaurant' };
 export const platformName = (id) => PLATFORM[id] || id;
 
 export function templateExplanation(ref, summary, ranked, { quantity = 1, mode = 'best' } = {}) {

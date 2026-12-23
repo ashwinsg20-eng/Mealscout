@@ -68,5 +68,19 @@
   "maxServiceKm": 6,
   "membershipName": null,
   "dataType": "simulated"
+ },
+ {
+  "platformId": "direct",
+  "city": "*",
+  "deliveryBasePaise": 2000,
+  "deliveryPerKmPaise": 1000,
+  "freeDeliveryAbovePaise": 49900,
+  "platformFeePaise": 0,
+  "smallOrderFeePaise": 0,
+  "smallOrderThresholdPaise": 0,
+  "taxRatePct": 5,
+  "maxServiceKm": 3,
+  "membershipName": null,
+  "dataType": "simulated"
  }
 ]

@@ -9,6 +9,7 @@ import { PLATFORMS, platformName, timeAgo, rupeesToPaise } from '../utils/format
 
 const CUISINES = ['Hyderabadi', 'North Indian', 'South Indian', 'Indo-Chinese', 'Italian', 'American', 'Street Food', 'Maharashtrian', 'Continental', 'Tibetan'];
 const PIDS = Object.keys(PLATFORMS).filter((p) => p !== 'other');
+const APP_IDS = PIDS.filter((p) => !PLATFORMS[p].offApp); // memberships and first-order coupons only exist on apps
 
 export default function Profile() {
   const { user } = useAuth();
@@ -85,8 +86,8 @@ function Preferences() {
           ))}
         </div>
         <div className="grid gap-8 xl:grid-cols-2">
-          <div><p className="label">Memberships I have</p><div className="flex flex-wrap gap-2">{PIDS.map((id) => <button type="button" key={id} aria-pressed={p.memberships.includes(id)} className={chip(p.memberships.includes(id))} onClick={() => toggleIn('memberships', id)}>{platformName(id)}</button>)}</div></div>
-          <div><p className="label">Apps I have never ordered on (first-order coupons)</p><div className="flex flex-wrap gap-2">{PIDS.map((id) => <button type="button" key={id} aria-pressed={p.firstOrderPlatforms.includes(id)} className={chip(p.firstOrderPlatforms.includes(id))} onClick={() => toggleIn('firstOrderPlatforms', id)}>{platformName(id)}</button>)}</div></div>
+          <div><p className="label">Memberships I have</p><div className="flex flex-wrap gap-2">{APP_IDS.map((id) => <button type="button" key={id} aria-pressed={p.memberships.includes(id)} className={chip(p.memberships.includes(id))} onClick={() => toggleIn('memberships', id)}>{platformName(id)}</button>)}</div></div>
+          <div><p className="label">Apps I have never ordered on (first-order coupons)</p><div className="flex flex-wrap gap-2">{APP_IDS.map((id) => <button type="button" key={id} aria-pressed={p.firstOrderPlatforms.includes(id)} className={chip(p.firstOrderPlatforms.includes(id))} onClick={() => toggleIn('firstOrderPlatforms', id)}>{platformName(id)}</button>)}</div></div>
         </div>
         <label className="block max-w-xs"><span className="label">Usual payment method</span><select className="input" value={p.paymentMethod || ''} onChange={(e) => setP({ ...p, paymentMethod: e.target.value || null })}><option value="">Any</option><option value="upi">UPI</option><option value="hdfc_card">HDFC card</option></select></label>
         <div className="flex flex-wrap gap-x-8">

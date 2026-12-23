@@ -118,5 +118,277 @@
   "lat": 19.1176,
   "lng": 72.906,
   "approximate": true
+ },
+ {
+  "locality": "Naupada",
+  "city": "Thane",
+  "pinCode": "400602",
+  "lat": 19.193,
+  "lng": 72.974,
+  "approximate": true
+ },
+ {
+  "locality": "Kopri",
+  "city": "Thane",
+  "pinCode": "400603",
+  "lat": 19.188,
+  "lng": 72.982,
+  "approximate": true
+ },
+ {
+  "locality": "Wagle Estate",
+  "city": "Thane",
+  "pinCode": "400604",
+  "lat": 19.203,
+  "lng": 72.952,
+  "approximate": true
+ },
+ {
+  "locality": "Kalwa",
+  "city": "Thane",
+  "pinCode": "400605",
+  "lat": 19.198,
+  "lng": 72.997,
+  "approximate": true
+ },
+ {
+  "locality": "Vartak Nagar",
+  "city": "Thane",
+  "pinCode": "400606",
+  "lat": 19.211,
+  "lng": 72.965,
+  "approximate": true
+ },
+ {
+  "locality": "Majiwada",
+  "city": "Thane",
+  "pinCode": "400601",
+  "lat": 19.215,
+  "lng": 72.985,
+  "approximate": true
+ },
+ {
+  "locality": "Manpada",
+  "city": "Thane",
+  "pinCode": "400607",
+  "lat": 19.234,
+  "lng": 72.975,
+  "approximate": true
+ },
+ {
+  "locality": "Hiranandani Estate",
+  "city": "Thane",
+  "pinCode": "400607",
+  "lat": 19.2575,
+  "lng": 72.971,
+  "approximate": true
+ },
+ {
+  "locality": "Ghodbunder Road",
+  "city": "Thane",
+  "pinCode": "400615",
+  "lat": 19.27,
+  "lng": 72.969,
+  "approximate": true
+ },
+ {
+  "locality": "Borivali",
+  "city": "Mumbai",
+  "pinCode": "400092",
+  "lat": 19.2307,
+  "lng": 72.8567,
+  "approximate": true
+ },
+ {
+  "locality": "Kandivali",
+  "city": "Mumbai",
+  "pinCode": "400067",
+  "lat": 19.2047,
+  "lng": 72.851,
+  "approximate": true
+ },
+ {
+  "locality": "Malad",
+  "city": "Mumbai",
+  "pinCode": "400064",
+  "lat": 19.1874,
+  "lng": 72.8484,
+  "approximate": true
+ },
+ {
+  "locality": "Goregaon",
+  "city": "Mumbai",
+  "pinCode": "400062",
+  "lat": 19.1663,
+  "lng": 72.8526,
+  "approximate": true
+ },
+ {
+  "locality": "Juhu",
+  "city": "Mumbai",
+  "pinCode": "400049",
+  "lat": 19.1075,
+  "lng": 72.8263,
+  "approximate": true
+ },
+ {
+  "locality": "Vile Parle",
+  "city": "Mumbai",
+  "pinCode": "400057",
+  "lat": 19.0997,
+  "lng": 72.8448,
+  "approximate": true
+ },
+ {
+  "locality": "Santacruz",
+  "city": "Mumbai",
+  "pinCode": "400054",
+  "lat": 19.0815,
+  "lng": 72.841,
+  "approximate": true
+ },
+ {
+  "locality": "Kurla",
+  "city": "Mumbai",
+  "pinCode": "400070",
+  "lat": 19.0726,
+  "lng": 72.8845,
+  "approximate": true
+ },
+ {
+  "locality": "Chembur",
+  "city": "Mumbai",
+  "pinCode": "400071",
+  "lat": 19.0522,
+  "lng": 72.9005,
+  "approximate": true
+ },
+ {
+  "locality": "Ghatkopar",
+  "city": "Mumbai",
+  "pinCode": "400077",
+  "lat": 19.086,
+  "lng": 72.9081,
+  "approximate": true
+ },
+ {
+  "locality": "Mulund",
+  "city": "Mumbai",
+  "pinCode": "400080",
+  "lat": 19.1726,
+  "lng": 72.9565,
+  "approximate": true
+ },
+ {
+  "locality": "Worli",
+  "city": "Mumbai",
+  "pinCode": "400018",
+  "lat": 19.0176,
+  "lng": 72.817,
+  "approximate": true
+ },
+ {
+  "locality": "Lower Parel",
+  "city": "Mumbai",
+  "pinCode": "400013",
+  "lat": 18.9953,
+  "lng": 72.83,
+  "approximate": true
+ },
+ {
+  "locality": "Fort",
+  "city": "Mumbai",
+  "pinCode": "400001",
+  "lat": 18.9338,
+  "lng": 72.8356,
+  "approximate": true
+ },
+ {
+  "locality": "Colaba",
+  "city": "Mumbai",
+  "pinCode": "400005",
+  "lat": 18.9067,
+  "lng": 72.8147,
+  "approximate": true
+ },
+ {
+  "locality": "Kopar Khairane",
+  "city": "Navi Mumbai",
+  "pinCode": "400709",
+  "lat": 19.103,
+  "lng": 73.011,
+  "approximate": true
+ },
+ {
+  "locality": "Rabale",
+  "city": "Navi Mumbai",
+  "pinCode": "400701",
+  "lat": 19.138,
+  "lng": 73.004,
+  "approximate": true
+ },
+ {
+  "locality": "Turbhe",
+  "city": "Navi Mumbai",
+  "pinCode": "400703",
+  "lat": 19.076,
+  "lng": 73.017,
+  "approximate": true
+ },
+ {
+  "locality": "Kamothe",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 19.019,
+  "lng": 73.096,
+  "approximate": true
+ },
+ {
+  "locality": "Kalamboli",
+  "city": "Navi Mumbai",
+  "pinCode": "410218",
+  "lat": 19.033,
+  "lng": 73.102,
+  "approximate": true
+ },
+ {
+  "locality": "Ulwe",
+  "city": "Navi Mumbai",
+  "pinCode": "410206",
+  "lat": 18.97,
+  "lng": 73.025,
+  "approximate": true
+ },
+ {
+  "locality": "Kalyan",
+  "city": "Kalyan",
+  "pinCode": "421301",
+  "lat": 19.2437,
+  "lng": 73.1355,
+  "approximate": true
+ },
+ {
+  "locality": "Dombivali",
+  "city": "Dombivali",
+  "pinCode": "421201",
+  "lat": 19.2167,
+  "lng": 73.0833,
+  "approximate": true
+ },
+ {
+  "locality": "Diva",
+  "city": "Thane",
+  "pinCode": "400612",
+  "lat": 19.1876,
+  "lng": 73.0435,
+  "approximate": true
+ },
+ {
+  "locality": "Mumbra",
+  "city": "Thane",
+  "pinCode": "400612",
+  "lat": 19.186,
+  "lng": 73.023,
+  "approximate": true
  }
 ]

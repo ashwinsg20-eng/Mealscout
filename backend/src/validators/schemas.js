@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { MOOD_IDS } from '../algorithms/moods.js';
 
-const platformEnum = z.enum(['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing']);
+const platformEnum = z.enum(['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'direct']);
 const csvPlatforms = z
   .union([z.string(), z.array(z.string())])
   .optional()
@@ -121,12 +121,12 @@ export const preferences = z
   .object({
     cuisines: z.array(z.string().max(40)).max(20),
     diet: z.enum(['any', 'veg', 'non-veg', 'egg', 'vegan', 'jain']),
-    favoritePlatforms: z.array(platformEnum).max(5),
+    favoritePlatforms: z.array(platformEnum).max(6),
     budgetPerMealPaise: z.number().int().min(0).max(10_000_000).nullable(),
     maxEtaMinutes: z.number().int().min(10).max(180).nullable(),
     rankingWeights: z.object({ price: z.number().min(0).max(1), rating: z.number().min(0).max(1), delivery: z.number().min(0).max(1) }),
-    memberships: z.array(platformEnum).max(5),
-    firstOrderPlatforms: z.array(platformEnum).max(5),
+    memberships: z.array(platformEnum).max(6),
+    firstOrderPlatforms: z.array(platformEnum).max(6),
     paymentMethod: z.string().max(30).nullable(),
     personalization: z.boolean(),
     saveHistory: z.boolean(),
@@ -152,7 +152,7 @@ export const alertUpdate = z.object({ targetPricePaise: z.number().int().min(100
 
 export const expenseBody = z.object({
   orderedAt: z.coerce.date(),
-  platformId: z.enum(['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'other']).default('other'),
+  platformId: z.enum(['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'direct', 'other']).default('other'),
   restaurantName: z.string().trim().max(120).optional(),
   items: z.array(z.object({ name: z.string().max(120), quantity: z.number().int().min(1).max(50).default(1) })).max(30).optional().default([]),
   itemTotalPaise: z.number().int().min(0).max(10_000_000).optional().default(0),

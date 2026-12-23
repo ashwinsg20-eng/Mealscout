@@ -6,13 +6,13 @@
   "license": "Generated for MealScout; free to use for this project",
   "disclaimer": "All restaurants, prices, ratings, coupons and history are fictional.",
   "counts": {
-    "platforms": 5,
-    "localities": 15,
-    "outlets": 135,
+    "platforms": 6,
+    "localities": 49,
+    "outlets": 508,
     "dishes": 63,
-    "platformListings": 300,
-    "menuListings": 2369,
+    "platformListings": 941,
+    "menuListings": 7359,
     "coupons": 15,
-    "priceObservations": 7306
+    "priceObservations": 23413
   }
 }

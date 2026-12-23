@@ -961,7 +961,7 @@ function publicRequest(r) {
   return { ...rest, members: r.members.map(({ matchDishIds, allergies, ...m }) => ({ ...m, hasAllergies: Boolean(allergies) })) };
 }
 
-const PLATFORM_NAMES = { swiggy: 'Swiggy', zomato: 'Zomato', eatclub: 'EatClub', eatsure: 'EatSure', toing: 'Toing' };
+const PLATFORM_NAMES = { swiggy: 'Swiggy', zomato: 'Zomato', eatclub: 'EatClub', eatsure: 'EatSure', toing: 'Toing', direct: 'Direct from restaurant' };
 const pname = (id) => PLATFORM_NAMES[id] || id;
 const round3 = (x) => Math.round(x * 1000) / 1000;
 export const rupees = (p) => `₹${(p / 100).toLocaleString('en-IN', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;

@@ -4,9 +4,10 @@ import { ZomatoAdapter } from './zomato/adapter.js';
 import { EatClubAdapter } from './eatclub/adapter.js';
 import { EatSureAdapter } from './eatsure/adapter.js';
 import { ToingAdapter } from './toing/adapter.js';
+import { DirectAdapter } from './direct/adapter.js';
 import { withTimeout, withRetry } from '../utils/cache.js';
 
-export const adapters = [new SwiggyAdapter(), new ZomatoAdapter(), new EatClubAdapter(), new EatSureAdapter(), new ToingAdapter()];
+export const adapters = [new SwiggyAdapter(), new ZomatoAdapter(), new EatClubAdapter(), new EatSureAdapter(), new ToingAdapter(), new DirectAdapter()];
 export const adapterById = new Map(adapters.map((a) => [a.platformId, a]));
 
 const stats = new Map(); // platformId -> { calls, failures, totalMs, lastError, lastOkAt }

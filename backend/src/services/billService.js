@@ -25,7 +25,8 @@ export const OFFICIAL_URLS = {
   eatsure: 'https://www.eatsure.com/',
   toing: 'https://play.google.com/store/apps/details?id=in.swiggy.android.toing', // app-only; the UI swaps in the App Store link on Apple devices
 };
-const PLATFORM_NAME = Object.fromEntries(Object.entries(PLATFORMS).map(([id, p]) => [id, p.name]));
+// The bill parser only knows the apps; local restaurants on no app can still be the cheaper alternative.
+const PLATFORM_NAME = { ...Object.fromEntries(Object.entries(PLATFORMS).map(([id, p]) => [id, p.name])), direct: 'Direct from restaurant' };
 
 // Match thresholds on the hybrid (semantic + fuzzy) score from the AI service / JS fallback.
 export const MATCH = Object.freeze({ exact: 0.85, similar: 0.65 });

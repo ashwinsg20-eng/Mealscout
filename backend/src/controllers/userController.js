@@ -186,7 +186,7 @@ export async function importExpenses(req, res) {
     if ([r.Restaurant, r.Items].some((x) => typeof x === 'string' && /^[=+\-@]/.test(x))) return rejects.push({ line: i + 2, reason: 'formula not allowed' });
     const platform = String(r.Platform || 'other').toLowerCase();
     docs.push({
-      userId: uid(req), orderedAt: d, platformId: ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing'].includes(platform) ? platform : 'other',
+      userId: uid(req), orderedAt: d, platformId: ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'direct'].includes(platform) ? platform : 'other',
       restaurantName: String(r.Restaurant || '').slice(0, 120), items: String(r.Items || '').split(';').filter(Boolean).slice(0, 30).map((n) => ({ name: n.trim().slice(0, 120), quantity: 1 })),
       itemTotalPaise: rs(r.Item_Total) || 0, feesPaise: rs(r.Fees) || 0, taxPaise: rs(r.Tax) || 0, discountPaise: rs(r.Discount) || 0, totalPaise: total, source: 'csv_import',
     });

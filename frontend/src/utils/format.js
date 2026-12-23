@@ -4,6 +4,8 @@ export const PLATFORMS = {
   eatclub: { name: 'EatClub', color: '#7C3AED', bg: 'bg-violet-50 text-violet-700 border-violet-200' },
   eatsure: { name: 'EatSure', color: '#0EA5E9', bg: 'bg-sky-50 text-sky-700 border-sky-200' },
   toing: { name: 'Toing', color: '#0D9488', bg: 'bg-teal-50 text-teal-700 border-teal-200' },
+  // Not an app: local restaurants on no delivery platform (order by phone, WhatsApp or walk-in).
+  direct: { name: 'Direct from restaurant', color: '#A16207', bg: 'bg-amber-50 text-amber-800 border-amber-200', offApp: true },
   other: { name: 'Other', color: '#64748B', bg: 'bg-gray-50 text-gray-700 border-gray-200' },
 };
 export const platformName = (id) => PLATFORMS[id]?.name || id;

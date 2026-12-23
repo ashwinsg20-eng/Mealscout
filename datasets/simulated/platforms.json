@@ -54,5 +54,16 @@
    "curated"
   ],
   "notes": "Swiggy's budget app. Public claim: no platform fee, no packaging charges."
+ },
+ {
+  "platformId": "direct",
+  "name": "Direct from restaurant",
+  "url": null,
+  "integrationType": "demo",
+  "supportedModes": [
+   "demo",
+   "curated"
+  ],
+  "notes": "Local restaurants not listed on any delivery app. No platform fee; the restaurant's own delivery over a short radius."
  }
 ]

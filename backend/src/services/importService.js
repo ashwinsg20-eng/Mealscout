@@ -8,7 +8,7 @@ import { Restaurant, Dish, PlatformListing, MenuListing, PriceObservation } from
 import { normalise } from '../algorithms/textMatch.js';
 import { rupeesToPaise } from '../algorithms/money.js';
 
-export const PLATFORM_IDS = ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing'];
+export const PLATFORM_IDS = ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'direct'];
 const FORMULA = /^[=+\-@\t\r]/;
 const TEXT_FIELDS = ['Restaurant_Name', 'Outlet_Name', 'Dish_Name', 'Dish_Description', 'Category', 'Cuisine', 'Ingredients', 'Locality', 'City', 'Pricing_Conditions', 'Data_Source', 'Coupon_Code'];
 

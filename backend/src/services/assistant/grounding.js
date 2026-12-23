@@ -4,7 +4,7 @@ const num = (s) => Number(String(s).replace(/,/g, ''));
 const AMOUNT =
   /(?:₹|\bRs\.?|\bINR)\s*(\d[\d,]*(?:\.\d+)?)(?:\s*(?:-|–|—|to|se)\s*(?:₹|Rs\.?)?\s*(\d[\d,]*(?:\.\d+)?))?|(\d[\d,]*(?:\.\d+)?)\s*(?:\/-|rupees?\b|rupaye|rupay\b|Rs\b|रुपये|रुपए|रुपया|रु)/gi;
 const NOT_MONEY = /rating|minutes|distance|^ref$|servings|quantity|options_found/;
-const COMMON = new Set(['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'mealscout', 'scout']);
+const COMMON = new Set(['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing', 'direct', 'mealscout', 'scout']);
 
 export function amountsIn(text) {
   const out = [];

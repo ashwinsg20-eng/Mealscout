@@ -10,6 +10,10 @@
 | Allergen, vegan and Jain flags | Derived by rules from the listed key ingredients | Derived | Filters, with the basis stored on each dish |
 | Restaurants, prices, packaging, ratings, reviews, ETAs, platform presence, offers | `generate_listings.py` (seeded random generator) | **Synthetic / simulated**: not real | Demo mode only, always labelled |
 | Original demo data (135 outlets around Navi Mumbai, 63 dishes, demo coupons) | `datasets/simulated/` (pre-existing) | Simulated | Kept unchanged |
+| MMR demo expansion (173 more outlets in 30 more Thane, Mumbai and Navi Mumbai localities; 9 more fictional brands) | `datasets/simulated/`, appended by `scripts/seed/generate_demo_dataset.py` | Simulated | Original 135 outlets unchanged |
+| Local restaurants on no delivery app (114 outlets, 10 fictional brands, platform `direct`: order by phone, WhatsApp or walk-in) | `datasets/simulated/`, appended by `scripts/seed/generate_demo_dataset.py` | Simulated | Earlier outlets unchanged |
+| Kalyan, Dombivali, Diva and Mumbra (4 new localities) plus extra outlets in Airoli, Juinagar, Nerul, Kharghar and Panvel (86 outlets in all) | `datasets/simulated/`, appended by `scripts/seed/generate_demo_dataset.py` | Simulated | Earlier outlets unchanged |
+| Real MMR listings template (hand-checked Swiggy, Zomato, Toing, EatClub, EatSure rows) | `datasets/metadata/mmr/` | Curated, once filled | Empty: no real rows yet |
 | Illustrations | MealScout original illustrations | Original | Representative images only |
 | Platform URLs | Official domains only: swiggy.com, zomato.com, eatsure.com, eatclub.in, toing.in | — | "Open on platform" links |
 

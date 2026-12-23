@@ -20,7 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLATFORMS = {"swiggy", "zomato", "eatclub", "eatsure", "toing"}
+PLATFORMS = {"swiggy", "zomato", "eatclub", "eatsure", "toing", "direct"}  # direct = local restaurant on no app
 FOOD_TYPES = {"veg", "non-veg", "egg", "vegan"}
 REQUIRED = ["Record_ID", "Platform", "Restaurant_ID", "Restaurant_Name", "Dish_Name", "Base_Price",
             "City", "Locality", "Latitude", "Longitude", "Data_Type", "Collected_At"]
