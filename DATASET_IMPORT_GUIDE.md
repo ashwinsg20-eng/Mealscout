@@ -35,7 +35,7 @@ $PY -I -X utf8 scripts/dataset/generate_listings.py --mode medium --seed 2026120
 | Mode | Target listings | Cities with outlets | Measured output |
 |---|---|---|---|
 | `small` | 10,000 | 60 | 473 outlets · 10,038 listings · 179 offers · 8.6 MB · 1.6 s |
-| `medium` | 100,000 | 450 | 5,595 outlets · 100,003 listings · 1,709 offers · 87 MB · 6.9 s |
+| `medium` | 100,000 | 450 | 3,954 outlets · 100,024 listings · 1,226 offers (23 Dec 2026, after raising Toing / EatClub / EatSure coverage; was 5,595 outlets) |
 | `large` | 500,000 | 1,500 | **Not run yet.** Run it only after the resource check in §6. |
 
 Check `generated/<mode>/report.json`: every count under `validation` must be 0, and `allRecordsLabelledSimulated` must be `true`.

@@ -14,7 +14,7 @@
     "seed": "node ../scripts/seed/seed_db.mjs",
     "test-email": "node ../scripts/send-test-email.mjs",
     "create-admin": "node ../scripts/seed/create_admin.mjs",
-    "test": "node --test \"tests/*.test.js\"",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
     "test:unit": "node --test tests/algorithms.test.js tests/security.test.js",
     "test:api": "node --test tests/api.test.js",
     "test:live": "node --test --test-concurrency=1 \"tests/live/*.test.js\"",

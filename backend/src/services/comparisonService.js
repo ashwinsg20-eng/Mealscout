@@ -79,7 +79,26 @@ export function priceListing(listing, { quantity = 1, userCtx = {}, now = new Da
 // --------------------------------------------------------------------------------------------
 // SEARCH
 // --------------------------------------------------------------------------------------------
-export async function searchFoods({ q, origin, radiusKm = 7, filters = {}, sort = 'value', page = 1, limit = 20, user, quantity = 1 }) {
+/** When nothing in range sells what was asked for, the radius widens in these steps (km) to the nearest outlets that
+ *  do. It stays within one metro area and the response always says so (widened, requestedRadiusKm). */
+export const WIDEN_STEPS_KM = Object.freeze([12, 20, 30]);
+const nextRadius = (km) => WIDEN_STEPS_KM.find((r) => r > km);
+
+export async function searchFoods(args) {
+  const result = await searchFoodsWithin(args);
+  const { q, radiusKm = 7, widen = true } = args;
+  if (!widen || !q?.trim() || result.directMatches > 0) return result;
+  // Nothing in range matches the query itself (at most alternatives, or matches that can't deliver here): look
+  // further out for the nearest real matches. Keep a wider result only if it found some; otherwise the nearby
+  // alternatives are the better answer.
+  for (let km = nextRadius(radiusKm); km; km = nextRadius(km)) {
+    const wider = await searchFoodsWithin({ ...args, radiusKm: km });
+    if (wider.directMatches > 0) return { ...wider, widened: true, requestedRadiusKm: radiusKm };
+  }
+  return result;
+}
+
+async function searchFoodsWithin({ q, origin, radiusKm = 7, filters = {}, sort = 'value', page = 1, limit = 20, user, quantity = 1 }) {
   const catalog = await getCatalog();
   const nearby = await nearbyRestaurants(origin, radiusKm);
   const coverage = await coverageInfo(origin, radiusKm, nearby.size);
@@ -117,7 +136,7 @@ export async function searchFoods({ q, origin, radiusKm = 7, filters = {}, sort 
   altIds = altIds.filter((id) => byId.has(id) && dishFilter(byId.get(id)));
   const allIds = [...new Set([...primaryIds, ...altIds])];
   if (!allIds.length || !nearby.size) {
-    return { results: [], total: 0, page, limit, restaurants: restaurantsMatched, adapterStatus: [], method, location: origin, radiusKm, coverage, disclaimer: disclaimer(), dataMode: env.DATA_MODE };
+    return { results: [], total: 0, directMatches: 0, page, limit, restaurants: restaurantsMatched, adapterStatus: [], method, location: origin, radiusKm, coverage, disclaimer: disclaimer(), dataMode: env.DATA_MODE };
   }
   const { listings, status } = await fanOut({ dishIds: allIds, restaurants: nearby }, { platforms: filters.platforms });
   const userCtx = userContext(user, filters);
@@ -196,6 +215,7 @@ export async function searchFoods({ q, origin, radiusKm = 7, filters = {}, sort 
   return {
     results: results.slice((page - 1) * limit, page * limit),
     total,
+    directMatches: results.filter((r) => r.matchType === 'match').length,
     page,
     limit,
     facets,
@@ -269,17 +289,32 @@ function summariseCard(c) {
 // --------------------------------------------------------------------------------------------
 // DISH COMPARISON
 // --------------------------------------------------------------------------------------------
-export async function compareDish({ dishId, restaurantId, origin, radiusKm = 7, quantity = 1, mode = 'best', weights, user, platforms, paymentMethod, firstOrder, includeAlternatives = true }) {
+export async function compareDish({ dishId, restaurantId, origin, radiusKm: requestedRadiusKm = 7, quantity = 1, mode = 'best', weights, user, platforms, paymentMethod, firstOrder, includeAlternatives = true, widen = true }) {
   const ref = await getDish(dishId);
   if (!ref) throw notFound('Dish not found');
-  const nearby = await nearbyRestaurants(origin, radiusKm);
-  if (restaurantId && !nearby.has(restaurantId)) {
-    const r = await Restaurant.findOne({ restaurantId }).lean();
-    if (!r) throw notFound('Restaurant not found');
-    const [lng, lat] = r.location.coordinates;
-    nearby.set(restaurantId, { restaurant: r, distanceKm: Math.round(haversineKm(origin.lat, origin.lng, lat, lng) * 10) / 10 });
+  // Nearest first: start at the requested radius and widen only while no outlet in range lists the dish.
+  let radiusKm = requestedRadiusKm;
+  let nearby, listings, status, first;
+  for (;;) {
+    nearby = await nearbyRestaurants(origin, radiusKm);
+    if (restaurantId && !nearby.has(restaurantId)) {
+      const r = await Restaurant.findOne({ restaurantId }).lean();
+      if (!r) throw notFound('Restaurant not found');
+      const [lng, lat] = r.location.coordinates;
+      nearby.set(restaurantId, { restaurant: r, distanceKm: Math.round(haversineKm(origin.lat, origin.lng, lat, lng) * 10) / 10 });
+    }
+    ({ listings, status } = await fanOut({ dishIds: [dishId], restaurants: nearby }, { platforms }));
+    first ??= { radiusKm, nearby, listings, status };
+    // stop once an outlet in range has the dish in stock and can deliver here
+    if (listings.some((l) => l.menuListing.available && l.serviceability?.status !== 'not_serviceable')) break;
+    const next = widen ? nextRadius(radiusKm) : undefined;
+    if (!next) {
+      // nothing deliverable even at the widest step: answer for the radius that was asked for
+      ({ radiusKm, nearby, listings, status } = first);
+      break;
+    }
+    radiusKm = next;
   }
-  const { listings, status } = await fanOut({ dishIds: [dishId], restaurants: nearby }, { platforms });
   const userCtx = userContext(user, { paymentMethod, firstOrder });
   const refForMatch = { name: ref.canonicalName, foodType: ref.foodType, portionSize: ref.portionSize, isCombo: ref.isCombo, category: ref.category, dishId: ref.dishId, restaurantId };
   const matches = await matchCandidates(
@@ -329,6 +364,8 @@ export async function compareDish({ dishId, restaurantId, origin, radiusKm = 7, 
     restaurantId: restaurantId || null,
     location: origin,
     radiusKm,
+    requestedRadiusKm,
+    widened: radiusKm > requestedRadiusKm,
     quantity,
     mode,
     weights: ranking.weights,

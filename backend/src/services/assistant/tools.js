@@ -265,6 +265,8 @@ async function compareDishPrices(input, ctx) {
       dish: c.reference.name,
       food_type: c.reference.foodType,
       location: origin.label,
+      search_radius_km: c.radiusKm,
+      ...(c.widened ? { distance_note: `Nothing within ${c.requestedRadiusKm} km has this dish, so these are the nearest outlets that do, up to ${c.radiusKm} km away. Tell the user they are further than usual; do not call them nearby.` } : {}),
       options_found: s.optionCount,
       cheapest: brief(s.cheapest),
       fastest: brief(s.fastest),

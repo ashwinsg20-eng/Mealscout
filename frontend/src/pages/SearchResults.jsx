@@ -161,7 +161,7 @@ export default function SearchResults() {
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
               <div className="min-w-0">
                 <h1 className="break-words text-[2.5rem] leading-[1.02] text-ms-ink first-letter:uppercase sm:text-6xl">{q || sp.get('category') || 'All dishes'}</h1>
-                <p className="mt-2 text-ms-slate">{data ? `${data.total} ${data.total === 1 ? 'match' : 'matches'} near ${location.label}` : `Looking near ${location.label}…`}</p>
+                <p className="mt-2 text-ms-slate">{data ? `${data.total} ${data.total === 1 ? 'match' : 'matches'} near ${location.label.replace(/^Near /, '')}` : `Looking near ${location.label}…`}</p>
               </div>
               <div className="flex w-full gap-2 sm:w-auto">
                 <button type="button" className="btn-outline min-h-[46px] flex-1 lg:hidden" onClick={() => setShowFilters(true)} aria-haspopup="dialog"><SlidersHorizontal className="h-4 w-4" aria-hidden /> Filters{active ? ` (${active})` : ''}</button>
@@ -178,6 +178,7 @@ export default function SearchResults() {
             <div className="mt-5 space-y-4">
               {data && <AdapterStatus status={data.adapterStatus} />}
               {data && <CoverageNotice coverage={data.coverage} />}
+              {data?.widened && data.results.length > 0 && <Notice tone="warn">Nothing within {data.requestedRadiusKm} km matched, so these are the nearest matches, up to {data.radiusKm} km away.</Notice>}
               {data?.restaurants?.length > 0 && (
                 <div className="flex flex-wrap gap-2" aria-label="Matching restaurants">
                   {data.restaurants.map((r) => (

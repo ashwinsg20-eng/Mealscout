@@ -264,6 +264,9 @@ LOCAL_BRANDS = [
     ("Mithai Mandir", ["desserts", "beverages"], "direct", 0.80, 0.78),
 ]
 
+# Chance that an app kitchen not already on Toing / EatClub / EatSure is also listed there (cross-listing pass).
+CROSS_LIST_PROBABILITY = {"toing": 0.55, "eatclub": 0.45, "eatsure": 0.45}
+
 PLATFORM_PRICE_FACTOR = {"swiggy": (1.00, 1.12), "zomato": (1.00, 1.13), "eatclub": (0.92, 1.02),
                          "eatsure": (0.95, 1.06), "toing": (0.85, 0.95),
                          "direct": (0.75, 0.90)}
@@ -288,6 +291,12 @@ COUPONS = [
     ("DEMO-TGFREE", "toing", "free_delivery", 0, 199, None, False, False, None, "Free delivery above ₹199 (demo)"),
     ("DEMO-SWGOLD", "swiggy", "flat", 75, 399, None, False, False, None, "EXPIRED demo coupon (for testing)"),
 ]
+
+
+def order_url(platform_id: str) -> str:
+    """The app's home page (simulated outlets have no real page)."""
+    url = next(x["url"] for x in PLATFORMS if x["platformId"] == platform_id)
+    return f"https://www.{url.split('//www.')[-1]}/"
 
 
 def slug(s: str) -> str:
@@ -369,7 +378,7 @@ def main(seed: int) -> None:
                 restaurantId=rid, platformId=p, externalId=f"{p}-{rid.lower()}",
                 externalName=f"{brand} ({locality})", rating=rating, totalReviews=reviews,
                 avgPrepMinutes=restaurants[-1]["prepMinutes"] + rng.randint(-3, 5),
-                orderUrl=None if direct else f"https://www.{PLATFORMS[[x['platformId'] for x in PLATFORMS].index(p)]['url'].split('//www.')[-1]}/",
+                orderUrl=None if direct else order_url(p),
                 dataType="simulated", collectedAt=now_iso))
             lo, hi = PLATFORM_PRICE_FACTOR[p]
             for d in menu:
@@ -435,6 +444,51 @@ def main(seed: int) -> None:
                  + extra_rng.sample(new(LOCAL_BRANDS), min(len(new(LOCAL_BRANDS)), extra_rng.randint(2, 3))))
         for brand, cats, house, quality, pfactor in picks:
             add_outlet(extra_rng, brand, cats, house, quality, pfactor, loc)
+
+    # Cross-listing: many kitchens are also on Toing, EatClub and EatSure, so most dishes can be compared on every
+    # app. Appended on its own random stream; prices are re-derived from the kitchen's existing menu price.
+    cross_rng = random.Random(seed + 4000)
+    dish_by_id = {d["dishId"]: d for d in dishes}
+    pl_by_outlet, rows_by_outlet = {}, {}
+    for pl in platform_listings:
+        pl_by_outlet.setdefault(pl["restaurantId"], {})[pl["platformId"]] = pl
+    for row in listings_rows:
+        rows_by_outlet.setdefault((row["Restaurant_ID"], row["Platform"]), []).append(row)
+    for r in list(restaurants):
+        rid = r["restaurantId"]
+        have = pl_by_outlet.get(rid, {})
+        if not have or "direct" in have:
+            continue  # local restaurants stay off the apps
+        src = "swiggy" if "swiggy" in have else "zomato" if "zomato" in have else sorted(have)[0]
+        src_pl, src_rows = have[src], rows_by_outlet[(rid, src)]
+        s_lo, s_hi = PLATFORM_PRICE_FACTOR[src]
+        for p, prob in CROSS_LIST_PROBABILITY.items():
+            if p in have or cross_rng.random() >= prob:
+                continue
+            rating = round(min(4.9, max(3.0, src_pl["rating"] + cross_rng.uniform(-0.2, 0.2))), 1)
+            reviews = max(20, int(src_pl["totalReviews"] * cross_rng.uniform(0.1, 0.5)))
+            platform_listings.append(dict(
+                restaurantId=rid, platformId=p, externalId=f"{p}-{rid.lower()}",
+                externalName=f"{r['name']} ({r['locality']})", rating=rating, totalReviews=reviews,
+                avgPrepMinutes=src_pl["avgPrepMinutes"], orderUrl=order_url(p),
+                dataType="simulated", collectedAt=now_iso))
+            lo, hi = PLATFORM_PRICE_FACTOR[p]
+            rule = CHARGE_RULES[p]
+            pk_lo, pk_hi = PACKAGING_RS[p]
+            for x in src_rows:
+                d = dish_by_id[x["Dish_ID"]]
+                listings_rows.append({
+                    **x,
+                    "Record_ID": f"{p}-{rid}-{d['dishId']}", "Platform": p,
+                    "Dish_Name": d["canonicalName"] if cross_rng.random() > 0.3 else variant_name(cross_rng, d["canonicalName"]),
+                    "Base_Price": round_price(x["Base_Price"] / ((s_lo + s_hi) / 2) * cross_rng.uniform(lo, hi)),
+                    "Delivery_Fee": round(rule["deliveryBasePaise"] / 100, 2),
+                    "Platform_Fee": round(rule["platformFeePaise"] / 100, 2),
+                    "Packaging_Fee": cross_rng.randint(pk_lo, pk_hi) if pk_hi else 0,
+                    "Small_Order_Fee": rule["smallOrderFeePaise"] / 100,
+                    "Rating": rating, "Total_Reviews": reviews,
+                    "Availability": "available" if cross_rng.random() > 0.04 else "unavailable",
+                })
 
     # Price history for ~25% of listings: weekly observations over ~90 days.
     observations = []

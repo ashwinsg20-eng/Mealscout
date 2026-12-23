@@ -37,7 +37,8 @@ const rules = sim('charge_rules.json');
 await C.ChargeRule.bulkWrite(rules.map((r) => ({ updateOne: { filter: { platformId: r.platformId, city: r.city }, update: { $set: r }, upsert: true } })));
 
 const locs = sim('localities.json');
-await C.Locality.bulkWrite(locs.map((l) => ({ updateOne: { filter: { locality: l.locality, city: l.city }, update: { $set: { locality: l.locality, city: l.city, pinCode: l.pinCode, approximate: l.approximate, location: { type: 'Point', coordinates: [l.lng, l.lat] } } }, upsert: true } })));
+// match on the unique key (locality, city, PIN): GeoNames can hold the same locality and city under another PIN
+await C.Locality.bulkWrite(locs.map((l) => ({ updateOne: { filter: { locality: l.locality, city: l.city, pinCode: l.pinCode }, update: { $set: { locality: l.locality, nameLower: l.locality.toLowerCase(), city: l.city, pinCode: l.pinCode, approximate: l.approximate, location: { type: 'Point', coordinates: [l.lng, l.lat] } } }, upsert: true } })));
 
 const dishes = sim('dishes.json');
 await C.Dish.bulkWrite(dishes.map((d) => ({ updateOne: { filter: { dishId: d.dishId }, update: { $set: { dishId: d.dishId, canonicalName: d.canonicalName, normalizedName: normalise(d.canonicalName), description: d.description, ingredients: d.ingredients, category: d.category, cuisine: d.cuisine, foodType: d.foodType, portionSize: d.portionSize, isCombo: d.isCombo } }, upsert: true } })));

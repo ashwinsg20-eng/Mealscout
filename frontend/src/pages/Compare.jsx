@@ -68,6 +68,7 @@ export default function Compare() {
         <div className="space-y-4">
           <Controls {...{ quantity, setQuantity, mode, setMode, weights, setWeights, firstOrder, setFirstOrder, paymentMethod, setPaymentMethod, loading }} />
           {error && <Notice tone="error">{error}</Notice>}
+          {data.widened && <Notice tone="warn">Nothing within {data.requestedRadiusKm} km lists this dish, so these are the nearest outlets that do, up to {data.radiusKm} km away.</Notice>}
           <AdapterStatus status={data.adapterStatus} />
         </div>
         {!data.ranked.length ? (
@@ -162,7 +163,9 @@ function Header({ data }) {
     doc.save(`mealscout-${r.name.replace(/\W+/g, '-').toLowerCase()}.pdf`);
   };
   const best = data.summary.cheapest;
-  const apps = data.summary.platformsCovered.length;
+  // "Direct from restaurant" is not an app, so it is counted separately
+  const apps = data.summary.platformsCovered.filter((p) => !PLATFORMS[p]?.offApp).length;
+  const local = data.summary.platformsCovered.some((p) => PLATFORMS[p]?.offApp);
   return (
     <header className="ms-marble relative overflow-hidden">
       <div className="container-wide grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 pb-8 pt-4 sm:pb-12 sm:pt-8 lg:grid-cols-[1.15fr_1fr]">
@@ -175,7 +178,7 @@ function Header({ data }) {
           <h1 className="text-[2.5rem] leading-[1.02] text-ms-ink sm:text-6xl xl:text-7xl">{r.name}</h1>
           <p className="mt-3 flex items-start gap-2 text-ms-slate sm:text-lg">
             <span className="pt-1"><DietDot type={r.foodType} /></span>
-            <span><span className="capitalize">{r.cuisine}</span>, {r.portionSize} portion{r.isCombo ? ', combo' : ''}. {data.summary.optionCount} {data.summary.optionCount === 1 ? 'price' : 'prices'} on {apps} {apps === 1 ? 'app' : 'apps'} within {data.radiusKm} km of {data.location.label}.</span>
+            <span><span className="capitalize">{r.cuisine}</span>, {r.portionSize} portion{r.isCombo ? ', combo' : ''}. {data.summary.optionCount} {data.summary.optionCount === 1 ? 'price' : 'prices'} on {apps} {apps === 1 ? 'app' : 'apps'}{local ? ' and from local restaurants' : ''} within {data.radiusKm} km of {data.location.label.replace(/^Near /, '')}.</span>
           </p>
           {best && (
             <p className="mt-6">

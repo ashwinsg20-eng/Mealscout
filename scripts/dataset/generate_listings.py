@@ -33,12 +33,14 @@ IND = ROOT / "datasets" / "india"
 GEN_VERSION = "india-v1"
 MODES = {"small": 10_000, "medium": 100_000, "large": 500_000}
 MODE_CITY_LIMIT = {"small": 60, "medium": 450, "large": 1500}
+# Chance per city tier that an outlet is on each app. Toing, EatClub and EatSure are set high enough that most
+# dishes can be compared on every app in the larger cities (simulated coverage, not real market share).
 PLATFORMS = {
     "swiggy": {"url": "https://www.swiggy.com", "markup": (1.00, 1.12), "tiers": {"metro": .9, "tier1": .85, "tier2": .75, "tier3": .55, "town": .35}},
     "zomato": {"url": "https://www.zomato.com", "markup": (1.00, 1.12), "tiers": {"metro": .9, "tier1": .85, "tier2": .75, "tier3": .5, "town": .3}},
-    "eatsure": {"url": "https://www.eatsure.com", "markup": (0.96, 1.06), "tiers": {"metro": .18, "tier1": .1, "tier2": 0, "tier3": 0, "town": 0}},
-    "eatclub": {"url": "https://www.eatclub.in", "markup": (0.92, 1.02), "tiers": {"metro": .15, "tier1": .06, "tier2": 0, "tier3": 0, "town": 0}},
-    "toing": {"url": "https://www.toing.in", "markup": (0.88, 0.98), "tiers": {"metro": .2, "tier1": .08, "tier2": 0, "tier3": 0, "town": 0}},
+    "eatsure": {"url": "https://www.eatsure.com", "markup": (0.96, 1.06), "tiers": {"metro": .55, "tier1": .4, "tier2": .2, "tier3": .05, "town": 0}},
+    "eatclub": {"url": "https://www.eatclub.in", "markup": (0.92, 1.02), "tiers": {"metro": .5, "tier1": .35, "tier2": .15, "tier3": 0, "town": 0}},
+    "toing": {"url": "https://www.toing.in", "markup": (0.88, 0.98), "tiers": {"metro": .6, "tier1": .45, "tier2": .25, "tier3": .1, "town": 0}},
 }
 TIER_PRICE = {"metro": 1.22, "tier1": 1.1, "tier2": 1.0, "tier3": 0.9, "town": 0.82}
 SOUTH = {"KA", "TN", "KL", "AP", "TG", "PY", "LD"}

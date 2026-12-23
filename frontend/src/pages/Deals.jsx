@@ -297,7 +297,7 @@ function Discover({ tabs, sp, setSp }) {
                 activeKeys.length > 0 ? (
                   <EmptyState title="Nothing matches these filters">Try another search, a higher budget, or clear a filter.<div><button type="button" className="btn-outline mt-3" onClick={reset}>Clear all filters</button></div></EmptyState>
                 ) : (
-                  <EmptyState title="No restaurant prices here yet">MealScout shows only prices from its own sources, and none are available for {location.label} right now. Try another location, or plan a meal in Cook Yourself.</EmptyState>
+                  <EmptyState title="No restaurant prices here yet">MealScout shows only prices from its own sources, and none are available for {location.label.replace(/^Near /, '')} right now. Try another location, or plan a meal in Cook Yourself.</EmptyState>
                 )
               ) : (
                 <div className={GRID}>{dishes.map((d) => <ExploreDealCard key={d.listingId} d={d} showSpread={f.sort === 'savings'} />)}</div>

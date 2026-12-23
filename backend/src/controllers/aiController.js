@@ -22,7 +22,7 @@ export async function aiExplain(req, res) {
   // Never trusts client-supplied numbers: the comparison is recomputed server-side, then explained.
   const origin = await resolveLocation(req.body.location || {});
   const c = await compareDish({ dishId: String(req.body.dishId || ''), restaurantId: req.body.restaurantId, origin, quantity: Number(req.body.quantity) || 1, user: req.user, includeAlternatives: false });
-  res.json({ explanation: c.explanation, summary: c.summary });
+  res.json({ explanation: c.explanation, summary: c.summary, radiusKm: c.radiusKm, widened: c.widened, requestedRadiusKm: c.requestedRadiusKm });
 }
 
 export async function aiAlternatives(req, res) {

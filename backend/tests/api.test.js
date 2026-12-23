@@ -859,3 +859,89 @@ test('AI assistant tools: every tool answers from MealScout data; links are plat
   assert.equal(safeOrderUrl('http://www.swiggy.com/x', 'swiggy'), null);
   assert.equal(safeOrderUrl('javascript:alert(1)', 'zomato'), null);
 });
+
+// 7.4 km north of the Nerul fixtures: nothing within the default 7 km, so the comparison widens to 12 km, and the
+// outlets found are still inside the test apps' 8 km delivery radius.
+const far = { lat: 19.1, lng: 73.035 };
+
+test('compare widens to the nearest outlets when none in range list the dish, and says so', { skip }, async () => {
+  const c = new Client();
+  const r = await c.post('/compare', { dishId: 'D001', location: far, quantity: 1 });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.widened, true);
+  assert.equal(r.data.requestedRadiusKm, 7);
+  assert.equal(r.data.radiusKm, 12);
+  assert.ok(r.data.ranked.length >= 3, JSON.stringify(r.data.excluded?.map((o) => o.excludedReason)));
+  const d = r.data.outlets.map((g) => g.distanceKm);
+  assert.deepEqual(d, [...d].sort((a, b) => a - b), 'outlets are nearest first');
+  const near = await c.post('/compare', { dishId: 'D001', location: loc, quantity: 1 });
+  assert.equal(near.data.widened, false);
+  assert.equal(near.data.radiusKm, 7);
+});
+
+test('compare does not widen into outlets that cannot deliver: it answers for the radius asked for', { skip }, async () => {
+  // ~30 km away: the outlets lie inside the widest step but beyond every app's delivery radius
+  const r = await new Client().post('/compare', { dishId: 'D001', location: { lat: 19.3, lng: 73.03 }, quantity: 1 });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.ranked.length, 0);
+  assert.equal(r.data.widened, false);
+  assert.equal(r.data.radiusKm, 7);
+});
+
+test('compare widens past outlets whose dish is out of stock', { skip }, async () => {
+  const C = await import('../src/models/catalog.js');
+  const { importListingRows } = await import('../src/services/importService.js');
+  // an out-of-stock D001 at R5 right at the far point, an in-stock D001 at R1 7.4 km away
+  await importListingRows([{ ...row({ id: 'oos', p: 'zomato', r: 'R5', rn: 'Sold Out Kitchen', d: 'D001', dn: 'Chicken Dum Biryani', price: 229, lat: 19.1, lng: 73.035 }), Availability: 'unavailable' }]);
+  const r = await new Client().post('/compare', { dishId: 'D001', location: far, quantity: 1 });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.widened, true);
+  assert.ok(r.data.ranked.some((o) => o.restaurantId === 'R1' && o.available));
+  await C.MenuListing.deleteMany({ restaurantId: 'R5' });
+  await C.PlatformListing.deleteMany({ restaurantId: 'R5' });
+  await C.Restaurant.deleteMany({ restaurantId: 'R5' });
+});
+
+test('search widens to the nearest matches when nothing in range matches', { skip }, async () => {
+  const c = new Client();
+  // Chicken Dum Biryani is only sold at R1 (7.4 km); R2 (6.7 km) sells a different chicken biryani
+  const r = await c.get(`/foods/search?q=chicken%20dum%20biryani&lat=${far.lat}&lng=${far.lng}`);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.widened, true);
+  assert.equal(r.data.requestedRadiusKm, 7);
+  assert.ok(r.data.results.some((x) => x.dishId === 'D001' && x.matchType === 'match'));
+  const near = await c.get('/foods/search?q=chicken%20dum%20biryani&locality=Nerul');
+  assert.ok(!near.data.widened);
+});
+
+test('direct channel: a local restaurant on no app is compared, with no rating and no order link', { skip }, async () => {
+  const C = await import('../src/models/catalog.js');
+  await C.Platform.create({ platformId: 'direct', name: 'Direct from restaurant' });
+  await C.ChargeRule.create({ platformId: 'direct', deliveryBasePaise: 2000, deliveryPerKmPaise: 1000, platformFeePaise: 0, smallOrderFeePaise: 0, smallOrderThresholdPaise: 0, taxRatePct: 5, maxServiceKm: 3, dataType: 'simulated' });
+  const { importListingRows } = await import('../src/services/importService.js');
+  const imp = await importListingRows([{ ...row({ id: 'd1', p: 'direct', r: 'R9', rn: 'Gali Biryani Ghar', d: 'D001', dn: 'Chicken Dum Biryani', price: 199, pack: 0 }), Rating: '', Total_Reviews: '' }]);
+  assert.equal(imp.accepted, 1, JSON.stringify(imp.rejects));
+  const r = await new Client().post('/compare', { dishId: 'D001', location: loc, quantity: 1 });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  const d = r.data.ranked.find((o) => o.platformId === 'direct');
+  assert.ok(d, 'direct option is ranked');
+  assert.equal(d.rating, null);
+  assert.ok(!d.orderUrl);
+  assert.ok(d.missingMetrics.includes('rating'));
+  assert.ok(r.data.summary.platformsCovered.includes('direct'));
+});
+
+test('a covered MealScout locality wins over a same-name gazetteer place elsewhere in India', { skip }, async () => {
+  const C = await import('../src/models/catalog.js');
+  await C.Locality.create([
+    { locality: 'Kalyan', nameLower: 'kalyan', city: 'Patiala', state: 'Punjab', pinCode: '147005', localityId: 'IN-147005-kalyan', cityId: 'C1', coordinateQuality: 'matched', datasetTag: 'india-v1', location: { type: 'Point', coordinates: [76.3516, 30.2803] } },
+    // the India seed can $set a GeoNames localityId onto a demo locality; it still counts as MealScout's own
+    { locality: 'Kalyan', nameLower: 'kalyan', city: 'Kalyan', pinCode: '421301', localityId: 'IN-421301-kalyan', location: { type: 'Point', coordinates: [73.1355, 19.2437] } },
+    { locality: 'Divad', nameLower: 'divad', city: 'Koregaon', pinCode: '415509', localityId: 'IN-415509-divad', cityId: 'C2', coordinateQuality: 'matched', datasetTag: 'india-v1', location: { type: 'Point', coordinates: [74.1735, 17.6661] } },
+    { locality: 'Diva', nameLower: 'diva', city: 'Thane', pinCode: '400612', location: { type: 'Point', coordinates: [73.0435, 19.1876] } },
+  ]);
+  const { resolveLocation } = await import('../src/services/locationService.js');
+  assert.equal((await resolveLocation({ locality: 'Kalyan' })).city, 'Kalyan');
+  assert.equal((await resolveLocation({ locality: 'Diva' })).locality, 'Diva');
+  assert.equal((await resolveLocation({ locality: 'Kalyan, Patiala' })).city, 'Patiala', 'naming the city still picks that one');
+});

@@ -4,6 +4,10 @@
 > 100,019 listings). Current counts are in [DATASET_COVERAGE_REPORT.md](DATASET_COVERAGE_REPORT.md); tests, validation,
 > new latency numbers and limitations are in [DATASET_VALIDATION_REPORT.md](DATASET_VALIDATION_REPORT.md). The figures
 > below are the 8 Dec 2026 measurements and are kept for reference.
+>
+> **23 Dec 2026:** Toing, EatClub and EatSure coverage was raised so most dishes compare across all five apps. Medium
+> is now 3,954 outlets and 100,024 listings (Toing 1,416, EatSure 1,200 and EatClub 1,020 outlets, up from 291, 297
+> and 227).
 
 - **Measured:** 8 Dec 2026, on the local development database seeded in **Medium** mode.
 - **Hardware:** Windows 11 laptop, 12 logical CPUs, 15.7 GB RAM; MongoDB in `mongodb-memory-server`.

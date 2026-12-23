@@ -131,7 +131,7 @@ export async function cookVsOrder(key, body, { origin, radiusKm, user }) {
   for (const v of variants) {
     const per = servingsPerOrderUnit(v.portionSize, r.category);
     const quantity = Math.min(50, Math.max(1, Math.ceil(input.servings / per - 1e-9)));
-    const cmp = await compareDish({ dishId: v.dishId, origin, ...(radiusKm ? { radiusKm } : {}), quantity, user, includeAlternatives: false });
+    const cmp = await compareDish({ dishId: v.dishId, origin, ...(radiusKm ? { radiusKm } : {}), quantity, user, includeAlternatives: false, widen: false });
     const options = cmp.ranked.filter((o) => o.available && o.complete);
     const cheapest = options.sort((a, b) => a.finalPaise - b.finalPaise)[0];
     checked.push({ dishId: v.dishId, name: v.name, quantity, servingsPerUnit: per, options: options.length });

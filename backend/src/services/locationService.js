@@ -37,11 +37,17 @@ export async function geocode(query, { limit = 10 } = {}) {
   return out;
 }
 
+// MealScout's own hand-placed localities (the covered areas). The India seed may $set a GeoNames localityId onto
+// them, but it writes datasetTag only on insert, so a locality without datasetTag is always one of ours.
+const isCurated = (l) => !l.datasetTag;
+
 function rank(hits, place) {
-  // exact name first, then localities attached to a town/city, better coordinates, then alphabetical
+  // exact name first; among same-name places MealScout's covered localities first (so "Kalyan" is Kalyan, Thane
+  // district, not Kalyan, Patiala); then localities attached to a town/city, better coordinates, then alphabetical
   return hits.sort(
     (a, b) =>
       ((a.nameLower || a.locality.toLowerCase()) === place ? 0 : 1) - ((b.nameLower || b.locality.toLowerCase()) === place ? 0 : 1) ||
+      (isCurated(a) ? 0 : 1) - (isCurated(b) ? 0 : 1) ||
       (a.cityId || !a.datasetTag ? 0 : 1) - (b.cityId || !b.datasetTag ? 0 : 1) ||
       (QUALITY_RANK[a.coordinateQuality] ?? 2) - (QUALITY_RANK[b.coordinateQuality] ?? 2) ||
       a.locality.localeCompare(b.locality),
