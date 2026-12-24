@@ -4,32 +4,77 @@
   "installCommand": "npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
-  "regions": ["bom1"],
+  "regions": [
+    "bom1"
+  ],
   "functions": {
-    "api/index.mjs": { "maxDuration": 60 },
+    "api/index.mjs": {
+      "maxDuration": 60
+    },
     "api/aiservice.py": {
       "maxDuration": 60,
       "excludeFiles": "{frontend/**,backend/**,datasets/**,extension/**,scripts/**,documentation/**,deploy/**,backups/**,logs/**,ai-service/tests/**,ai-service/app/evaluation/**,**/node_modules/**,**/__pycache__/**,*.md}"
     }
   },
   "rewrites": [
-    { "source": "/_ai/:path*", "destination": "/api/aiservice" },
-    { "source": "/api/:path*", "destination": "/api/index" },
-    { "source": "/((?!api/|_ai/).*)", "destination": "/index.html" }
+    {
+      "source": "/_ai/:path*",
+      "destination": "/api/aiservice"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!api/|_ai/).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
       ]
     },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/((?!api/|_ai/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-FAKj4fp4Uly38aIvcMxtmxZaDE4TvA8N+DWB6NXrxPE=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com https://accounts.google.com; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ],
   "crons": [
-    { "path": "/api/internal/cron/alerts", "schedule": "30 3 * * *" },
-    { "path": "/api/internal/cron/maintenance", "schedule": "0 21 * * *" }
+    {
+      "path": "/api/internal/cron/alerts",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/internal/cron/maintenance",
+      "schedule": "0 21 * * *"
+    }
   ]
 }

@@ -106,6 +106,8 @@ const evaluate = async (expression) => (await send('Runtime.evaluate', { express
 let problems = [];
 const reqUrls = new Map();
 listeners.push((m) => {
+  // the browser reports Content-Security-Policy blocks through the Log domain, not the page console
+  if (m.method === 'Log.entryAdded' && /Content Security Policy|Refused to (load|execute|apply|connect|frame)/i.test(m.params.entry.text)) problems.push(`CSP: ${m.params.entry.text.slice(0, 200)}`);
   if (m.method === 'Runtime.exceptionThrown') problems.push(`JS exception: ${m.params.exceptionDetails.exception?.description?.split('\n')[0] || m.params.exceptionDetails.text}`);
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push(`console.error: ${m.params.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 200)}`);
   if (m.method === 'Network.requestWillBeSent') reqUrls.set(m.params.requestId, m.params.request.url);
@@ -121,6 +123,7 @@ listeners.push((m) => {
 });
 await send('Page.enable');
 await send('Runtime.enable');
+await send('Log.enable');
 await send('Network.enable');
 
 async function open(path, { settle = 2500 } = {}) {
