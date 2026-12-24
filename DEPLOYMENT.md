@@ -1,6 +1,6 @@
 # MealScout: Deployment Guide
 
-**Current target (24 Dec 2026): Vercel, free Hobby plan, plus MongoDB Atlas M0 (free).** See §0. Sections 1–9 describe the earlier Docker/VM options, kept for reference.
+**Live (24 Dec 2026): https://mealscout-seven.vercel.app** on Vercel (free Hobby plan, project `mealscout`, connected to this GitHub repository; production branch `main`) with MongoDB Atlas M0 (free, Mumbai). See §0. Sections 1–9 describe the earlier Docker/VM options, kept for reference.
 
 ## 0. Vercel (one project, one domain)
 
@@ -20,6 +20,11 @@
 - Rate limits and caches are per function instance, which is weaker than on a single server.
 - The first request after a quiet period is slower (cold start). The first OCR call loads the model, which takes a few seconds.
 - Hobby is for personal, non-commercial use.
+
+**Verified on the live site (24 Dec 2026):** the live API suite (`LIVE_API=https://mealscout-seven.vercel.app/api LIVE_ORIGIN=https://mealscout-seven.vercel.app npm run test:live`, 19 pass, the admin test skipped without admin credentials) and the browser suite (`node scripts/e2e/ui-smoke.mjs --base https://mealscout-seven.vercel.app --bills <dir>`, every page in light/dark on phone, tablet and desktop, the flows, the PWA checks).
+With email switched on, the live suite creates its two `@example.test` accounts directly in the database named by `MONGODB_URI`: point it at Atlas for a production run, or they land in your local database.
+
+**Known limits on the free plans:** the 4.5 MB request limit (bill images are shrunk in the browser); daily-only cron jobs, so price alerts are checked once a day; per-instance rate limits and caches; cold starts (the first AI/OCR call after a quiet period takes a few seconds); the Atlas cluster accepts connections from anywhere (`0.0.0.0/0`), protected by its user and password; Hobby is for personal, non-commercial use.
 
 **Future updates:** push to `main` and Vercel builds and deploys automatically (the project is connected to the GitHub repository). Every other branch gets a preview URL. To change a setting, edit the environment variable in Vercel and redeploy. To reseed the hosted data, run `npm run seed` and `node scripts/dataset/seed_india.mjs --mode medium` with `MONGODB_URI` pointing at Atlas. They update the demo and India dataset records (seed_db also replaces the demo generator's own simulated price history). `--fresh` (seed_db) and `--prune` (seed_india) remove more catalogue data, so leave them off. Neither script touches user accounts.
 
