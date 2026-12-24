@@ -121,6 +121,7 @@ test('compare: every bill adds up (item + delivery + fees + packaging + tax − 
   assert.equal(r.data.dataMode, 'demo');
   const p = await guest('GET', '/platforms');
   for (const pl of p.data.platforms || p.data) {
+    if ((pl.platformId || pl.id) === 'direct') continue; // local restaurants on no app have no official website
     const url = pl.website || pl.url;
     assert.ok(url && new URL(url).hostname.endsWith(OFFICIAL[pl.platformId || pl.id]), `official domain for ${pl.platformId}`);
   }
@@ -328,8 +329,9 @@ test('security: NoSQL operator injection, CSRF, CORS and rate-limit headers', as
   assert.equal(noCsrf.status, 403);
   const evil = await fetch(API + '/health', { headers: { Origin: 'https://evil.example' } });
   assert.notEqual(evil.headers.get('access-control-allow-origin'), 'https://evil.example');
-  const ok = await fetch(API + '/health', { headers: { Origin: 'http://localhost:5173' } });
-  assert.equal(ok.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+  const origin = process.env.LIVE_ORIGIN || 'http://localhost:5173'; // the website's own origin (FRONTEND_ORIGINS)
+  const ok = await fetch(API + '/health', { headers: { Origin: origin } });
+  assert.equal(ok.headers.get('access-control-allow-origin'), origin);
   const rl = await fetch(API + '/foods/categories');
   assert.ok(rl.headers.get('ratelimit') || rl.headers.get('ratelimit-policy'), 'rate-limit headers present');
 });

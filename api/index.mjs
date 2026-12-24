@@ -10,7 +10,25 @@ import { loadCatalog } from '../backend/src/services/catalogService.js';
 const app = createApp();
 let ready = null;
 
+// The vercel.json rewrite (/api/:path* -> /api/index) appends the captured segment as ?path=...; the API's strict
+// query validation would reject it. Remove it only when it is exactly that echo of the request path.
+function dropRewriteParam(req) {
+  const q = req.url.indexOf('?');
+  if (q < 0) return;
+  const params = new URLSearchParams(req.url.slice(q + 1));
+  const pathname = req.url.slice(0, q);
+  const echoed = params.getAll('path');
+  if (!echoed.length) return;
+  const rest = pathname.replace(/^\/api\/?/, '');
+  if (echoed.length === 1 && (echoed[0] === rest || decodeURIComponent(rest) === echoed[0])) {
+    params.delete('path');
+    const qs = params.toString();
+    req.url = pathname + (qs ? `?${qs}` : '');
+  }
+}
+
 export default async function handler(req, res) {
+  dropRewriteParam(req);
   ready ??= (async () => {
     await connectDB(env.MONGODB_URI);
     await loadCatalog({ syncAI: false });
