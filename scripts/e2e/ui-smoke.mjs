@@ -81,10 +81,23 @@ ws.addEventListener('message', (e) => {
     pending.delete(m.id);
   } else if (m.method) listeners.forEach((l) => l(m));
 });
+// If Chrome exits or stops answering, fail loudly instead of waiting forever on a reply.
+let closing = false;
+const fail = (why) => {
+  if (closing) return;
+  console.error(`✖ browser: ${why}`);
+  process.exit(2);
+};
+ws.addEventListener('close', () => fail('Chrome closed the DevTools connection (it exited or crashed)'));
+chrome.on('exit', (code) => fail(`Chrome exited (code ${code})`));
 const send = (method, params = {}) =>
   new Promise((resolve, reject) => {
     const id = ++seq;
-    pending.set(id, (m) => (m.error ? reject(new Error(`${method}: ${m.error.message}`)) : resolve(m.result)));
+    const timer = setTimeout(() => fail(`no reply to ${method} within 90 s`), 90_000);
+    pending.set(id, (m) => {
+      clearTimeout(timer);
+      m.error ? reject(new Error(`${method}: ${m.error.message}`)) : resolve(m.result);
+    });
     ws.send(JSON.stringify({ id, method, params }));
   });
 const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
@@ -364,6 +377,7 @@ if (PWA) {
 }
 
 ws.close();
+closing = true;
 chrome.kill();
 await sleep(300);
 try {
