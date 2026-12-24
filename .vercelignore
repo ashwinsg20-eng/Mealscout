@@ -3,7 +3,6 @@ backups/
 logs/
 backend/.local-mongo-data/
 backend/dev-mailbox.log
-datasets/india/generated/
 frontend/dist/
 **/node_modules/
 **/.venv/
@@ -11,3 +10,7 @@ frontend/dist/
 **/.env
 **/.env.*
 !**/.env.example
+# The app reads its data from MongoDB, never from these files at run time
+datasets/
+extension/
+.claude/
