@@ -9,7 +9,7 @@
 | Website (React PWA) | Static files from `frontend/dist` | `vercel.json` build settings; every non-API path falls back to `index.html`, so refreshing any page works |
 | API (Express) | Node.js Function | `api/index.mjs` (rewrites `/api/*`). Same origin as the website, so the login cookies work |
 | AI service (FastAPI: matching + OCR) | Python Function | `api/aiservice.py` (rewrites `/_ai/*`). Packages in the root `requirements.txt`, about 424 MB on Linux, under Vercel's 500 MB Python limit (scikit-learn was replaced by an identical numpy TF-IDF to fit) |
-| Scheduled jobs | Vercel Cron | `/api/internal/cron/alerts` every 15 min, `/api/internal/cron/maintenance` daily (21:00 UTC = 02:30 IST) |
+| Scheduled jobs | Vercel Cron | `/api/internal/cron/alerts` daily at 03:30 UTC (09:00 IST), `/api/internal/cron/maintenance` daily at 21:00 UTC (02:30 IST). The free Hobby plan allows only daily cron jobs, so price alerts are checked once a day instead of every 15 minutes |
 | Database | MongoDB Atlas M0 (512 MB) | `MONGODB_URI`. Network access must allow `0.0.0.0/0` (Vercel has no fixed IPs) |
 
 **Environment variables (Vercel → Project → Settings → Environment Variables, Production):**

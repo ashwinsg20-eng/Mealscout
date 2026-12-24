@@ -28,7 +28,7 @@
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ],
   "crons": [
-    { "path": "/api/internal/cron/alerts", "schedule": "*/15 * * * *" },
+    { "path": "/api/internal/cron/alerts", "schedule": "30 3 * * *" },
     { "path": "/api/internal/cron/maintenance", "schedule": "0 21 * * *" }
   ]
 }
