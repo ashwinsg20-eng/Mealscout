@@ -276,6 +276,12 @@ if (BILLS) {
   await evaluate(`[...document.querySelectorAll('input[type="checkbox"]')].find((c) => /match my bill/.test(c.closest('label')?.innerText || '')).click(); true`);
   await clickText('/Compare across 5 platforms/');
   if (!(await waitFor(`/simulated/i.test(document.body.innerText) && /₹/.test(document.body.innerText) && !/These details match my bill/.test(document.body.innerText)`, 45000))) problems.push('no comparison result after confirming');
+  if (!(await waitFor(`/Cheapest deal for each dish/.test(document.body.innerText) && /Lowest cost/i.test(document.body.innerText)`, 10000))) problems.push('no per-dish cheapest deals in the bill result');
+  if (SHOTS) {
+    await evaluate(`document.getElementById('bs-item-deals')?.scrollIntoView({ block: 'start', behavior: 'instant' }); true`);
+    await new Promise((r) => setTimeout(r, 800));
+    writeFileSync(join(SHOTS, 'bill-item-deals.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+  }
   // drag & drop a second bill onto the drop zone
   await open('/cart');
   const b64 = readFileSync(join(BILLS, 'zomato_single.png')).toString('base64');

@@ -6,6 +6,9 @@ import BillBreakdown from '../BillBreakdown.jsx';
 import { inr, platformName } from '../../utils/format.js';
 import { useAnimatedNumber } from '../../hooks/useMotion.js';
 
+// The location label may already start with “Near …”; the text around it supplies “near”.
+const placeLabel = (l) => (l ? l.replace(/^near\s+/i, '') : 'you');
+
 const SEG_COLOR = { food: '#287A4D', delivery: '#FF641E', platform: '#D9A441', packaging: '#9DBF9F', taxes: '#163D2B', other: '#9C978A' };
 const SEG_TEXT = {
   food: 'What the restaurant charged for the dishes.',
@@ -32,8 +35,10 @@ export default function BillAnalysis({ result, bill, onSave, saveState, signedIn
         <YourBill r={r} bill={bill} />
         <MoneyGoes b={r.breakdown} />
       </div>
+      {!r.options?.length && <ItemDeals r={r} />}
       <Matches matches={r.matches} />
       <Alternatives r={r} bill={bill} />
+      {r.options?.length > 0 && <ItemDeals r={r} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
         <Health h={r.health} />
         <Cook c={r.cook} finalPaise={bill.finalPaise} />
@@ -95,7 +100,10 @@ function Verdict({ r, bill }) {
   return (
     <section className="ms-bs-card ms-bs-in-anim p-5" aria-labelledby="bs-verdict">
       <h2 id="bs-verdict" className="text-2xl font-bold text-[#163D2B] dark:text-sage">We couldn’t compare this whole order</h2>
-      <p className="mt-1 text-sm text-ms-slate">MealScout only compares like-for-like baskets, so no savings are claimed. The reasons are below; you can edit the bill and try again.</p>
+      <p className="mt-1 text-sm text-ms-slate">
+        MealScout only compares like-for-like baskets, so no savings are claimed for the whole order. The reasons are below; you can edit the bill and try again.
+        {r.itemDeals?.some((d) => d.deals.length) && ' The cheapest nearby deal for each dish is listed below.'}
+      </p>
     </section>
   );
 }
@@ -269,7 +277,7 @@ function Alternatives({ r, bill }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="bs-alts" className="text-2xl font-bold">Same basket on other platforms</h2>
         <span className="text-[13px] text-ms-slate">
-          {r.optionsTotal} option{r.optionsTotal === 1 ? '' : 's'} · {r.restaurantsCovering} restaurant{r.restaurantsCovering === 1 ? '' : 's'} near {r.location?.label || 'you'} · simulated prices
+          {r.optionsTotal} option{r.optionsTotal === 1 ? '' : 's'} · {r.restaurantsCovering} restaurant{r.restaurantsCovering === 1 ? '' : 's'} near {placeLabel(r.location?.label)} · simulated prices
         </span>
       </div>
       <ul className="mt-3 space-y-2">
@@ -320,6 +328,85 @@ function Alternatives({ r, bill }) {
             </li>
           );
         })}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- cheapest deal for each dish ---------- */
+function ItemDeals({ r }) {
+  const [open, setOpen] = useState(null);
+  const rows = (r.itemDeals || []).filter((d) => d.matchType !== 'none');
+  if (!rows.some((d) => d.deals.length)) return null;
+  return (
+    <section className="ms-bs-card ms-bs-in-anim p-4 sm:p-5" aria-labelledby="bs-item-deals">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="bs-item-deals" className="text-2xl font-bold">Cheapest deal for each dish</h2>
+        <span className="text-[13px] text-ms-slate">near {placeLabel(r.location?.label)} · simulated prices</span>
+      </div>
+      <p className="mt-1 text-sm text-ms-slate">
+        Each dish priced on its own as a separate order, including delivery, fees, taxes and the best eligible coupon.
+        {r.itemDealsTotalPaise != null && <> Ordering each dish from its cheapest option comes to <strong>{inr(r.itemDealsTotalPaise)}</strong> in total (separate deliveries).</>}
+      </p>
+      <ul className="mt-3 space-y-4">
+        {rows.map((row) => (
+          <li key={row.forItem}>
+            <p className="text-sm font-bold">
+              {row.quantity}× {row.forItem}
+              {row.linePaise != null && <span className="ml-2 font-normal text-ms-slate">you paid {inr(row.linePaise)} for the dish</span>}
+            </p>
+            {row.widened && row.deals.length > 0 && <p className="mt-0.5 text-[13px] text-ms-slate">Not sold near you, so these are the nearest outlets, within {row.radiusKm} km.</p>}
+            {!row.deals.length ? (
+              <p className="mt-1 text-[13px] text-ms-slate">No restaurant in the dataset within {row.radiusKm || 30} km has this dish available right now.</p>
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {row.deals.map((d, idx) => {
+                  const key = `${row.forItem}|${d.restaurantId}|${d.platformId}`;
+                  const isOpen = open === key;
+                  return (
+                    <li key={key} className={`rounded-2xl border p-3 ${idx === 0 ? 'border-[#9DBF9F] bg-[#FCFBF6] dark:border-[#4F7A5D] dark:bg-white/5' : 'border-ms-border'}`}>
+                      <div className="flex items-start gap-3">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <PlatformBadge id={d.platformId} />
+                            {idx === 0 && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[13px] font-bold uppercase text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">Lowest cost</span>}
+                            {!d.exact && <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[13px] font-bold uppercase text-orange-700 dark:bg-orange-500/10 dark:text-orange-300">Similar dish</span>}
+                          </div>
+                          <p className="mt-1 truncate text-sm font-semibold">{d.restaurantName}</p>
+                          <p className="text-[13px] text-ms-slate">{d.dishName} · dish {inr(d.itemPaise)}</p>
+                          <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-ms-slate">
+                            <span className="flex items-center gap-0.5"><MapPin className="h-3 w-3" aria-hidden />{d.distanceKm} km</span>
+                            {d.etaMinutes && <span className="flex items-center gap-0.5"><Clock className="h-3 w-3" aria-hidden />~{d.etaMinutes} min</span>}
+                            {d.rating && <span className="flex items-center gap-0.5"><Star className="h-3 w-3" aria-hidden />{d.rating}</span>}
+                            {d.coupon && <span>coupon {d.coupon}</span>}
+                          </p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <p className="text-lg font-bold tabular-nums">{inr(d.finalPaise)}</p>
+                          <p className="text-[13px] text-ms-slate">delivered</p>
+                          {d.itemSavingsPaise != null && (
+                            <p className={`text-[13px] font-semibold ${d.itemSavingsPaise > 0 ? 'text-[#1F6B41] dark:text-[#DCE7D5]' : 'text-ms-slate'}`}>
+                              {d.itemSavingsPaise > 0 ? `dish ${inr(d.itemSavingsPaise)} cheaper` : d.itemSavingsPaise < 0 ? `dish ${inr(-d.itemSavingsPaise)} dearer` : 'same dish price'}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <button type="button" className="mt-2 flex items-center gap-1 text-[13px] font-semibold text-[#287A4D] dark:text-sage" onClick={() => setOpen(isOpen ? null : key)} aria-expanded={isOpen}>
+                        {isOpen ? 'Hide details' : 'Bill & link'} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
+                      </button>
+                      {isOpen && (
+                        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                          <div className="text-[13px]"><BillBreakdown bill={d.bill} compact /></div>
+                          <div><VisitButton alt={d} light /></div>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </li>
+        ))}
       </ul>
     </section>
   );

@@ -129,7 +129,7 @@ export default function BillScanner() {
     try {
       await ensureCsrf().catch(() => {});
       const { data } = await api.post('/bills/compare', { bill: confirmedBill, confirmed: true, location: locParams(location) }, { signal: c.signal, timeout: 60000 });
-      mark('search', 'done', `${data.optionsTotal} platform option${data.optionsTotal === 1 ? '' : 's'} at ${data.restaurantsCovering} restaurant${data.restaurantsCovering === 1 ? '' : 's'} near ${data.location?.label || 'you'}`);
+      mark('search', 'done', `${data.optionsTotal} platform option${data.optionsTotal === 1 ? '' : 's'} at ${data.restaurantsCovering} restaurant${data.restaurantsCovering === 1 ? '' : 's'} near ${(data.location?.label || 'you').replace(/^near\s+/i, '')}`);
       mark('analysis', 'done');
       setBill(confirmedBill);
       setResult(data);

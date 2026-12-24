@@ -23,11 +23,11 @@ const marketCache = new TTLCache({ ttlMs: 60_000, max: 50 });
 /* Market                                                                                     */
 /* ------------------------------------------------------------------------------------------ */
 
-export async function loadMarket(origin) {
-  const key = `${origin.lat.toFixed(4)},${origin.lng.toFixed(4)}`;
+export async function loadMarket(origin, radiusKm = RADIUS_KM) {
+  const key = `${origin.lat.toFixed(4)},${origin.lng.toFixed(4)}|${radiusKm}`;
   const hit = marketCache.get(key);
   if (hit) return hit;
-  const nearby = await nearbyRestaurants(origin, RADIUS_KM);
+  const nearby = await nearbyRestaurants(origin, radiusKm);
   const catalog = await getCatalog();
   const { listings, status } = await fanOut({ restaurants: nearby });
   const idx = new Map();
@@ -50,7 +50,7 @@ export async function loadMarket(origin) {
     }
   }
   const platformIds = [...new Set(status.filter((s) => s.status === 'ok').map((s) => s.platformId))];
-  return marketCache.set(key, { idx, restaurants, catalog, platformIds, status });
+  return marketCache.set(key, { idx, restaurants, catalog, platformIds, status, radiusKm });
 }
 
 export function makePriceOrder(market, dishName, user) {

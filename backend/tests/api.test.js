@@ -914,6 +914,40 @@ test('search widens to the nearest matches when nothing in range matches', { ski
   assert.ok(!near.data.widened);
 });
 
+test('bill scanner: cheapest deal for each dish, even when no single restaurant sells the whole bill', { skip }, async () => {
+  const c = new Client();
+  await c.get('/auth/csrf');
+  const mk = (items, finalPaise) => ({ platformId: 'swiggy', restaurantName: 'Elsewhere', items, subtotalPaise: null, deliveryPaise: null, platformFeePaise: null, packagingPaise: null, taxPaise: null, otherPaise: null, discountPaise: null, finalPaise });
+  // Nerul: R1 sells Chicken Dum Biryani on three apps; cheapest delivered first, one deal per restaurant
+  const one = await c.post('/bills/compare', { bill: mk([{ name: 'Chicken Dum Biryani', quantity: 2, linePaise: 60000 }], 70000), confirmed: true, location: loc });
+  assert.equal(one.status, 200, JSON.stringify(one.data));
+  const d = one.data.itemDeals[0];
+  assert.equal(d.forItem, 'Chicken Dum Biryani');
+  assert.equal(d.widened, false);
+  assert.ok(d.deals.length >= 1 && d.deals.every((x) => x.exact && x.dishId === 'D001'));
+  assert.equal(new Set(d.deals.map((x) => x.restaurantId)).size, d.deals.length);
+  const top = d.deals[0];
+  assert.equal(top.finalPaise, Math.min(...one.data.options.filter((o) => o.restaurantId === top.restaurantId).map((o) => o.finalPaise)));
+  assert.equal(top.itemSavingsPaise, 60000 - top.itemPaise);
+  assert.equal(one.data.itemDealsTotalPaise, top.finalPaise);
+
+  // 7.4 km north: only a similar biryani (R2) is within 7 km, so the exact dish is found by widening to 12 km
+  const wide = await c.post('/bills/compare', { bill: mk([{ name: 'Chicken Dum Biryani', quantity: 1, linePaise: 30000 }], 36000), confirmed: true, location: far });
+  assert.equal(wide.status, 200, JSON.stringify(wide.data));
+  const w = wide.data.itemDeals[0];
+  assert.equal(w.widened, true);
+  assert.equal(w.radiusKm, 12);
+  assert.ok(w.deals[0].exact && w.deals[0].restaurantId === 'R1');
+
+  // an unknown dish gets no deals; the known one still does, and the whole-bill total is withheld
+  const mixed = await c.post('/bills/compare', { bill: mk([{ name: 'Chicken Dum Biryani', quantity: 1, linePaise: 30000 }, { name: 'Zzqx Unknown Dish', quantity: 1, linePaise: 10000 }], 45000), confirmed: true, location: loc });
+  assert.equal(mixed.status, 200, JSON.stringify(mixed.data));
+  assert.equal(mixed.data.itemDeals[1].matchType, 'none');
+  assert.equal(mixed.data.itemDeals[1].deals.length, 0);
+  assert.ok(mixed.data.itemDeals[0].deals.length >= 1);
+  assert.equal(mixed.data.itemDealsTotalPaise, null);
+});
+
 test('direct channel: a local restaurant on no app is compared, with no rating and no order link', { skip }, async () => {
   const C = await import('../src/models/catalog.js');
   await C.Platform.create({ platformId: 'direct', name: 'Direct from restaurant' });

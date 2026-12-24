@@ -15,7 +15,7 @@ import { searchDishes } from './aiClient.js';
 import { loadMarket, makePriceOrder } from './groupService.js';
 import { recipeIndex } from './recipeService.js';
 import { knownVideos } from './youtubeService.js';
-import { disclaimer } from './comparisonService.js';
+import { disclaimer, WIDEN_STEPS_KM } from './comparisonService.js';
 import { BillScan } from '../models/billScan.js';
 
 export const OFFICIAL_URLS = {
@@ -178,6 +178,19 @@ export async function compareBill({ bill, origin, user }) {
     }
   }
   options.sort((a, b) => a.finalPaise - b.finalPaise);
+  let itemDeals = dealsPerItem(matches, market, priceOrder, byId);
+  // A dish with no deal nearby, or only a similar one when the exact dish exists: look a little further
+  // out for the nearest outlets selling it (same steps as Compare).
+  const wants = (d, k) => d.matchType !== 'none' && (!d.deals.length || (!d.deals[0].exact && matches[k].exact.length > 0));
+  let searchedKm = market.radiusKm;
+  for (const km of WIDEN_STEPS_KM) {
+    if (!itemDeals.some(wants)) break;
+    searchedKm = km;
+    const wide = await loadMarket(origin, km);
+    const wider = dealsPerItem(matches, wide, makePriceOrder(wide, (id) => byId.get(id)?.canonicalName || id, user), byId);
+    itemDeals = itemDeals.map((d, k) => (wants(d, k) && wider[k].deals.length && (!d.deals.length || wider[k].deals[0].exact) ? { ...wider[k], widened: true, radiusKm: km } : d));
+  }
+  itemDeals = itemDeals.map((d) => (d.radiusKm ? d : { ...d, widened: false, radiusKm: d.deals.length ? market.radiusKm : searchedKm }));
   const complete = options.filter((o) => o.complete);
   const bestExact = complete.find((o) => o.matchType === 'exact') || null;
   const bestSimilar = complete.find((o) => o.matchType === 'similar') || null;
@@ -199,7 +212,7 @@ export async function compareBill({ bill, origin, user }) {
     notes.push(`We couldn’t find a comparable ${unmatched.join(', ')} in MealScout’s dataset, so the whole order can’t be compared like for like. Edit the dish name or remove that item to compare the rest.`);
     for (const m of matches) if (m.matchType === 'none' && m.reason && !m.reason.startsWith('Not found')) notes.push(m.reason);
   }
-  else if (!restaurantsCovering) notes.push('No single nearby restaurant in the dataset sells every item on this bill, so there is no like-for-like basket to compare.');
+  else if (!restaurantsCovering) notes.push(`No single nearby restaurant in the dataset sells every item on this bill, so there is no like-for-like basket to compare.${itemDeals.some((d) => d.deals.length) ? ' The cheapest place for each dish is shown below.' : ''}`);
   else if (!complete.length) notes.push('Matching restaurants were found, but their prices are incomplete, so no savings are claimed.');
   if (!bestExact && bestSimilar) notes.push('No restaurant sells exactly these dishes; the comparison uses similar dishes (same diet, portion and category).');
   if (finalPaise == null) notes.push('Your final amount is unknown, so savings cannot be calculated.');
@@ -209,6 +222,8 @@ export async function compareBill({ bill, origin, user }) {
     options: options.slice(0, OPTIONS_SHOWN),
     optionsTotal: options.length,
     restaurantsCovering,
+    itemDeals,
+    itemDealsTotalPaise: itemDeals.length && itemDeals.every((d) => d.deals.length) ? itemDeals.reduce((s, d) => s + d.deals[0].finalPaise, 0) : null,
     best,
     bestExact,
     bestSimilar,
@@ -224,6 +239,61 @@ export async function compareBill({ bill, origin, user }) {
     dataMode: env.DATA_MODE,
     disclaimer: disclaimer(),
   };
+}
+
+const DEALS_PER_ITEM = 3;
+
+/**
+ * For each matched bill item on its own: the cheapest nearby restaurant + platform selling the
+ * same dish (or, if none sells it exactly, a similar dish), priced as a one-item order through the
+ * bill engine (fees, taxes, packaging, best eligible coupon). This still works when no single
+ * restaurant sells the whole basket. One deal per restaurant, so the list isn't one outlet repeated.
+ */
+function dealsPerItem(matches, market, priceOrder, byId) {
+  return matches.map((m) => {
+    const base = { forItem: m.name, quantity: m.quantity, linePaise: m.linePaise, matchType: m.matchType };
+    if (m.matchType === 'none') return { ...base, deals: [], dealsTotal: 0 };
+    const found = [];
+    for (const [rid, r] of market.restaurants) {
+      const exact = m.exact.filter((id) => r.dishes.has(id));
+      const ids = exact.length ? exact : m.similar.filter((id) => r.dishes.has(id));
+      let bestHere = null;
+      for (const dishId of ids) {
+        for (const pid of r.dishes.get(dishId).platforms) {
+          const o = priceOrder(rid, pid, [{ dishId, quantity: m.quantity }]);
+          if (!o || o.unavailable || !o.bill.complete) continue;
+          if (bestHere && bestHere.finalPaise <= o.bill.finalPaise) continue;
+          bestHere = {
+            restaurantId: rid,
+            restaurantName: r.name,
+            distanceKm: r.distanceKm,
+            platformId: pid,
+            platformName: PLATFORM_NAME[pid] || pid,
+            dishId,
+            dishName: byId.get(dishId)?.canonicalName || dishId,
+            exact: exact.length > 0,
+            itemPaise: o.lines.reduce((s, l) => s + l.unitPricePaise * l.quantity, 0),
+            finalPaise: o.bill.finalPaise,
+            bill: o.bill,
+            coupon: o.coupon?.code || null,
+            etaMinutes: o.etaMinutes ?? null,
+            rating: o.rating,
+            dataType: o.dataType,
+            url: OFFICIAL_URLS[pid] || null,
+          };
+        }
+      }
+      if (bestHere) found.push(bestHere);
+    }
+    // Same dish first; similar dishes only when no nearby restaurant sells the exact one.
+    const pool = found.some((d) => d.exact) ? found.filter((d) => d.exact) : found;
+    pool.sort((a, b) => a.finalPaise - b.finalPaise || a.distanceKm - b.distanceKm);
+    return {
+      ...base,
+      deals: pool.slice(0, DEALS_PER_ITEM).map((d) => ({ ...d, itemSavingsPaise: m.linePaise != null ? m.linePaise - d.itemPaise : null })),
+      dealsTotal: pool.length,
+    };
+  });
 }
 
 /** Doughnut segments: positive bill parts only (discount is reported separately). */
