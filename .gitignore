@@ -75,3 +75,5 @@ desktop.ini
 # Exports are ~670 MB (Medium) of derived files. Verified feeds may carry licences that forbid redistribution: keep them local.
 datasets/india/export/
 datasets/verified/
+# Vercel CLI project link (local)
+.vercel

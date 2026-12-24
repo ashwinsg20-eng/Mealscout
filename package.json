@@ -1,0 +1,6 @@
+{
+  "name": "mealscout",
+  "private": true,
+  "description": "Vercel build root. The app lives in frontend/, backend/ and ai-service/; see vercel.json.",
+  "engines": { "node": "24.x" }
+}
