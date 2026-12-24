@@ -4,6 +4,7 @@
   "installCommand": "npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
+  "regions": ["bom1"],
   "functions": {
     "api/index.mjs": { "maxDuration": 60 },
     "api/aiservice.py": {

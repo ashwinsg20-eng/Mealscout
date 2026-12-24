@@ -13,7 +13,7 @@
 | Database | MongoDB Atlas M0 (512 MB) | `MONGODB_URI`. Network access must allow `0.0.0.0/0` (Vercel has no fixed IPs) |
 
 **Environment variables (Vercel → Project → Settings → Environment Variables, Production):**
-`NODE_ENV=production`, `DATA_MODE=demo`, `ENABLE_JOBS=false`, `MONGODB_URI`, `JWT_ACCESS_SECRET`, `DATA_ENCRYPTION_KEY` (new random values), `FRONTEND_ORIGINS` and `APP_URL` (`https://<your domain>`), `AI_SERVICE_URL=https://<your domain>/_ai`, `AI_SERVICE_TIMEOUT_MS=8000`, `AI_HEALTH_TIMEOUT_MS=10000`, `AI_SHARED_SECRET` and `CATALOG_URL=https://<your domain>/api/internal/ai-catalog` (the AI function pulls the dish list after a cold start), `CRON_SECRET`, `AI_DOCS=false`, plus the optional `SMTP_*`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GEMINI_API_KEY`, `YOUTUBE_API_KEY`. Secrets live only in Vercel and your local `backend/.env`, never in Git.
+`NODE_ENV=production`, `DATA_MODE=demo`, `ENABLE_JOBS=false`, `MONGODB_URI`, `JWT_ACCESS_SECRET`, `DATA_ENCRYPTION_KEY` (new random values), `FRONTEND_ORIGINS` and `APP_URL` (`https://<your domain>`), `AI_SERVICE_URL=https://<your domain>/_ai`, `AI_SERVICE_TIMEOUT_MS=8000`, `AI_HEALTH_TIMEOUT_MS=10000`, `AI_SHARED_SECRET` and `CATALOG_URL=https://<your domain>/api/internal/ai-catalog` (the AI function pulls the dish list after a cold start), `CRON_SECRET`, `AI_DOCS=false`, `AI_LLM=off` (the AI service keeps its rule-based parser and template explanations; Gemini stays with the assistant), plus the optional `SMTP_*`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GEMINI_API_KEY`, `YOUTUBE_API_KEY`. Secrets live only in Vercel and your local `backend/.env`, never in Git.
 
 **Limits to know (Hobby):**
 - Request bodies are capped at 4.5 MB, so the browser shrinks bill images to under 4 MB before upload.

@@ -14,6 +14,10 @@ _calls: list[float] = []
 
 
 def provider() -> str | None:
+    # AI_LLM=off keeps the service on its rule-based parser and template explanations even when a key is present
+    # in the environment (on Vercel every function sees the project's variables, including the assistant's key).
+    if os.getenv("AI_LLM", "on").lower() == "off":
+        return None
     if os.getenv("OPENAI_API_KEY"):
         return "openai"
     if os.getenv("GEMINI_API_KEY"):
