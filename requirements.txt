@@ -1,0 +1,10 @@
+# Python packages for the AI service when deployed as a Vercel Function (api/aiservice.py).
+# Runtime only, kept under Vercel's 500 MB Python bundle limit (no scikit-learn/scipy/pandas:
+# TF-IDF is implemented in numpy). Local development and tests use ai-service/requirements*.txt.
+fastapi>=0.165.2
+pydantic>=2.7
+numpy>=1.26
+rapidfuzz>=3.9
+rapidocr==3.10.1
+onnxruntime==1.32.0
+pillow==13.0.0

@@ -17,6 +17,7 @@ import * as assistant from '../controllers/assistantController.js';
 import * as group from '../controllers/groupController.js';
 import * as bill from '../controllers/billController.js';
 import { health, ready } from '../controllers/healthController.js';
+import * as internal from '../controllers/internalController.js';
 import { ApiError } from '../utils/http.js';
 
 const upload = multer({
@@ -46,6 +47,11 @@ r.use(optionalAuth);
 // ----- health -----
 r.get('/health', health);
 r.get('/ready', ah(ready));
+
+// ----- server-to-server (secret-protected; 404 without the secret) -----
+r.get('/internal/ai-catalog', ah(internal.aiCatalog));
+r.get('/internal/cron/alerts', ah(internal.cronAlerts));
+r.get('/internal/cron/maintenance', ah(internal.cronMaintenance));
 
 // ----- auth -----
 r.get('/auth/csrf', auth.csrf);

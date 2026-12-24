@@ -15,6 +15,13 @@ const schema = z.object({
   APP_URL: z.string().default('http://localhost:5173'),
   AI_SERVICE_URL: z.string().default('http://127.0.0.1:8000'),
   AI_SERVICE_TIMEOUT_MS: z.coerce.number().int().default(2500),
+  // Health probe timeout. Raise it (e.g. 10000) where the AI service has cold starts, such as a serverless function.
+  AI_HEALTH_TIMEOUT_MS: z.coerce.number().int().min(500).max(30000).default(1500),
+  // Shared secret the API sends to the AI service (header x-ai-secret). Required when the AI service is reachable from
+  // the internet (e.g. both on Vercel); empty for a local AI service bound to localhost.
+  AI_SHARED_SECRET: z.string().optional().default(''),
+  // Vercel Cron sends "Authorization: Bearer <CRON_SECRET>" to the scheduled-job endpoints. Empty = those endpoints are off.
+  CRON_SECRET: z.string().optional().default(''),
   // real = only curated / licensed / user-provided / live data is served (production).
   // demo = also serves the simulated dataset, labelled as simulated everywhere, until verified data is available.
   DATA_MODE: z.enum(['demo', 'real']).default('real'),

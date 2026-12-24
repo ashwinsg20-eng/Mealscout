@@ -1,15 +1,19 @@
 """Sentence embeddings with a graceful fallback.
 
 * Preferred: sentence-transformers `all-MiniLM-L6-v2` (384-d), if installed (requirements-ml.txt).
-* Fallback:  character n-gram TF-IDF (scikit-learn) - a lexical "semantic-lite" embedding that needs
-  no model download. The active model is always reported so results are never mislabelled.
+* Fallback:  character n-gram TF-IDF - a lexical "semantic-lite" embedding that needs no model
+  download. Implemented in numpy (same maths as scikit-learn's TfidfVectorizer(analyzer="char_wb",
+  ngram_range=(2, 4), sublinear_tf=True); tests check they agree) so the service fits a 500 MB
+  serverless bundle without scikit-learn and scipy. The active model is always reported so results are never mislabelled.
 
 Vectors are L2-normalised, so cosine similarity = dot product:
     cos(A, B) = (A · B) / (||A|| × ||B||)
 """
 from __future__ import annotations
 
+import math
 import os
+import re
 
 import numpy as np
 
@@ -28,6 +32,51 @@ DOMAIN_TEXT = [
     "dessert gulab jamun brownie lava cake ice cream",
     "beverage cold coffee masala chai lime soda shake",
 ]
+
+
+_WS = re.compile(r"\s\s+")
+
+
+def char_wb_ngrams(text: str, lo: int = 2, hi: int = 4) -> list[str]:
+    """Character n-grams inside word boundaries, padded with one space (scikit-learn's "char_wb")."""
+    out: list[str] = []
+    for w in _WS.sub(" ", text.lower()).split():
+        w = f" {w} "
+        for n in range(lo, hi + 1):
+            off = 0
+            out.append(w[off : off + n])
+            while off + n < len(w):
+                off += 1
+                out.append(w[off : off + n])
+            if off == 0:  # a word shorter than n is counted once
+                break
+    return out
+
+
+class CharTfidf:
+    """TF-IDF over char_wb 2-4-grams: tf = 1 + ln(count), idf = ln((1 + n) / (1 + df)) + 1, rows L2-normalised."""
+
+    def fit(self, corpus: list[str]) -> "CharTfidf":
+        df: dict[str, int] = {}
+        for t in corpus:
+            for g in set(char_wb_ngrams(t)):
+                df[g] = df.get(g, 0) + 1
+        self.vocab = {g: i for i, g in enumerate(sorted(df))}
+        n = len(corpus)
+        self.idf = np.array([math.log((1 + n) / (1 + df[g])) + 1.0 for g in sorted(df)], dtype=np.float64)
+        return self
+
+    def transform(self, texts: list[str]) -> np.ndarray:
+        m = np.zeros((len(texts), len(self.vocab)), dtype=np.float64)
+        for r, t in enumerate(texts):
+            counts: dict[int, int] = {}
+            for g in char_wb_ngrams(t):
+                j = self.vocab.get(g)
+                if j is not None:
+                    counts[j] = counts.get(j, 0) + 1
+            for j, c in counts.items():
+                m[r, j] = (1.0 + math.log(c)) * self.idf[j]
+        return m / np.clip(np.linalg.norm(m, axis=1, keepdims=True), 1e-12, None)
 
 
 def cosine_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -56,11 +105,8 @@ class Encoder:
     def fit(self, texts: list[str]) -> None:
         if self._st is not None:
             return
-        from sklearn.feature_extraction.text import TfidfVectorizer
-
         corpus = [normalise(t) for t in texts] + DOMAIN_TEXT
-        self._tfidf = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), sublinear_tf=True, min_df=1)
-        self._tfidf.fit(corpus)
+        self._tfidf = CharTfidf().fit(corpus)
 
     def encode(self, texts: list[str]) -> np.ndarray:
         texts = [normalise(t) for t in texts]
@@ -68,7 +114,7 @@ class Encoder:
             return np.asarray(self._st.encode(texts, normalize_embeddings=True, batch_size=64))
         if self._tfidf is None:
             self.fit(texts)
-        m = self._tfidf.transform(texts).toarray().astype(np.float32)
+        m = self._tfidf.transform(texts).astype(np.float32)
         n = np.linalg.norm(m, axis=1, keepdims=True)
         return m / np.clip(n, 1e-12, None)
 

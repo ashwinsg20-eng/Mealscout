@@ -1,6 +1,8 @@
 // Smart Bill Scanner helpers: image checks, crop/export, bill shape conversions, guest history.
 
 export const MAX_BYTES = 10 * 1024 * 1024;
+// What is actually uploaded stays under 4 MB: hosted APIs (e.g. Vercel Functions) refuse request bodies over 4.5 MB.
+export const UPLOAD_MAX_BYTES = 4 * 1024 * 1024;
 export const ACCEPT = 'image/jpeg,image/png,image/webp';
 export const BILL_PLATFORMS = ['swiggy', 'zomato', 'eatclub', 'eatsure', 'toing'];
 
@@ -56,7 +58,8 @@ export async function loadBillImage(file) {
 
 /**
  * Crop (insets in % per side) and re-encode in the browser. Re-encoding also strips EXIF metadata
- * such as GPS location before anything is uploaded. Long side capped at 3000 px.
+ * such as GPS location before anything is uploaded. Long side capped at 3000 px; the result is kept under
+ * UPLOAD_MAX_BYTES (JPEG, then smaller) so it fits hosted request limits.
  */
 export async function exportCropped(img, type, crop) {
   const W = img.naturalWidth;
@@ -73,11 +76,27 @@ export async function exportCropped(img, type, crop) {
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-  const out = type === 'image/png' ? 'image/png' : 'image/jpeg';
-  const blob = await new Promise((r) => canvas.toBlob(r, out, 0.93));
+  const encode = (c, t, q) => new Promise((r) => c.toBlob(r, t, q));
+  let blob = await encode(canvas, type === 'image/png' ? 'image/png' : 'image/jpeg', 0.93);
+  // Too big to upload: JPEG first (text stays sharp at 0.9), then step the size down, never below 1200 px.
+  if (blob && blob.size > UPLOAD_MAX_BYTES) blob = await encode(canvas, 'image/jpeg', 0.9);
+  let c = canvas;
+  while (blob && blob.size > UPLOAD_MAX_BYTES && Math.max(c.width, c.height) * 0.8 >= 1200) {
+    const s = document.createElement('canvas');
+    s.width = Math.round(c.width * 0.8);
+    s.height = Math.round(c.height * 0.8);
+    const sctx = s.getContext('2d');
+    sctx.fillStyle = '#fff';
+    sctx.fillRect(0, 0, s.width, s.height);
+    sctx.drawImage(c, 0, 0, s.width, s.height);
+    if (c !== canvas) c.width = c.height = 0;
+    c = s;
+    blob = await encode(c, 'image/jpeg', 0.88);
+  }
+  if (c !== canvas) c.width = c.height = 0;
   canvas.width = canvas.height = 0;
   if (!blob) throw new Error('Could not prepare the image in this browser.');
-  if (blob.size > MAX_BYTES) throw new Error('The cropped image is still larger than 10 MB. Crop it further.');
+  if (blob.size > UPLOAD_MAX_BYTES) throw new Error('The cropped image is still too large to upload. Crop it further.');
   return blob;
 }
 

@@ -11,7 +11,7 @@ async function call(path, body, { timeoutMs = env.AI_SERVICE_TIMEOUT_MS, method 
   try {
     const res = await fetch(env.AI_SERVICE_URL + path, {
       method,
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...(env.AI_SHARED_SECRET ? { 'x-ai-secret': env.AI_SHARED_SECRET } : {}) },
       body: method === 'GET' ? undefined : JSON.stringify(body),
       signal: ctrl.signal,
     });
@@ -29,7 +29,7 @@ async function call(path, body, { timeoutMs = env.AI_SERVICE_TIMEOUT_MS, method 
 export async function aiHealth(force = false) {
   if (!force && Date.now() - lastHealth.checkedAt < 30_000) return lastHealth;
   try {
-    const h = await call('/health', null, { method: 'GET', timeoutMs: 1500 });
+    const h = await call('/health', null, { method: 'GET', timeoutMs: env.AI_HEALTH_TIMEOUT_MS });
     lastHealth = { ok: true, checkedAt: Date.now(), model: h.embedding_model, catalogSize: h.catalog_size, llm: h.llm_enabled };
   } catch {
     lastHealth = { ok: false, checkedAt: Date.now(), model: null };
@@ -37,14 +37,17 @@ export async function aiHealth(force = false) {
   return lastHealth;
 }
 
+/** The dish catalogue in the AI service's /catalog/sync shape (also served to it by GET /api/internal/ai-catalog). */
+export const aiCatalogItems = (dishes) =>
+  dishes.map((d) => ({
+    id: d.dishId, name: d.canonicalName, category: String(d.category || '').slice(0, 40), cuisine: String(d.cuisine || '').slice(0, 60), food_type: d.foodType,
+    portion: d.portionSize, is_combo: d.isCombo, description: String(d.description || '').slice(0, 500), aliases: aliasTexts(d),
+  }));
+
 let catalogSynced = false;
 export async function syncCatalog(dishes) {
   try {
-    const items = dishes.map((d) => ({
-      id: d.dishId, name: d.canonicalName, category: String(d.category || '').slice(0, 40), cuisine: String(d.cuisine || '').slice(0, 60), food_type: d.foodType,
-      portion: d.portionSize, is_combo: d.isCombo, description: String(d.description || '').slice(0, 500), aliases: aliasTexts(d),
-    }));
-    const r = await call('/catalog/sync', { items }, { timeoutMs: 60_000 });
+    const r = await call('/catalog/sync', { items: aiCatalogItems(dishes) }, { timeoutMs: 60_000 });
     catalogSynced = true;
     return r;
   } catch (e) {
@@ -61,10 +64,20 @@ export async function searchDishes(query, dishes, { topK = 25, ids } = {}) {
   if ((await aiHealth()).ok) {
     try {
       if (!catalogSynced) await syncCatalog(dishes);
-      const r = await call('/search', { query, top_k: Math.min(300, topK), ...(ids ? { ids: [...ids].slice(0, 20000) } : {}) });
+      const body = { query, top_k: Math.min(300, topK), ...(ids ? { ids: [...ids].slice(0, 20000) } : {}) };
+      let r;
+      try {
+        r = await call('/search', body);
+      } catch (e) {
+        if (e.status !== 409) throw e;
+        // This AI service instance has no catalogue (restart, or a new serverless instance): resync and retry once.
+        catalogSynced = false;
+        await syncCatalog(dishes);
+        r = await call('/search', body);
+      }
       return r.results.map((x) => ({ id: x.id, score: x.score, fuzzy: x.fuzzy, semantic: x.semantic, method: r.method }));
     } catch (e) {
-      if (e.status === 409) catalogSynced = false; // AI service lost its catalogue; resync next time
+      if (e.status === 409) catalogSynced = false; // still without a catalogue; resync next time
     }
   }
   // Deterministic fallback (same rules as the AI service: aliases, native-script names)

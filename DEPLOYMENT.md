@@ -1,4 +1,28 @@
-# MealScout: Deployment Guide (prepared, not deployed)
+# MealScout: Deployment Guide
+
+**Current target (24 Dec 2026): Vercel, free Hobby plan, plus MongoDB Atlas M0 (free).** See §0. Sections 1–9 describe the earlier Docker/VM options, kept for reference.
+
+## 0. Vercel (one project, one domain)
+
+| Part | On Vercel | Entry |
+|---|---|---|
+| Website (React PWA) | Static files from `frontend/dist` | `vercel.json` build settings; every non-API path falls back to `index.html`, so refreshing any page works |
+| API (Express) | Node.js Function | `api/index.mjs` (rewrites `/api/*`). Same origin as the website, so the login cookies work |
+| AI service (FastAPI: matching + OCR) | Python Function | `api/aiservice.py` (rewrites `/_ai/*`). Packages in the root `requirements.txt`, about 424 MB on Linux, under Vercel's 500 MB Python limit (scikit-learn was replaced by an identical numpy TF-IDF to fit) |
+| Scheduled jobs | Vercel Cron | `/api/internal/cron/alerts` every 15 min, `/api/internal/cron/maintenance` daily (21:00 UTC = 02:30 IST) |
+| Database | MongoDB Atlas M0 (512 MB) | `MONGODB_URI`. Network access must allow `0.0.0.0/0` (Vercel has no fixed IPs) |
+
+**Environment variables (Vercel → Project → Settings → Environment Variables, Production):**
+`NODE_ENV=production`, `DATA_MODE=demo`, `ENABLE_JOBS=false`, `MONGODB_URI`, `JWT_ACCESS_SECRET`, `DATA_ENCRYPTION_KEY` (new random values), `FRONTEND_ORIGINS` and `APP_URL` (`https://<your domain>`), `AI_SERVICE_URL=https://<your domain>/_ai`, `AI_SERVICE_TIMEOUT_MS=8000`, `AI_HEALTH_TIMEOUT_MS=10000`, `AI_SHARED_SECRET` and `CATALOG_URL=https://<your domain>/api/internal/ai-catalog` (the AI function pulls the dish list after a cold start), `CRON_SECRET`, `AI_DOCS=false`, plus the optional `SMTP_*`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GEMINI_API_KEY`, `YOUTUBE_API_KEY`. Secrets live only in Vercel and your local `backend/.env`, never in Git.
+
+**Limits to know (Hobby):**
+- Request bodies are capped at 4.5 MB, so the browser shrinks bill images to under 4 MB before upload.
+- Rate limits and caches are per function instance, which is weaker than on a single server.
+- The first request after a quiet period is slower (cold start). The first OCR call loads the model, which takes a few seconds.
+- Hobby is for personal, non-commercial use.
+
+**Future updates:** push to `main` and Vercel builds and deploys automatically (the project is connected to the GitHub repository). Every other branch gets a preview URL. To change a setting, edit the environment variable in Vercel and redeploy. To reseed the hosted data, run `npm run seed` and `node scripts/dataset/seed_india.mjs --mode medium` with `MONGODB_URI` pointing at Atlas. They update the demo and India dataset records (seed_db also replaces the demo generator's own simulated price history). `--fresh` (seed_db) and `--prune` (seed_india) remove more catalogue data, so leave them off. Neither script touches user accounts.
+
 
 **Status, 10 Dec 2026:** MealScout runs locally only. Nothing has been deployed, and no hosting, database or email account has been created or paid for. Every step below that needs an account or could cost money is marked **(needs owner approval)**.
 

@@ -6,8 +6,12 @@ Only the backend should call this service (bind to localhost / private network i
 """
 from __future__ import annotations
 
+import hmac
+import json
 import os
+import threading
 import time
+import urllib.request
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
@@ -24,6 +28,34 @@ from app.recommendations.query_parser import parse
 app = FastAPI(title="MealScout AI service", version="0.1.0", docs_url="/docs" if os.getenv("AI_DOCS", "true") == "true" else None)
 app.add_middleware(CORSMiddleware, allow_origins=[], allow_methods=["GET", "POST"])  # server-to-server only
 matcher = HybridMatcher()
+
+# Hosted (e.g. Vercel) the service is reachable from the internet, so every call must carry the shared
+# secret the MealScout API sends. Unset (local development) = no check, as before.
+SHARED_SECRET = os.getenv("AI_SHARED_SECRET", "")
+# A serverless instance starts with an empty catalogue: it pulls it from the API once (same secret).
+CATALOG_URL = os.getenv("CATALOG_URL", "")
+_catalog_lock = threading.Lock()
+
+
+@app.middleware("http")
+async def require_secret(request: Request, call_next):
+    if SHARED_SECRET and not hmac.compare_digest(request.headers.get("x-ai-secret", ""), SHARED_SECRET):
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse({"detail": "forbidden"}, status_code=403)
+    return await call_next(request)
+
+
+def ensure_catalog() -> None:
+    if matcher.items or not CATALOG_URL:
+        return
+    with _catalog_lock:
+        if matcher.items:
+            return
+        req = urllib.request.Request(CATALOG_URL, headers={"x-ai-secret": SHARED_SECRET, "accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 - fixed URL from configuration
+            items = json.loads(r.read().decode("utf-8"))["items"]
+        matcher.set_catalog([CatalogItem(**i.model_dump()) for i in CatalogSync(items=items).items])
 stats = {"search": 0, "match": 0, "parse": 0, "explain": 0, "ocr": 0, "search_ms": 0.0, "match_ms": 0.0, "ocr_ms": 0.0}
 
 
@@ -51,6 +83,10 @@ def catalog_sync(body: CatalogSync):
 
 @app.post("/search")
 def search(body: SearchIn):
+    try:
+        ensure_catalog()
+    except Exception:  # noqa: BLE001 - the API resyncs on 409 and has its own fallback
+        pass
     if not matcher.items:
         raise HTTPException(status_code=409, detail="catalog not loaded; call /catalog/sync")
     t = time.perf_counter()

@@ -1,0 +1,13 @@
+# Not needed to build or run MealScout on Vercel (and must never be uploaded)
+backups/
+logs/
+backend/.local-mongo-data/
+backend/dev-mailbox.log
+datasets/india/generated/
+frontend/dist/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/.env
+**/.env.*
+!**/.env.example

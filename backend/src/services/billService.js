@@ -52,7 +52,7 @@ export async function ocrImage(file) {
   const timer = setTimeout(() => ctrl.abort(), 60_000);
   let res;
   try {
-    res = await fetch(`${env.AI_SERVICE_URL}/ocr/bill`, { method: 'POST', headers: { 'content-type': type }, body: file.buffer, signal: ctrl.signal });
+    res = await fetch(`${env.AI_SERVICE_URL}/ocr/bill`, { method: 'POST', headers: { 'content-type': type, ...(env.AI_SHARED_SECRET ? { 'x-ai-secret': env.AI_SHARED_SECRET } : {}) }, body: file.buffer, signal: ctrl.signal });
   } catch (e) {
     throw new ApiError(503, e.name === 'AbortError' ? 'Reading the screenshot took too long. Try a smaller or cropped image, or enter the bill manually.' : 'The bill reader (MealScout AI service) is not reachable right now. You can enter the bill manually.', 'OCR_UNAVAILABLE');
   } finally {

@@ -51,6 +51,7 @@ before(async () => {
     NODE_ENV: 'test', MONGODB_URI: mongod.getUri('mealscout-test'), JWT_ACCESS_SECRET: 'test-secret-'.repeat(4), DATA_ENCRYPTION_KEY: 'test-enc-key-'.repeat(4),
     AI_SERVICE_URL: 'http://127.0.0.1:9', FRONTEND_ORIGINS: 'http://localhost:5173', DATA_MODE: 'demo', ENABLE_JOBS: 'false',
     GOOGLE_CLIENT_ID: 'test-client.apps.googleusercontent.com',
+    AI_SHARED_SECRET: 'ai-secret-for-tests', CRON_SECRET: 'cron-secret-for-tests',
   });
   mongoose = (await import('mongoose')).default;
   const { connectDB } = await import('../src/config/db.js');
@@ -946,6 +947,21 @@ test('bill scanner: cheapest deal for each dish, even when no single restaurant 
   assert.equal(mixed.data.itemDeals[1].deals.length, 0);
   assert.ok(mixed.data.itemDeals[0].deals.length >= 1);
   assert.equal(mixed.data.itemDealsTotalPaise, null);
+});
+
+test('internal endpoints: AI catalogue and cron jobs need their secret, and answer 404 without it', { skip }, async () => {
+  const get = (path, headers = {}) => fetch(base + path, { headers }).then(async (r) => ({ status: r.status, data: await r.json().catch(() => null) }));
+  assert.equal((await get('/internal/ai-catalog')).status, 404);
+  assert.equal((await get('/internal/ai-catalog', { 'x-ai-secret': 'wrong' })).status, 404);
+  const cat = await get('/internal/ai-catalog', { 'x-ai-secret': 'ai-secret-for-tests' });
+  assert.equal(cat.status, 200);
+  assert.ok(cat.data.items.some((i) => i.id === 'D001' && i.name === 'Chicken Dum Biryani' && Array.isArray(i.aliases)));
+  assert.equal((await get('/internal/cron/alerts')).status, 404);
+  assert.equal((await get('/internal/cron/alerts', { authorization: 'Bearer nope' })).status, 404);
+  const alerts = await get('/internal/cron/alerts', { authorization: 'Bearer cron-secret-for-tests' });
+  assert.equal(alerts.status, 200, JSON.stringify(alerts.data));
+  const maint = await get('/internal/cron/maintenance', { authorization: 'Bearer cron-secret-for-tests' });
+  assert.equal(maint.status, 200, JSON.stringify(maint.data));
 });
 
 test('direct channel: a local restaurant on no app is compared, with no rating and no order link', { skip }, async () => {
