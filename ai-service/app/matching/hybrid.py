@@ -6,7 +6,10 @@ different protein are at most 'similar'.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -46,28 +49,42 @@ class HybridMatcher:
     thresholds: dict = field(default_factory=load_thresholds)
     items: list[CatalogItem] = field(default_factory=list)
     _vecs: np.ndarray | None = None
+    _snap: tuple | None = None  # (signature, items, encoder, vectors, prepared names, native aliases): read as one unit
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     # ---------- catalogue ----------
     def set_catalog(self, items: list[CatalogItem]) -> None:
-        self.items = items
-        texts = [self._text(i) for i in items]
-        self.encoder.fit(texts)
-        self._vecs = self.encoder.encode(texts) if items else None  # precomputed & reused
-        # pre-normalised strings per item: (weight, normalised, tokens, joined tokens); native aliases separately
-        cache: dict[str, tuple] = {}
+        """Build the whole search state on the side, then swap it in with one assignment.
 
-        def prep(t: str) -> tuple:
-            if t not in cache:
-                cache[t] = prepare(t)
-            return cache[t]
+        Searches read one consistent snapshot, so a sync arriving while other requests run (several API instances
+        syncing one serverless AI instance) can never pair one catalogue's dishes with another's vectors.
+        A sync with the same catalogue as the current one is skipped.
+        """
+        sig = hashlib.sha256(json.dumps([[i.id, i.name, i.category, i.cuisine, list(i.aliases or [])] for i in items], ensure_ascii=False).encode()).hexdigest()
+        with self._lock:
+            if self._snap is not None and self._snap[0] == sig:
+                return
+            texts = [self._text(i) for i in items]
+            enc = copy.copy(self.encoder)  # fit() replaces the TF-IDF model on the copy; the live encoder is untouched
+            enc.fit(texts)
+            vecs = enc.encode(texts) if items else None  # precomputed & reused
+            # pre-normalised strings per item: (weight, normalised, tokens, joined tokens); native aliases separately
+            cache: dict[str, tuple] = {}
 
-        self._pre = []
-        self._native = []
-        for it in items:
-            rows = [(1.0, *prep(it.name)), (0.92, *prep(it.category)), (0.85, *prep(it.cuisine))]
-            rows += [(0.97, *prep(a)) for a in (it.aliases or []) if not has_native_script(a)]
-            self._pre.append(rows)
-            self._native.append([a for a in (it.aliases or []) if has_native_script(a)])
+            def prep(t: str) -> tuple:
+                if t not in cache:
+                    cache[t] = prepare(t)
+                return cache[t]
+
+            pre, native = [], []
+            for it in items:
+                rows = [(1.0, *prep(it.name)), (0.92, *prep(it.category)), (0.85, *prep(it.cuisine))]
+                rows += [(0.97, *prep(a)) for a in (it.aliases or []) if not has_native_script(a)]
+                pre.append(rows)
+                native.append([a for a in (it.aliases or []) if has_native_script(a)])
+            items = list(items)
+            self._snap = (sig, items, enc, vecs, pre, native)
+            self.encoder, self.items, self._vecs = enc, items, vecs
 
     @staticmethod
     def _text(i: CatalogItem) -> str:
@@ -76,25 +93,27 @@ class HybridMatcher:
 
     # ---------- search ----------
     def search(self, query: str, top_k: int = 10, ids: list[str] | None = None) -> list[dict]:
-        if not self.items:
+        snap = self._snap
+        if snap is None or not snap[1]:
             return []
+        _, items, enc, vecs, pre_all, native_all = snap
         native = has_native_script(query)
-        q = self.encoder.encode([query])
-        sem = (q @ self._vecs.T)[0]
+        q = enc.encode([query])
+        sem = (q @ vecs.T)[0]
         allowed = set(ids) if ids is not None else None
         qn, qt, qj = prepare(query)
         memo: dict = {}  # category / cuisine strings repeat across items
         out = []
-        for idx, it in enumerate(self.items):
+        for idx, it in enumerate(items):
             if allowed is not None and it.id not in allowed:
                 continue
             if native:
                 # native-script query: only the dish's native-script aliases can match it
-                fz = max((native_similarity(query, a) for a in self._native[idx]), default=0.0)
+                fz = max((native_similarity(query, a) for a in native_all[idx]), default=0.0)
                 out.append({"id": it.id, "score": round(fz, 4), "fuzzy": round(fz, 4), "semantic": 0.0})
                 continue
             fz = 0.0
-            for w, n, nt, nj in self._pre[idx]:
+            for w, n, nt, nj in pre_all[idx]:
                 if w <= fz:
                     continue  # cannot beat the current best
                 key = (n, w)
