@@ -7,7 +7,7 @@ import { optimizeCoupons } from '../algorithms/coupons.js';
 import { rankOptions } from '../algorithms/ranking.js';
 import { dishMatchesMood, moodInfo } from '../algorithms/moods.js';
 import { optimizeCart } from '../algorithms/cart.js';
-import { classifyPair, querySimilarity, attributes } from '../algorithms/textMatch.js';
+import { classifyPair, querySimilarity, attributes, normalise, tokens, ratio } from '../algorithms/textMatch.js';
 import { haversineKm } from '../algorithms/geo.js';
 import { getCatalog, getDish } from './catalogService.js';
 import { nearbyRestaurants, coverageInfo } from './locationService.js';
@@ -463,13 +463,15 @@ export async function nearbyDeals({ origin, radiusKm = 6, q, budgetPaise, catego
   const byId = new Map(catalog.map((d) => [d.dishId, d]));
   // budgetPaise is compared against the FINAL payable amount below (item + delivery + packaging +
   // platform fee + taxes + small-order fee − best eligible coupon), never the base item price.
+  let relevance = null; // dishId -> match tier (0 exact, 1 every query word, 2 partial) when q is given
   let dishIds = catalog
     .filter((d) => dishMatchesFilters(d, { category, diet }) && dishMatchesMood(d, mood))
     .map((d) => d.dishId);
   // Free-text search (typo-tolerant, aliases and native scripts) narrows the dishes before any listing is priced.
   if (q && dishIds.length) {
-    const hits = await searchDishes(q, catalog, { topK: 80, ids: dishIds });
-    dishIds = hits.filter((h) => h.score >= 0.62).map((h) => h.id);
+    const hits = (await searchDishes(q, catalog, { topK: 80, ids: dishIds })).filter((h) => h.score >= 0.62);
+    dishIds = hits.map((h) => h.id);
+    relevance = new Map(hits.map((h) => [h.id, matchTier(q, byId.get(h.id), h.score)]));
   }
   const { listings, status } = await fanOut({ dishIds, restaurants: nearby }, { platforms });
   const qty = mealForTwo ? 2 : 1;
@@ -508,10 +510,36 @@ export async function nearbyDeals({ origin, radiusKm = 6, q, budgetPaise, catego
       const valueScore = o.rating != null && o.finalPaise > 0 ? Math.round((o.rating / (o.finalPaise / 10000)) * 1000) / 1000 : null;
       return { ...brief(o), dishId: o.dishId, dishName: d?.canonicalName, category: d?.category, foodType: d?.foodType, restaurantId: o.restaurantId, locality: o.locality, distanceKm: o.distanceKm, quantity: qty, tags, dataType: o.dataType, collectedAt: o.collectedAt, orderUrl: o.orderUrl || null, conditional: Boolean(o.bestCoupon?.conditional), platformsPriced, maxFinalPaise, savingsVsDearestPaise, valueScore };
     })
-    .sort(dealSorter(sort, highRated))
+    .sort(withRelevance(relevance, dealSorter(sort, highRated)))
     .slice(0, limit);
   const coverage = await coverageInfo(origin, radiusKm, nearby.size);
   return { deals, adapterStatus: status, location: origin, coverage, dataMode: env.DATA_MODE, disclaimer: disclaimer(), ...(mood ? { mood: moodInfo(mood) } : {}) };
+}
+
+// A searched dish ranks by how well it matches before the chosen sort applies, so a cheaper
+// partial match ("Masala Chai" for "masala dosa") never buries the dish that was asked for.
+//   0: the dish's name or an alias is the query;   1: every query word is in the name or an
+//   alias (typos tolerated);   2: any other match the search accepted.
+// Queries in a native script carry no Latin words: the search score alone decides 0 or 1 there.
+export function matchTier(q, dish, score = 0) {
+  const nq = normalise(q);
+  const qt = tokens(q);
+  if (!dish) return 2;
+  const names = [dish.canonicalName, ...(dish.aliases || []).map((a) => a.text)].filter(Boolean);
+  if (!qt.length) return score >= 0.99 ? 0 : 1;
+  if (names.some((n) => normalise(n) === nq)) return 0;
+  const word = (t, nt) => nt.some((x) => x === t || (t.length >= 4 && ratio(t, x) >= 0.8));
+  return names.some((n) => {
+    const nt = tokens(n);
+    return qt.every((t) => word(t, nt));
+  })
+    ? 1
+    : 2;
+}
+
+function withRelevance(relevance, sorter) {
+  if (!relevance) return sorter;
+  return (a, b) => (relevance.get(a.dishId) ?? 2) - (relevance.get(b.dishId) ?? 2) || sorter(a, b);
 }
 
 function dealSorter(sort, highRated) {
