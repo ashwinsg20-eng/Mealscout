@@ -24,6 +24,8 @@ function dropRewriteParam(req) {
     params.delete('path');
     const qs = params.toString();
     req.url = pathname + (qs ? `?${qs}` : '');
+    // Vercel's runtime also pre-fills req.query, which Express reuses instead of re-reading the URL.
+    if (req.query && typeof req.query === 'object' && 'path' in req.query) delete req.query.path;
   }
 }
 
