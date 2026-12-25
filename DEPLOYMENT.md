@@ -22,6 +22,9 @@
 - Hobby is for personal, non-commercial use.
 
 **Verified on the live site (24 Dec 2026):** the live API suite (`LIVE_API=https://mealscout-seven.vercel.app/api LIVE_ORIGIN=https://mealscout-seven.vercel.app npm run test:live`, 19 pass, the admin test skipped without admin credentials) and the browser suite (`node scripts/e2e/ui-smoke.mjs --base https://mealscout-seven.vercel.app --bills <dir>`, every page in light/dark on phone, tablet and desktop, the flows, the PWA checks).
+
+**Verified on 25 Dec 2026:** live API suite 20/20, including admin features and access control, with a temporary admin that has 2FA. Browser suite with CSP-violation checks and all 8 admin tabs. Local email flow (`node scripts/e2e/auth-email.mjs`) 62/62.
+**Manually verified by the owner (25 Dec 2026):** Google sign-in on the live site (new OAuth client, app "In production"), and real delivery of a MealScout test email to the owner's Gmail inbox.
 With email switched on, the live suite creates its two `@example.test` accounts directly in the database named by `MONGODB_URI`: point it at Atlas for a production run, or they land in your local database.
 
 **Known limits on the free plans:** the 4.5 MB request limit (bill images are shrunk in the browser); daily-only cron jobs, so price alerts are checked once a day; per-instance rate limits and caches; cold starts (the first AI/OCR call after a quiet period takes a few seconds); the Atlas cluster accepts connections from anywhere (`0.0.0.0/0`), protected by its user and password; Hobby is for personal, non-commercial use.
