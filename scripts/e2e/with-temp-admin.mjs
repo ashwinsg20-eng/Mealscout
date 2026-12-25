@@ -47,11 +47,42 @@ for (let i = 0; i < 60; i++) {
   await new Promise((r) => setTimeout(r, 1000));
 }
 
+// Production only lets an admin in with two-factor authentication on. Against an https API the temporary admin
+// enrols through the app's own flow (sign in, start setup, confirm a code); its TOTP secret goes to the test
+// commands as LIVE_ADMIN_TOTP (their environment only, never printed).
+let totpSecret = '';
+if (API.startsWith('https://') || process.env.TEMP_ADMIN_2FA === '1') {
+  const { authenticator } = (await import(pathToUrl('backend/node_modules/otplib/index.js'))).default;
+  const jar = new Map();
+  const call = async (method, p, body) => {
+    const headers = { 'Content-Type': 'application/json' };
+    if (jar.size) headers.Cookie = [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+    if (method !== 'GET' && jar.get('ms_csrf')) headers['X-CSRF-Token'] = decodeURIComponent(jar.get('ms_csrf'));
+    const res = await fetch(API + p, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    for (const c of res.headers.getSetCookie?.() || []) {
+      const kv = c.split(';')[0];
+      const i = kv.indexOf('=');
+      if (kv.slice(i + 1)) jar.set(kv.slice(0, i), kv.slice(i + 1));
+    }
+    return { status: res.status, data: await res.json().catch(() => ({})) };
+  };
+  await call('GET', '/auth/csrf');
+  const login = await call('POST', '/auth/login', { email, password });
+  const setup = login.status === 200 ? await call('POST', '/auth/2fa/setup') : login;
+  const on = setup.status === 200 ? await call('POST', '/auth/2fa/enable', { code: authenticator.generate(setup.data.secret) }) : setup;
+  if (on.status !== 200) console.error(`Could not enable 2FA for the temporary admin (HTTP ${on.status}); admin tests will fail.`);
+  else {
+    totpSecret = setup.data.secret;
+    console.log('Two-factor authentication enabled for the temporary admin.');
+  }
+  await call('POST', '/auth/logout');
+}
+
 let failed = 0;
 try {
   for (const cmd of commands) {
     console.log(`\n$ ${cmd}`);
-    const r = spawnSync(cmd, { cwd: root, shell: true, stdio: 'inherit', env: { ...childEnv, LIVE_ADMIN_EMAIL: email, LIVE_ADMIN_PASSWORD: password } });
+    const r = spawnSync(cmd, { cwd: root, shell: true, stdio: 'inherit', env: { ...childEnv, LIVE_ADMIN_EMAIL: email, LIVE_ADMIN_PASSWORD: password, ...(totpSecret ? { LIVE_ADMIN_TOTP: totpSecret } : {}) } });
     if (r.status !== 0) failed++;
   }
 } finally {

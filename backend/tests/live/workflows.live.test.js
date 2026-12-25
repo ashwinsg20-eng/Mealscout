@@ -352,8 +352,18 @@ test('admin: dashboard, users, restaurants, menu, coupons, datasets, import prev
   if (!process.env.LIVE_ADMIN_EMAIL) return t.skip('no admin credentials provided (see scripts/e2e/with-temp-admin.mjs)');
   const adm = client();
   await adm('GET', '/auth/csrf');
-  const login = await adm('POST', '/auth/login', { email: process.env.LIVE_ADMIN_EMAIL, password: process.env.LIVE_ADMIN_PASSWORD });
+  let login = await adm('POST', '/auth/login', { email: process.env.LIVE_ADMIN_EMAIL, password: process.env.LIVE_ADMIN_PASSWORD });
   assert.equal(login.status, 200, 'admin can sign in');
+  if (login.data.twoFactorRequired) {
+    // production admins must use 2FA: a wrong code is refused, the right one (LIVE_ADMIN_TOTP) lets the admin in
+    assert.ok(process.env.LIVE_ADMIN_TOTP, 'this admin has 2FA on: set LIVE_ADMIN_TOTP (see scripts/e2e/with-temp-admin.mjs)');
+    const { authenticator } = (await import('otplib')).default;
+    const code = authenticator.generate(process.env.LIVE_ADMIN_TOTP);
+    const wrong = String((Number(code) + 1) % 1e6).padStart(6, '0');
+    assert.equal((await adm('POST', '/auth/2fa/login', { challengeToken: login.data.challengeToken, code: wrong })).status, 401, 'a wrong 2FA code is refused');
+    login = await adm('POST', '/auth/2fa/login', { challengeToken: login.data.challengeToken, code });
+    assert.equal(login.status, 200, 'admin passes 2FA');
+  }
   const me = (await adm('GET', '/auth/profile')).data.user;
   assert.equal(me.role, 'admin');
 

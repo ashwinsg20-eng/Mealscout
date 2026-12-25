@@ -334,6 +334,12 @@ if (ADMIN) {
     await fill('email', email);
     await fill('pw', password);
     await evaluate(`document.getElementById('pw').form.requestSubmit()`);
+    // production admins have 2FA: type the current code from LIVE_ADMIN_TOTP when the page asks for it
+    if (process.env.LIVE_ADMIN_TOTP && (await until(`!!document.getElementById('code')`, 8000))) {
+      const { authenticator } = (await import(new URL('../../backend/node_modules/otplib/index.js', import.meta.url).href)).default;
+      await fill('code', authenticator.generate(process.env.LIVE_ADMIN_TOTP));
+      await evaluate(`document.getElementById('code').form.requestSubmit()`);
+    }
     if (!(await until(`location.pathname === '/admin' && !!document.querySelector('[role=tablist]')`))) problems.push(`after sign-in expected /admin with tabs, got ${await evaluate('location.pathname')}`);
     for (const tab of ['analytics', 'dataset', 'import', 'coupons', 'menu', 'users', 'logs', 'integrations']) {
       await evaluate(`[...document.querySelectorAll('[role=tab]')].find((b) => b.innerText.trim().toLowerCase() === ${JSON.stringify(tab)})?.click()`);
